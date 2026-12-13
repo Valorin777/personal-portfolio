@@ -35,16 +35,17 @@
 .shadow-star{position:absolute;left:74%;top:46%;width:min(32vw,56svh);aspect-ratio:1;border-radius:50%;background:#000;transform:translate(-50%,-50%) rotate(-22deg);box-shadow:0 0 5px 2px white,0 -4px 18px 4px #a0e3ff,0 -9px 45px 8px #2c8aff,0 0 138px 42px #1646bd8a}
 .shadow-star:before,.shadow-star:after{content:"";position:absolute;inset:55% -85% auto;height:1.6%;background:linear-gradient(90deg,transparent,#439aff 20%,white 43% 65%,#68aaff 80%,transparent);filter:blur(1px);border-radius:100%}
 .shadow-star:after{height:9%;filter:blur(14px)}
-.object-ready .shadow-star{visibility:hidden}.object-ready .sky canvas{opacity:1}
+.object-ready .shadow-star{visibility:hidden}
+@media(min-width:761px) and (min-aspect-ratio:4/5){.sky:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 32% 21% at 40% 40%,#03061075 26%,transparent 68%)}}.object-ready .sky canvas{opacity:1}
 .space-layout{position:relative;height:100%;display:flex;align-items:center;pointer-events:none}
 .space-layout :is(a,button){pointer-events:auto}
 .intro{position:relative;z-index:2;transform-origin:0 52%;margin-top:-1.9svh}
 .pilot,.deck-tools,.reel-chip small,.seq-info .meta{display:flex;align-items:center;gap:14px;letter-spacing:.13em;text-transform:uppercase;font:500 clamp(10px,.83vw,14px)/1.4 var(--mono);letter-spacing:.105em;color:#e2edfa}
-.slash{font-size:1em;color:#8aaed1}
+
 .beacon{background:#d9faff;width:7px;height:7px;box-shadow:0 0 6px #76d9ff,0 0 18px 3px #4396ff;border-radius:100%;position:relative}
 .beacon:before{content:"";position:absolute;inset:-1px;border-radius:100%;border:1px solid #81cfff;animation:radio 2.45s ease-out infinite}
 @keyframes radio{0%{transform:scale(.7)}75%,100%{opacity:0;transform:scale(2.8)}}
-.intro h1{width:min(52.4vw,988px);margin:clamp(20px,3.6svh,48px) 0 0 -.3vw;line-height:1}
+.intro h1{width:min(48vw,950px);margin:clamp(20px,3.6svh,48px) 0 0 -.3vw;line-height:1}
 .signature{display:block;width:100%;overflow:visible;color:#f8fbff}
 .signature path{transform-origin:50% 50%;transform-box:fill-box}
 .intro p{margin:clamp(20px,3.6svh,44px) 0 clamp(28px,5svh,64px);font-size:clamp(20px,1.77vw,34px);line-height:1.34;letter-spacing:-.035em;color:#dae2ee}
@@ -85,7 +86,7 @@
 .trailer button svg{width:16px}
 .home .site-head,.deck,.intro{will-change:transform}
 :root.motion-paused *,:root.motion-paused *:before,:root.motion-paused *:after{animation-play-state:paused!important}
-@media(min-width:1900px){.shell{width:min(89.5%,2360px)}.intro h1{width:min(52vw,1380px)}}
+@media(min-width:1900px){.shell{width:min(89.5%,2360px)}.intro h1{width:min(48vw,1280px)}}
 @media(max-width:950px){.head-links{gap:28px;left:43%}.head-actions{gap:8px}.head-contact{font-size:13px;padding:0 15px;gap:10px}.eva{width:12vw}.deck-tools{gap:14px}.reel-chip,.trailer{gap:11px}.deck-tools{font-size:10px}}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .site-head,.case .site-head{min-height:72px;gap:6px}.site-head .brand-mark{width:33px}
@@ -152,10 +153,10 @@
 .reel-picker button[aria-pressed=true]{width:min(8.7vw,185px)}
 .reel-picker button i{position:absolute;inset:auto 0 0;background:white;transform-origin:left;height:3px;transform:scaleX(var(--fraction,0))}
 [data-film=porsche-911-gt3-rs]{--tone:#22262c}
-[data-film=porsche-911-gt3-rs] .main-shot{object-position:58% center;opacity:.34;filter:contrast(.92)}
+[data-film=porsche-911-gt3-rs] .main-shot{object-position:58% center;opacity:.89;filter:contrast(.88)}
 [data-film=porsche-911-gt3-rs] .seq-image{background:radial-gradient(ellipse at 68% 33%,#919ca8,#24272c 63%,#0d1017)}
 [data-film=porsche-911-gt3-rs] .seq-image:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,#17191d0a 50%,#17191d95 64%,#101216 85%);z-index:0}
-[data-film=porsche-911-gt3-rs] .over-shot{z-index:1;left:auto;right:-3%;width:68%;object-fit:contain;filter:drop-shadow(0 1.6vw 1.3vw #010206db);transform:translate3d(calc(var(--tilt,0px) - var(--phase,0)*5vw),7%,0) scale(calc(.97 + var(--phase,0)*.09))}
+[data-film=porsche-911-gt3-rs] .over-shot{z-index:1;left:auto;right:1.75%;width:61%;object-fit:contain;filter:drop-shadow(0 1.6vw 1.3vw #010206db);transform:translate3d(calc(var(--tilt,0px) - var(--phase,0)*2vw),7%,0) scale(calc(.97 + var(--phase,0)*.09))}
 [data-film=rusjet] .seq-image video{opacity:0;transition:opacity .9s}
 [data-film=rusjet] .seq-image video.playing{opacity:1}
 [data-film=okoshko] .seq-image{background:radial-gradient(ellipse at 78% 58%,#dc9385,#6d4046 54%,#321e33)}
@@ -204,16 +205,17 @@
  .flying .showcase{margin-top:calc(-1 * max(100svh,680px));height:525svh}
  .flying .stage-head{padding-top:25px}
  .flying .timeline{bottom:4.7svh}
+ [data-film=porsche-911-gt3-rs] .seq-image .main-shot{height:68%;object-position:center bottom}
  .stage-head h2{font-size:20px}.stage-head a{font-size:13px;gap:7px}
  .seq-info{width:89%;bottom:16%}
  .seq-info .meta{font-size:10px;gap:10px}.seq-info h3{font-size:min(13.5vw,9svh);margin:15px 0 16px}
- .seq-info :is(em,span){display:inline-flex}.seq-info em{font-size:.7em;margin-left:.45em}
+ .seq-info em{font-size:.7em;margin:4px 0 0 .025em}
  .seq-info p{max-width:330px;font-size:15px}
  .seq-link:after{background:linear-gradient(#03050abe,transparent 24%,transparent 36%,#05070acc 59%,#04060bf5)}
  .sequence-cta{margin-top:20px;font-size:13px}
  .reel-picker{gap:4px}.reel-picker button{height:35px;width:8vw}.reel-picker button[aria-pressed=true]{width:13vw}
  .reel-arrows{gap:7px}.reel-arrows button{width:39px}.reel-arrows svg{width:18px}
- [data-film=porsche-911-gt3-rs] .over-shot{width:99%;right:0;top:-16%}
+ [data-film=porsche-911-gt3-rs] .over-shot{width:92%;right:3.5%;top:-19%}
  [data-film=porsche-911-gt3-rs] .main-shot{object-position:62% 36%}
  [data-film=one-zaabeel] .main-shot{object-position:center}
  [data-film=okoshko] .art{width:92%;right:4%;top:32%}

@@ -21,7 +21,7 @@
  let entrance;
  if(g&&!still()&&scrollY<30&&!location.hash){
    entrance = g.timeline({defaults:{ease:'power4.out',duration:1.04}})
-    .from('.site-head > *',{opacity:0,y:-16,stagger:.07},0)
+    .from('.site-head > *',{opacity:0,y:-16,stagger:.07,clearProps:'transform,opacity'},0)
     .from('.signature path',{opacity:0,y:52,scaleY:.48,skewX:-19,stagger:.045,transformOrigin:'50% 90%'},.04)
     .from('.intro .pilot,.intro p,.launch',{opacity:0,y:18,stagger:.095},.15)
     .from('.deck > *',{opacity:0,y:20,stagger:.07},.4);
@@ -142,8 +142,8 @@
      theatre.style.pointerEvents=detached&&entry<.62?'none':'auto';
      renderReel(y);
      if(y+height>labTop-50&&y<labTop+height||needsUpdate){
-       const pct=clip((y+height*.91-labTop)/(height*.48));
-       words.forEach((w,i)=>w.style.opacity=String(paused?1:.22+.78*clip(pct*(words.length+2)-i)));
+       const pct=clip((y+height*.91-labTop)/(height*.37));
+       words.forEach((w,i)=>w.style.opacity=String(paused?1:.35+.65*clip(pct*(words.length+2)-i)));
      }
      if(y+height>=contactTop||needsUpdate)rim.style.transform='translateY('+(paused?0:110*(1-clip((y+height-contactTop)/height)))+'px)';
    }

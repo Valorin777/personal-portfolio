@@ -12,7 +12,7 @@ const signature = `<svg class="signature" viewBox="0 -2 779 104" aria-hidden="tr
 const icon = (path,size=22)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="${size}" height="${size}" aria-hidden="true"><path d="${path}"/></svg>`;
 const forward = icon("M3 12h18m-7-7 7 7-7 7");
 const visual = {
-  'porsche-911-gt3-rs': ['gt3rs-track.webp', 'gt3rs-studio.webp','Porsche 911','Поверни GT3 RS, открой антикрыло и послушай оппозитную шестёрку.'],
+  'porsche-911-gt3-rs': ['gt3rs-track.webp', 'gt3rs-studio.webp','Porsche 911','Поверни GT3 RS, включи DRS и послушай оппозитную шестёрку.'],
   rusjet:['v5/rusjet-dusk-poster.jpg','v5/rusjet-taxi-poster.jpg','RusJet','От перрона до взлёта. Прокрутка управляет движением самолёта в кадре.'],
   okoshko:['v5/okoshko-og.png','','Окошко','Найди свободное время у мастера и запишись в пару касаний.'],
   'one-zaabeel':['v5/one-zaabeel-link.jpg','zaabeel-gallery.jpg','One Za’abeel','Пролети между башнями Дубая и пройди по стеклянной галерее The Link.'],
@@ -26,7 +26,7 @@ export function flight({head,header,footer,selected,bySlug,kit,esc,see,arrow,dow
  function cover(p,i){
    const [file,second]=visual[p.slug];
    if(p.slug==='okoshko') return kit(p,esc,'').surface();
-   const main=preload(file,p.name,i===0,'main-shot');
+   const main=preload(i===0?'gt3rs-floor.webp':file,p.name,i===0,'main-shot');
    if(p.slug==='rusjet')return `${main}<video muted loop playsinline preload="none" poster="assets/${second}" src="assets/v5/rusjet-taxi.mp4" aria-hidden="true"></video>`;
    return main+(second?preload(second,'',false,'over-shot'):'');
  }
@@ -44,7 +44,7 @@ export function flight({head,header,footer,selected,bySlug,kit,esc,see,arrow,dow
    </a>
    </article>`;
  };
- return `${head('Портфолио','VALORIN. Валерий Чарыгин — вайб-кодер. Интерактивные сайты, 3D-миры, игры и приложения.','','','deep-space.jpg',true)}
+ return `${head('Портфолио','VALORIN. Валерий Чарыгин. Интерактивные сайты, 3D-миры, игры и приложения.','','','deep-space.jpg',true)}
 <body class="home" id="top">${header()}
 <main id="main-content">
   <div class="travel">
@@ -53,7 +53,7 @@ export function flight({head,header,footer,selected,bySlug,kit,esc,see,arrow,dow
       <button class="eva" type="button" aria-label="Ускорить полёт" title="Ускорить полёт"><img src="assets/eva.png" alt="" draggable="false"></button>
       <div class="shell space-layout">
         <div class="intro">
-          <div class="pilot"><span class="beacon"></span>Валерий Чарыгин<span class="slash">/</span>Вайб-кодер</div>
+          <div class="pilot"><span class="beacon"></span>Валерий Чарыгин</div>
           <h1 id="name"><span class="sr">VALORIN</span>${signature}</h1>
           <p>Делаю интерактивные сайты,<br>игры и 3D-миры.</p>
           <a href="#selected" class="launch" data-magnet><span>Смотреть работы</span>${down}</a>
