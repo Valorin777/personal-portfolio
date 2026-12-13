@@ -37,9 +37,9 @@ function head(title, description, base = '', url = '', poster = '', home = false
 ${poster ? `<meta property="og:image" content="${site}assets/${esc(poster)}">` : ''}
 <link rel="icon" href="${base}icon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="${base}portfolio.css?v=8">
-<script defer src="${base}portfolio.js?v=8"></script>
-${home ? '<script type="module" src="portfolio-object.js?v=8"></script>' : ''}
+<link rel="stylesheet" href="${base}portfolio.css?v=8.1">
+<script defer src="${base}portfolio.js?v=8.1"></script>
+${home ? '<script type="module" src="portfolio-object.js?v=8.1"></script>' : ''}
 </head>`;
 }
 
@@ -72,7 +72,7 @@ function feature(project, i) {
   const { d, surface } = kit(project, esc, '');
   return `<article id="cine-${project.slug}" class="feature-item" data-feature="${project.slug}">
   <a class="feature-link" href="${see(project)}" style="--art-accent:${d.color};--art-ink:${d.ink}">
-    <div class="feature-view" data-reveal data-parallax>${surface(i===0)}<span class="feature-arrow" aria-hidden="true">${arrow(27)}</span></div>
+    <div class="feature-view" data-reveal data-curtain data-parallax>${surface(i===0)}<span class="feature-arrow" aria-hidden="true">${arrow(27)}</span></div>
     <div class="feature-caption">
       <div><p class="meta">${esc(d.label)}</p><h3>${esc(project.name)}</h3></div>
       <p>${esc(d.hook)}</p>
@@ -102,7 +102,7 @@ const home = `${head('Портфолио', 'Валерий Чарыгин. Ди�
     </div>
     <div class="hero-copy">
       <p class="meta hero-label"><span></span> Дизайн и разработка</p>
-      <h1 id="hero-title"><span><span>Валерий</span></span><span><span>Чарыгин<span class="hero-dot">.</span></span></span></h1>
+      <h1 id="hero-title" aria-label="Валерий Чарыгин"><span><span>Валерий</span></span><span><span>Чарыгин<span class="hero-dot">.</span></span></span></h1>
       <p class="hero-intro">Интерактивные сайты, веб-сервисы<br class="desk-break"> и приложения для Telegram.</p>
       <a class="pill primary" href="#selected"><span>Смотреть работы</span>${down}</a>
     </div>
@@ -111,7 +111,7 @@ const home = `${head('Портфолио', 'Валерий Чарыгин. Ди�
   <section class="selected paper" id="selected" aria-labelledby="selected-title">
     <div class="shell selected-main">
       <div class="feature-index">
-        <p class="meta"><span class="index-square"></span> Портфолио</p>
+        
         <h2 id="selected-title">Избранные<br>работы<span class="accent-period">.</span></h2>
         <nav class="feature-nav" aria-label="Избранные работы">${selected.map(slug=>{
           const p=bySlug.get(slug);

@@ -75,7 +75,15 @@ const appear = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     appear.unobserve(entry.target);
-    if (!gentle()) entry.target.animate([
+    if (gentle()) continue;
+    if (entry.target.hasAttribute('data-curtain')) {
+      entry.target.animate([
+        { clipPath:'inset(5% 0 22% 0)', transform:'translateY(25px)' },
+        { clipPath:'inset(0 0 0 0)', transform:'translateY(0)' }
+      ], { duration:820, easing:ease });
+      const shot=entry.target.querySelector('.art');
+      shot?.animate([{ transform:'scale(1.11)' },{ transform:'scale(1)' }], { duration:920, easing:ease });
+    } else entry.target.animate([
       { opacity:.28, transform:'translateY(21px)' },
       { opacity:1, transform:'translateY(0)' }
     ], { duration:680, delay:Math.min(i++, 4)*44, easing:ease, fill:'backwards' });
@@ -149,7 +157,10 @@ for (const study of document.querySelectorAll('[data-study]')) {
     const direction = index > active ? 1 : -1;
     active = index;
     for (const [i,button] of choices.entries()) button.setAttribute('aria-pressed', String(i===index));
-    for (const [i,figure] of frames.entries()) figure.hidden = i!==index;
+    for (const [i,figure] of frames.entries()) {
+      figure.hidden = i!==index;
+      if (figure.hidden) figure.querySelector('video')?.pause();
+    }
     if (animate && !gentle()) entering = frames[index].animate([
       { opacity:.25, transform:`translateX(${12*direction}px)` },
       { opacity:1, transform:'translateX(0)' }
@@ -177,7 +188,11 @@ addEventListener('pageswap', event => {
   const nextPath = new URL(event.activation.entry.url).pathname;
   const source = [...document.querySelectorAll('.feature-link, .tile-link')].find(link => new URL(link.href).pathname === nextPath);
   const art = source?.querySelector('.art');
-  if (art) art.style.viewTransitionName = 'project-cover';
+  if (art) {
+    art.style.viewTransitionName = 'project-cover';
+    const clear=()=>art.style.removeProperty('view-transition-name');
+    event.viewTransition.finished.then(clear,clear);
+  }
 });
 addEventListener('pagereveal', event => {
   if (!event.viewTransition || gentle()) return;

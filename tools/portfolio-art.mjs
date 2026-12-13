@@ -40,7 +40,11 @@ const photos={
     ['gt3rs-profile.webp','Профиль белого Porsche'],
     ['gt3rs-rear.webp','Антикрыло и задняя часть Porsche']
   ],
-  'one-zaabeel':Array.from({length:3},()=>['v5/one-zaabeel-link.jpg','Две башни и мост The Link']),
+  'one-zaabeel':[
+    ['v5/one-zaabeel-link.jpg','Две башни и мост The Link'],
+    ['zaabeel-gallery.jpg','Стеклянная галерея с диагональными балками в Дубае'],
+    ['zaabeel-interior.jpg','Кадр из главы об интерьере']
+  ],
   'last-wind':[
     ['v5/last-wind-field.webp','Поле на фоне гор'],
     ['v5/last-wind-ronin.webp','Силуэт ронина'],
@@ -98,6 +102,9 @@ export function kit(project, escape, base) {
   };
   const surface=(eager=false)=>`<div class="art" data-art="${project.slug}" data-art-type="${illustrative?'diagram':project.imageKind}" style="--art-accent:${d.color};--art-ink:${d.ink}">${art(eager)}</div>`;
   const step=(i)=>{
+    if(project.slug==='rusjet'&&i===1){
+      return `<video class="study-film" controls muted playsinline preload="none" poster="${base}assets/v5/rusjet-taxi-poster.jpg" aria-label="Руление самолёта"><source src="${base}assets/v5/rusjet-taxi.mp4" type="video/mp4"></video>`;
+    }
     const shot=photos[project.slug]?.[i];
     return shot ? photo(...shot, i===0, 'study-image') : workSurface(i);
   };

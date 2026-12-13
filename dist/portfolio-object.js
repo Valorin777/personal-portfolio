@@ -59,7 +59,7 @@ function buildObject(canvas, hero, stage) {
     if (width<1 || height<1) return;
     camera.aspect=width/height;
     camera.updateProjectionMatrix();
-    camera.position.set(camera.aspect<1?-.10:-.28, 0, Math.max(6.6,5.3/camera.aspect));
+    camera.position.set(camera.aspect<1?-.10:-.28, 0, Math.max(6.6, (camera.aspect<1?5.95:5.3)/camera.aspect ));
     // Keep the entire object inside the mobile composition, below the name.
     sculpture.position.set(camera.aspect<1?0:.19, camera.aspect<1?-.445:.03, 0);
     renderer.setPixelRatio(Math.min(1.75,devicePixelRatio,Math.sqrt(2350000/(height*width))));
