@@ -409,7 +409,6 @@ img,video,canvas { display: block; max-width: 100% }
 .credits-page .case-prose li { line-height: 1.65; margin-bottom: 9px; max-width: 760px }
 .credits-page .credits-content .case-section { margin: 0; width: 100% }
 
-@view-transition { navigation: auto }
 ::view-transition-old(root) { animation: .21s ease both turn-out }
 ::view-transition-new(root) { animation: .3s var(--ease) both turn-in }
 @keyframes turn-out { to { opacity: 0 } }
@@ -498,7 +497,6 @@ img,video,canvas { display: block; max-width: 100% }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: .001ms !important; scroll-behavior: auto !important; transition-duration: .001ms !important }
-  @view-transition { navigation: none }
 }
 :root.motion-paused *, :root.motion-paused *::before, :root.motion-paused *::after { animation-duration: .001ms !important; scroll-behavior: auto !important; transition-duration: .001ms !important }
 .prose-link { text-decoration: underline; text-underline-offset: .21em }

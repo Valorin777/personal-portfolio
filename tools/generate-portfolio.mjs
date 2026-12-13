@@ -25,7 +25,7 @@ for (const project of order) {
 }
 
 
-const version='11.2';
+const version='11.2.1';
 const sign = `<svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg>`;
 function head(title, description, base='', url='', poster='', home=false) {
   const fullTitle = title === 'Портфолио' ? 'VALORIN — Валерий Чарыгин' : title + ' — Валерий Чарыгин';
@@ -37,6 +37,7 @@ function head(title, description, base='', url='', poster='', home=false) {
   return `<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="theme-color" content="#f6f5f0">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
