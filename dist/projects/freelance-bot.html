@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06080e">
+<meta name="theme-color" content="#08090a">
 <title>Freelance Bot — Валерий Чарыгин</title>
 <meta name="description" content="Telegram-бот читает каналы с заказами, оценивает релевантность через LLM и готовит черновики откликов.">
 <link rel="canonical" href="https://valorininfo.online/projects/freelance-bot.html">
@@ -11,18 +11,21 @@
 
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../portfolio.css?v=9.0">
-<link rel="stylesheet" href="../project-motion.css?v=9.0">
-<link rel="stylesheet" href="../orbit.css?v=9.2">
-<script defer src="../portfolio.js?v=9.0"></script>
-<link rel="stylesheet" href="../chapter.css?v=9.2">
-<script defer src="../chapter.js?v=9.0"></script>
+<link rel="stylesheet" href="../portfolio.css?v=10.0">
+<link rel="stylesheet" href="../project-motion.css?v=10.0">
+<link rel="stylesheet" href="../orbit.css?v=10.0">
+<script defer src="../gsap.min.js"></script>
+<script defer src="../portfolio.js?v=10.0"></script>
+<link rel="stylesheet" href="../chapter.css?v=10.0">
+<script defer src="../chapter.js?v=10.0"></script>
+<link rel="stylesheet" href="../cuts.css?v=10.0">
+<script defer src="../cuts.js?v=10.0"></script>
 </head>
-<body class="case" id="top" style="--case-accent:#9eadeb">
+<body class="case" id="top" style="--case-accent:#bccad7">
 <a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#91dfff"/></svg></a>
+  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg></a>
   <nav class="head-links" aria-label="Главная навигация">
     <a class="shortlist" href="../index.html#selected">Избранное</a>
     <a href="../work.html">Проекты<sup>17</sup></a>
@@ -41,7 +44,7 @@
       
       <a class="text-arrow" href="#case-story">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
     </div>
-    <figure class="case-art" data-hero-image><div class="art" data-art="freelance-bot" data-art-type="diagram" style="--art-accent:#9eadeb;--art-ink:#1c223c"><div class="pm-box" role="img" aria-label="Freelance Bot. 4 новых заказа. Поток Telegram-каналов">
+    <figure class="case-art" data-hero-image><div class="art" data-art="freelance-bot" data-art-type="diagram" style="--art-accent:#bccad7;--art-ink:#13181c"><div class="pm-box" role="img" aria-label="Freelance Bot. 4 новых заказа. Поток Telegram-каналов">
       <div class="pm-stage" aria-hidden="true"><div class="pm-input"><span class="pm-move" style="--lag:-0.000s">Telegram</span><span class="pm-move" style="--lag:-1.010s">Магазин</span><span class="pm-move" style="--lag:-2.020s">Лендинг</span><span class="pm-move" style="--lag:-3.030s">Сервис</span></div>
         <svg viewBox="0 0 1000 560" class="pm-drawing " fill="none" stroke="currentColor" aria-hidden="true"><path opacity=".24" d="M210 100C355 100 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-0.000s" pathLength="1" d="M210 100C355 100 325 280 444 280"/><path opacity=".24" d="M210 220C355 220 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-1.010s" pathLength="1" d="M210 220C355 220 325 280 444 280"/><path opacity=".24" d="M210 340C355 340 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-2.020s" pathLength="1" d="M210 340C355 340 325 280 444 280"/><path opacity=".24" d="M210 460C355 460 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-3.030s" pathLength="1" d="M210 460C355 460 325 280 444 280"/><path opacity=".3" d="M475 280H970"/><path class="pm-move pm-stream" pathLength="1" d="M475 280H970"/></svg>
         <div class="pm-gate pm-move"><div></div></div>
@@ -57,7 +60,7 @@
         <h2 id="build-title">Как устроено</h2><div class="case-prose"><p>Telethon читает сообщения из Telegram-каналов и сохраняет исходные заказы в Firestore. LLM оценивает соответствие критериям, приоритет и причину отбора. Для подходящих задач отдельный шаг создаёт черновик отклика.</p><p>Бот на aiogram доставляет карточку с заказом, текстом ответа и действиями. Исходные сообщения, результаты фильтрации и доставка разделены, чтобы можно было повторить неудавшийся этап.</p><ul class="tags" aria-label="Технологии"><li>Python</li><li>Telethon</li><li>aiogram</li><li>Anthropic API</li><li>Firestore</li></ul></div>
       </section>
     </div>
-    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#9eadeb;--art-ink:#1c223c">
+    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#bccad7;--art-ink:#13181c">
   <div class="shell study-head"><h2 id="scenario-title">Обработка заказа</h2><p class="meta">Иллюстрация сценария</p></div>
   <div class="shell study-layout">
     <div class="study-controls" data-study-controls hidden>
@@ -107,7 +110,7 @@
   </a>
 </main>
 <footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#91dfff"/></svg><span>VALORIN</span></a>
+  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg><span>VALORIN</span></a>
   <a href="../credits.html">Материалы и авторство</a>
   <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
   <a href="#top">Наверх</a>

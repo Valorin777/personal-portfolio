@@ -11,7 +11,7 @@ const esc = value => String(value).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&
 const external = 'target="_blank" rel="noopener noreferrer"';
 const arrow = (size = 19) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const down = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg>`;
-const ring = `<svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#91dfff"/></svg>`;
+const ring = `<svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg>`;
 const bySlug = new Map(projects.map(project => [project.slug, project]));
 const order = [...new Set([...selected.map(slug => bySlug.get(slug)), ...projects])];
 const see = (project, base = '') => base + 'projects/' + project.slug + '.html';
@@ -28,7 +28,7 @@ function head(title, description, base = '', url = '', poster = '', home = false
   return `<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06080e">
+<meta name="theme-color" content="#08090a">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${site}${esc(url)}">
@@ -38,18 +38,22 @@ function head(title, description, base = '', url = '', poster = '', home = false
 ${poster ? `<meta property="og:image" content="${site}assets/${esc(poster)}">` : ''}
 <link rel="icon" href="${base}icon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="${base}portfolio.css?v=9.0">
-<link rel="stylesheet" href="${base}project-motion.css?v=9.0">
-<link rel="stylesheet" href="${base}orbit.css?v=9.2">
-<script defer src="${base}portfolio.js?v=9.0"></script>
+<link rel="stylesheet" href="${base}portfolio.css?v=10.0">
+<link rel="stylesheet" href="${base}project-motion.css?v=10.0">
+<link rel="stylesheet" href="${base}orbit.css?v=10.0">
+<script defer src="${base}gsap.min.js"></script>
+<script defer src="${base}portfolio.js?v=10.0"></script>
 ${home ? `<link rel="preload" as="image" href="assets/deep-space.jpg">
-<script defer src="gsap.min.js"></script>
-<script defer src="journey.js?v=9.1"></script>
-<script defer src="orbit-world.js?v=9.2"></script>
-<script defer src="space-sound.js?v=9.0"></script>
-<script type="module" src="portfolio-object.js?v=9.0"></script>
-<script type="module" src="particle-lab.js?v=9.0"></script>` : `<link rel="stylesheet" href="${base}chapter.css?v=9.2">
-<script defer src="${base}chapter.js?v=9.0"></script>`}
+<script defer src="CustomEase.min.js"></script>
+<script defer src="ScrollTrigger.min.js"></script>
+<script defer src="journey.js?v=10.0"></script>
+<script defer src="orbit-world.js?v=10.0"></script>
+<script defer src="space-sound.js?v=10.0"></script>
+<script type="module" src="portfolio-object.js?v=10.0"></script>
+<script type="module" src="particle-lab.js?v=10.0"></script>` : `<link rel="stylesheet" href="${base}chapter.css?v=10.0">
+<script defer src="${base}chapter.js?v=10.0"></script>`}
+<link rel="stylesheet" href="${base}cuts.css?v=10.0">
+<script defer src="${base}cuts.js?v=10.0"></script>
 </head>`;
 }
 

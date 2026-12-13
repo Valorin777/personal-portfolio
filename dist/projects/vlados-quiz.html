@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06080e">
+<meta name="theme-color" content="#08090a">
 <title>Кто знает Владоса? — Валерий Чарыгин</title>
 <meta name="description" content="Многопользовательское шоу для дня рождения: общий экран на телевизоре, ответы с телефонов и отдельный пульт ведущего.">
 <link rel="canonical" href="https://valorininfo.online/projects/vlados-quiz.html">
@@ -11,18 +11,21 @@
 
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../portfolio.css?v=9.0">
-<link rel="stylesheet" href="../project-motion.css?v=9.0">
-<link rel="stylesheet" href="../orbit.css?v=9.2">
-<script defer src="../portfolio.js?v=9.0"></script>
-<link rel="stylesheet" href="../chapter.css?v=9.2">
-<script defer src="../chapter.js?v=9.0"></script>
+<link rel="stylesheet" href="../portfolio.css?v=10.0">
+<link rel="stylesheet" href="../project-motion.css?v=10.0">
+<link rel="stylesheet" href="../orbit.css?v=10.0">
+<script defer src="../gsap.min.js"></script>
+<script defer src="../portfolio.js?v=10.0"></script>
+<link rel="stylesheet" href="../chapter.css?v=10.0">
+<script defer src="../chapter.js?v=10.0"></script>
+<link rel="stylesheet" href="../cuts.css?v=10.0">
+<script defer src="../cuts.js?v=10.0"></script>
 </head>
-<body class="case" id="top" style="--case-accent:#f0c1a0">
+<body class="case" id="top" style="--case-accent:#cfc9d3">
 <a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#91dfff"/></svg></a>
+  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg></a>
   <nav class="head-links" aria-label="Главная навигация">
     <a class="shortlist" href="../index.html#selected">Избранное</a>
     <a href="../work.html">Проекты<sup>17</sup></a>
@@ -41,10 +44,9 @@
       
       <a class="text-arrow" href="#case-story">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
     </div>
-    <figure class="case-art" data-hero-image><div class="art" data-art="vlados-quiz" data-art-type="diagram" style="--art-accent:#f0c1a0;--art-ink:#382137"><div class="pm-box" role="img" aria-label="Кто знает Владоса?. Раунд 02. Пульт ведущего">
+    <figure class="case-art" data-hero-image><div class="art" data-art="vlados-quiz" data-art-type="diagram" style="--art-accent:#cfc9d3;--art-ink:#1f1b22"><div class="pm-box" role="img" aria-label="Кто знает Владоса?. Раунд 02. Пульт ведущего">
       <div class="pm-stage" aria-hidden="true"><div class="pm-show"><small>Кто знает Владоса?</small><strong>Раунд 02</strong><small>Пульт ведущего</small></div>
-        <div class="pm-buzzer pm-move"><div class="pm-orbitals pm-move"><span style="--ang:0deg"><i class="pm-move">A</i></span><span style="--ang:90deg"><i class="pm-move">B</i></span><span style="--ang:180deg"><i class="pm-move">C</i></span><span style="--ang:270deg"><i class="pm-move">D</i></span></div>
-          <b>?</b></div></div>
+        <div class="pm-answers"><div style="--n:0"><span class="pm-move">A</span></div><div style="--n:1"><span class="pm-move">B</span></div><div style="--n:2"><span class="pm-move">C</span></div><div style="--n:3"><span class="pm-move">D</span></div></div></div>
     </div></div><figcaption>Графическая иллюстрация сценария проекта.</figcaption></figure>
   </section>
   <div class="paper case-paper" id="case-story">
@@ -56,7 +58,7 @@
         <h2 id="build-title">Как устроено</h2><div class="case-prose"><p>React и TypeScript обслуживают три роли: экран телевизора, интерфейс участника и админку. Firebase Auth и Firestore связывают участников с общей игрой и синхронизируют её состояние.</p><p>Zustand организует состояние интерфейса, а GSAP и Motion отвечают за сценические переходы. Для проверки использую Vitest и Playwright.</p><ul class="tags" aria-label="Технологии"><li>React</li><li>TypeScript</li><li>Firebase</li><li>Zustand</li><li>GSAP</li></ul></div>
       </section>
     </div>
-    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#f0c1a0;--art-ink:#382137">
+    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#cfc9d3;--art-ink:#1f1b22">
   <div class="shell study-head"><h2 id="scenario-title">Роли в викторине</h2><p class="meta">Иллюстрация сценария</p></div>
   <div class="shell study-layout">
     <div class="study-controls" data-study-controls hidden>
@@ -67,22 +69,19 @@
     <div class="study-scenes"><figure id="study-0" class="study-frame" data-frame="0">
       <div class="study-media art" data-art="vlados-quiz" data-shot="0"><div class="pm-box" role="img" aria-label="Кто знает Владоса?. Раунд 02. Пульт ведущего">
       <div class="pm-stage" aria-hidden="true"><div class="pm-show"><small>Кто знает Владоса?</small><strong>Раунд 02</strong><small>Пульт ведущего</small></div>
-        <div class="pm-buzzer pm-move"><div class="pm-orbitals pm-move"><span style="--ang:0deg"><i class="pm-move">A</i></span><span style="--ang:90deg"><i class="pm-move">B</i></span><span style="--ang:180deg"><i class="pm-move">C</i></span><span style="--ang:270deg"><i class="pm-move">D</i></span></div>
-          <b>?</b></div></div>
+        <div class="pm-answers"><div style="--n:0"><span class="pm-move">A</span></div><div style="--n:1"><span class="pm-move">B</span></div><div style="--n:2"><span class="pm-move">C</span></div><div style="--n:3"><span class="pm-move">D</span></div></div></div>
     </div></div>
       <figcaption><strong>Ведущий</strong><span>Ведущий переключает раунды и контролирует ход игры.</span></figcaption>
     </figure><figure id="study-1" class="study-frame" data-frame="1">
       <div class="study-media art" data-art="vlados-quiz" data-shot="1"><div class="pm-box" role="img" aria-label="Кто знает Владоса?. Вопрос на экране. Общая сцена">
       <div class="pm-stage" aria-hidden="true"><div class="pm-show"><small>Кто знает Владоса?</small><strong>Вопрос на экране</strong><small>Общая сцена</small></div>
-        <div class="pm-buzzer pm-move"><div class="pm-orbitals pm-move"><span style="--ang:0deg"><i class="pm-move">A</i></span><span style="--ang:90deg"><i class="pm-move">B</i></span><span style="--ang:180deg"><i class="pm-move">C</i></span><span style="--ang:270deg"><i class="pm-move">D</i></span></div>
-          <b>?</b></div></div>
+        <div class="pm-answers"><div style="--n:0"><span class="pm-move">A</span></div><div style="--n:1"><span class="pm-move">B</span></div><div style="--n:2"><span class="pm-move">C</span></div><div style="--n:3"><span class="pm-move">D</span></div></div></div>
     </div></div>
       <figcaption><strong>Зал</strong><span>Зал видит вопрос и общий таймер.</span></figcaption>
     </figure><figure id="study-2" class="study-frame" data-frame="2">
       <div class="study-media art" data-art="vlados-quiz" data-shot="2"><div class="pm-box" role="img" aria-label="Кто знает Владоса?. Ответ принят. Телефон игрока">
       <div class="pm-stage" aria-hidden="true"><div class="pm-show"><small>Кто знает Владоса?</small><strong>Ответ принят</strong><small>Телефон игрока</small></div>
-        <div class="pm-buzzer pm-move"><div class="pm-orbitals pm-move"><span style="--ang:0deg"><i class="pm-move">A</i></span><span style="--ang:90deg"><i class="pm-move">B</i></span><span style="--ang:180deg"><i class="pm-move">C</i></span><span style="--ang:270deg"><i class="pm-move">D</i></span></div>
-          <b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path class="pm-move" pathLength="1" d="M5 16l7 7L27 8"/></svg></b></div></div>
+        <div class="pm-answers"><div style="--n:0"><span class="pm-move">A</span></div><div style="--n:1"><span class="pm-move">B</span></div><div style="--n:2"><span class="pm-move">C</span></div><div style="--n:3"><span class="pm-move">D</span></div></div></div>
     </div></div>
       <figcaption><strong>Игрок</strong><span>Игрок отвечает с телефона.</span></figcaption>
     </figure></div>
@@ -103,7 +102,7 @@
   </a>
 </main>
 <footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#91dfff"/></svg><span>VALORIN</span></a>
+  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg><span>VALORIN</span></a>
   <a href="../credits.html">Материалы и авторство</a>
   <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
   <a href="#top">Наверх</a>

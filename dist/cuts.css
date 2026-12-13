@@ -1,0 +1,144 @@
+/* Each aperture is a segment of the same captured frame. The outgoing page
+   remains behind the entire cut, so opening the next one never exposes a void. */
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.motion-paused)::view-transition { pointer-events:none }
+  html:not(.motion-paused)::view-transition-image-pair(root) { isolation:isolate; overflow:clip }
+  html:not(.motion-paused)::view-transition-old(root) {
+    mix-blend-mode:normal;
+    animation:cut-recede .58s cubic-bezier(.36,.03,.15,1) both;
+  }
+  html:not(.motion-paused)::view-transition-new(root) {
+    mix-blend-mode:normal;
+    animation:cut-blades .61s linear both,cut-focus .66s cubic-bezier(.16,.76,.14,1) both;
+  }
+  html.cut-back:not(.motion-paused)::view-transition-new(root) {
+    animation-name:cut-return,cut-return-focus;
+  }
+  html:not(.motion-paused)::view-transition-group(project-cover) {
+    z-index:1; animation-duration:.64s; animation-timing-function:cubic-bezier(.65,.02,.17,1);
+  }
+  html:not(.motion-paused)::view-transition-image-pair(project-cover) { overflow:clip; isolation:isolate }
+  html:not(.motion-paused)::view-transition-old(project-cover),
+  html:not(.motion-paused)::view-transition-new(project-cover) { height:100%; object-fit:cover; animation-duration:.48s }
+  html:not(.motion-paused)::view-transition-group(chapter-name) { z-index:2 }
+  html:not(.motion-paused)::view-transition-group(cut-nav) {
+    z-index:3; animation-duration:.46s; animation-timing-function:cubic-bezier(.24,.76,.21,1);
+  }
+  html.motion-paused::view-transition-group(*),
+  html.motion-paused::view-transition-old(*),
+  html.motion-paused::view-transition-new(*) { animation-duration:0s!important; animation-delay:0s!important }
+}
+@keyframes cut-recede {
+  0% { transform:none; opacity:1 }
+  to { transform:translateY(-3%) scale(1.075); opacity:.58 }
+}
+@keyframes cut-focus {
+  from { transform:translateY(4%) scale(1.05) }
+  to { transform:none }
+}
+@keyframes cut-return-focus {
+  from { transform:translateY(-4%) scale(1.05) }
+  to { transform:none }
+}
+@keyframes cut-blades {
+  0% { clip-path:polygon(0 100%,25% 100%,25% 100%,50% 100%,50% 100%,75% 100%,75% 100%,100% 100%,100% 100%,0 100%) }
+  20% { clip-path:polygon(0 78%,25% 78%,25% 92%,50% 92%,50% 99%,75% 99%,75% 100%,100% 100%,100% 100%,0 100%) }
+  42% { clip-path:polygon(0 26%,25% 26%,25% 44%,50% 44%,50% 65%,75% 65%,75% 84%,100% 84%,100% 100%,0 100%) }
+  62% { clip-path:polygon(0 4%,25% 4%,25% 11%,50% 11%,50% 23%,75% 23%,75% 41%,100% 41%,100% 100%,0 100%) }
+  81% { clip-path:polygon(0 0,25% 0,25% 1%,50% 1%,50% 4%,75% 4%,75% 10%,100% 10%,100% 100%,0 100%) }
+  100% { clip-path:polygon(0 0,25% 0,25% 0,50% 0,50% 0,75% 0,75% 0,100% 0,100% 100%,0 100%) }
+}
+@keyframes cut-return {
+  0% { clip-path:polygon(0 0,25% 0,25% 0,50% 0,50% 0,75% 0,75% 0,100% 0,100% 0,0 0) }
+  20% { clip-path:polygon(0 0,25% 0,25% 1%,50% 1%,50% 8%,75% 8%,75% 22%,100% 22%,100% 0,0 0) }
+  42% { clip-path:polygon(0 16%,25% 16%,25% 35%,50% 35%,50% 56%,75% 56%,75% 74%,100% 74%,100% 0,0 0) }
+  62% { clip-path:polygon(0 59%,25% 59%,25% 77%,50% 77%,50% 89%,75% 89%,75% 96%,100% 96%,100% 0,0 0) }
+  81% { clip-path:polygon(0 90%,25% 90%,25% 96%,50% 96%,50% 99%,75% 99%,75% 100%,100% 100%,100% 0,0 0) }
+  100% { clip-path:polygon(0 100%,25% 100%,25% 100%,50% 100%,50% 100%,75% 100%,75% 100%,100% 100%,100% 0,0 0) }
+}
+
+/* On direct entry or older browsers, let the page show through four translucent blades. */
+.cut-veil {
+  position:fixed; z-index:30; inset:0; pointer-events:none; display:grid;
+  grid-template-columns:repeat(4,1fr); overflow:hidden; contain:strict;
+}
+.cut-veil > i {
+  background:linear-gradient(180deg,#bdc5cc56 0,#06070984 2px,#07080933 80%,transparent);
+  transform:translateY(-100%); animation:cut-sweep .54s cubic-bezier(.32,.08,.2,.99) both;
+  animation-delay:calc(45ms * var(--i));
+}
+@keyframes cut-sweep {
+  from { transform:translateY(-2%); opacity:.88 }
+  to { transform:translateY(101%); opacity:0 }
+}
+
+/* Keep the intact label in the normal flow. The glyphs only exist during the roll. */
+.cut-label { position:relative; display:inline-block; max-width:100% }
+.cut-strip {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  user-select:none; -webkit-user-select:none; contain:layout paint;
+}
+.cut-strip span {
+  position:absolute; inset-block:0; left:var(--x); display:block;
+  animation:cut-roll .41s cubic-bezier(.35,.03,.14,1) var(--delay) both;
+}
+.cut-strip span:before, .cut-strip span:after { content:attr(data-letter) }
+.cut-strip span:after { position:absolute; top:100%; left:0 }
+.cut-label.cut-rolling > .cut-source { opacity:0 }
+@keyframes cut-roll { to { transform:translateY(-100%) } }
+
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.motion-paused) :is(.head-contact,.pill,.text-arrow,.site-end a,.site-head a) {
+    -webkit-tap-highlight-color:transparent;
+  }
+  html:not(.motion-paused) :is(.head-contact,.pill,.text-arrow,.site-end a,.site-head a):active { scale:.975 }
+  html:not(.motion-paused) .head-links a:is(:hover,:focus-visible) sup { animation:cut-digit .49s var(--ease) both }
+  html:not(.motion-paused) :is(.head-contact,.text-arrow,.pill):is(:hover,:focus-visible) > svg {
+    animation:cut-vector .48s cubic-bezier(.29,.11,.15,1) both;
+  }
+  html:not(.motion-paused) .text-arrow[href^='#']:is(:hover,:focus-visible) > svg { animation-name:cut-down }
+  html:not(.motion-paused) .brand:is(:hover,:focus-visible) .brand-mark { animation:cut-sign .56s var(--ease) both }
+  html:not(.motion-paused) .motion-control:is(:hover,:focus-visible)::before { animation:cut-pause .56s var(--ease) both }
+  html:not(.motion-paused) :is(.prose-link,.credits-page main a:not(.pill)) {
+    background-image:linear-gradient(currentColor,currentColor);
+    background-position:left bottom; background-repeat:no-repeat; background-size:0 1px;
+    transition:background-size .39s var(--ease),color .3s;
+  }
+  html:not(.motion-paused) :is(.prose-link,.credits-page main a:not(.pill)):is(:hover,:focus-visible) {
+    background-size:100% 1px; text-decoration-color:transparent;
+  }
+}
+@keyframes cut-digit {
+  0% { transform:none }
+  36% { transform:translateY(-55%); opacity:0 }
+  37% { transform:translateY(58%); opacity:0 }
+  to { transform:none; opacity:1 }
+}
+@keyframes cut-vector {
+  0% { transform:translate(0,0) }
+  33% { transform:translate(46%,-46%); clip-path:inset(48% 48% 0 0); opacity:0 }
+  34% { transform:translate(-45%,45%); clip-path:inset(0 0 48% 48%); opacity:0 }
+  to { transform:translate(1px,-1px); clip-path:inset(0); opacity:1 }
+}
+@keyframes cut-down {
+  0% { transform:none }
+  35% { transform:translateY(65%); opacity:0 }
+  36% { transform:translateY(-65%); opacity:0 }
+  to { transform:none; opacity:1 }
+}
+@keyframes cut-sign {
+  0% { clip-path:inset(0) }
+  31% { clip-path:inset(0 0 0 100%); transform:translateX(12%) }
+  32% { clip-path:inset(0 100% 0 0); transform:translateX(-12%) }
+  to { clip-path:inset(0); transform:none }
+}
+@keyframes cut-pause {
+  0%,100% { transform:none }
+  42% { transform:scaleY(1.46) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .cut-veil,.cut-strip { display:none }
+  .cut-label.cut-rolling > .cut-source { opacity:1 }
+}
+html.motion-paused :is(.cut-strip,.cut-veil) { display:none }
+html.motion-paused .cut-label.cut-rolling > .cut-source { opacity:1 }

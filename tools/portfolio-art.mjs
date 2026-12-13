@@ -1,21 +1,21 @@
 export const directions = {
-  'porsche-911-gt3-rs': {color:'#c7d4cb', ink:'#131918', label:'3D / WebGL', hook:'Управлять машиной прямо в браузере', tag:'Три ракурса', modes:['Студия','Профиль','Корма']},
-  okoshko: {color:'#f9a58f',ink:'#371b28',label:'Продукт / Сервис записи',hook:'От свободного окна до подтверждения', tag:'Запись',modes:['Услуга','Время','Запись']},
-  'hse-coffee': {color:'#e4c28a',ink:'#272522',label:'Совместная разработка',hook:'Пары, оценки и дедлайны в Telegram',tag:'Учебный день',modes:['Расписание','Оценки','Дедлайны']},
-  'one-zaabeel': {color:'#c3cfca',ink:'#1a2e3c',label:'Архитектура / Веб',hook:'Маршрут через The Link',tag:'Маршрут по зданию',modes:['Башни','The Link','Резиденции']},
-  faithoverfear: {color:'#d2c2d5',ink:'#252129',label:'Заказная работа / Магазин',hook:'Витрина бренда одежды',tag:'Экраны витрины',modes:['О бренде','Каталог','Сохранённая версия']},
-  latelier: {color:'#dbe4a2',ink:'#272a19',label:'Продукт / Мобильное приложение',hook:'Рецепт из того, что уже есть дома',tag:'От продуктов к блюду',modes:['Продукты','Подбор','Рецепт']},
-  'last-wind': {color:'#d8c0a3',ink:'#2b241f',label:'Скролл-фильм',hook:'Сцена меняется в такт прокрутке',tag:'Слои фильма',modes:['Поле','Ронин','Сцена']},
-  'freelance-bot': {color:'#9eadeb',ink:'#1c223c',label:'Автоматизация',hook:'Из потока заказов в короткий список',tag:'Обработка заказа',modes:['Входящие','Отбор','Черновик']},
-  lektoriy: {color:'#c1d9e7',ink:'#24283b',label:'Совместная разработка',hook:'От записи лекции до конспекта',tag:'Разбор лекции',modes:['Запись','Конспект','Экспорт']},
-  xcelmini: {color:'#c4e3bf',ink:'#18352a',label:'Учебный продукт',hook:'Excel через упражнения в Telegram',tag:'Практика',modes:['Формула','Задание','Результат']},
-  rusjet: {color:'#c6b5ec',ink:'#292139',label:'Независимый веб-концепт',hook:'От перрона до взлёта',tag:'Кадры концепта',modes:['Перрон','Руление','Вечер']},
-  'glavny-geroy': {color:'#e6ab9a',ink:'#381e38',label:'Игровой прототип',hook:'История, в которой можно выбирать',tag:'Схема сценария',modes:['Сцена','Выбор','Продолжение']},
-  orbit: {color:'#a1b9f4',ink:'#161d35',label:'Процедурная 3D-графика',hook:'Атлас вымышленных планет',tag:'Три мира',modes:['Мир 1','Мир 2','Мир 3']},
-  sochi: {color:'#e5cda9',ink:'#3f3028',label:'Командный проект НИУ ВШЭ',hook:'История Сочи через карты и архив',tag:'Слои хроники',modes:['Хроника','Сравнение','Источники']},
-  'vlados-quiz': {color:'#f0c1a0',ink:'#382137',label:'Мультиплеер / Викторина',hook:'Три экрана одной игры',tag:'Роли в викторине',modes:['Ведущий','Зал','Игрок']},
-  'focus-plus': {color:'#e5ce91',ink:'#302727',label:'Учебное исследование',hook:'Один выбор, два ценовых условия',tag:'Схема исследования',modes:['Условие A','Условие B','Протокол']},
-  'b2-sprint': {color:'#cde3aa',ink:'#242c2c',label:'Учебный тренажёр',hook:'Семь дней практики английского',tag:'Учебный маршрут',modes:['Диагностика','Практика','Повторение']}
+  'porsche-911-gt3-rs': {color:'#dddeda',ink:'#161718', label:'3D / WebGL', hook:'Управлять машиной прямо в браузере', tag:'Три ракурса', modes:['Студия','Профиль','Корма']},
+  okoshko: {color:'#e3cfca',ink:'#242021',label:'Продукт / Сервис записи',hook:'От свободного окна до подтверждения', tag:'Запись',modes:['Услуга','Время','Запись']},
+  'hse-coffee': {color:'#d8caba',ink:'#221e1b',label:'Совместная разработка',hook:'Пары, оценки и дедлайны в Telegram',tag:'Учебный день',modes:['Расписание','Оценки','Дедлайны']},
+  'one-zaabeel': {color:'#c5ced1',ink:'#192023',label:'Архитектура / Веб',hook:'Маршрут через The Link',tag:'Маршрут по зданию',modes:['Башни','The Link','Резиденции']},
+  faithoverfear: {color:'#d7cdb5',ink:'#171b24',label:'Заказная работа / Магазин',hook:'Витрина бренда одежды',tag:'Экраны витрины',modes:['О бренде','Каталог','Сохранённая версия']},
+  latelier: {color:'#d1d1b3',ink:'#1c221c',label:'Продукт / Мобильное приложение',hook:'Рецепт из того, что уже есть дома',tag:'От продуктов к блюду',modes:['Продукты','Подбор','Рецепт']},
+  'last-wind': {color:'#d3d0c6',ink:'#191d21',label:'Скролл-фильм',hook:'Сцена меняется в такт прокрутке',tag:'Слои фильма',modes:['Поле','Ронин','Сцена']},
+  'freelance-bot': {color:'#bccad7',ink:'#13181c',label:'Автоматизация',hook:'Из потока заказов в короткий список',tag:'Обработка заказа',modes:['Входящие','Отбор','Черновик']},
+  lektoriy: {color:'#c4d2d3',ink:'#131919',label:'Совместная разработка',hook:'От записи лекции до конспекта',tag:'Разбор лекции',modes:['Запись','Конспект','Экспорт']},
+  xcelmini: {color:'#bccbc0',ink:'#19221e',label:'Учебный продукт',hook:'Excel через упражнения в Telegram',tag:'Практика',modes:['Формула','Задание','Результат']},
+  rusjet: {color:'#c5cdd2',ink:'#171d21',label:'Независимый веб-концепт',hook:'От перрона до взлёта',tag:'Кадры концепта',modes:['Перрон','Руление','Вечер']},
+  'glavny-geroy': {color:'#d9cac0',ink:'#231e1c',label:'Игровой прототип',hook:'История, в которой можно выбирать',tag:'Схема сценария',modes:['Сцена','Выбор','Продолжение']},
+  orbit: {color:'#cbd2d5',ink:'#11171c',label:'Процедурная 3D-графика',hook:'Атлас вымышленных планет',tag:'Три мира',modes:['Мир 1','Мир 2','Мир 3']},
+  sochi: {color:'#d5c6b5',ink:'#251e18',label:'Командный проект НИУ ВШЭ',hook:'История Сочи через карты и архив',tag:'Слои хроники',modes:['Хроника','Сравнение','Источники']},
+  'vlados-quiz': {color:'#cfc9d3',ink:'#1f1b22',label:'Мультиплеер / Викторина',hook:'Три экрана одной игры',tag:'Роли в викторине',modes:['Ведущий','Зал','Игрок']},
+  'focus-plus': {color:'#ded7cb',ink:'#201f1d',label:'Учебное исследование',hook:'Один выбор, два ценовых условия',tag:'Схема исследования',modes:['Условие A','Условие B','Протокол']},
+  'b2-sprint': {color:'#c8d3c8',ink:'#19211e',label:'Учебный тренажёр',hook:'Семь дней практики английского',tag:'Учебный маршрут',modes:['Диагностика','Практика','Повторение']}
 };
 
 const cards = {
@@ -81,7 +81,7 @@ const stepCopy = {
 // a cover, so repeated cards can share a page without SVG fragment collisions.
 const repeat = (size, fn) => Array.from({length:size}, (_,i) => fn(i)).join('');
 const draw = (body, cls='') => `<svg viewBox="0 0 1000 560" class="pm-drawing ${cls}" fill="none" stroke="currentColor" aria-hidden="true">${body}</svg>`;
-const rail = (values,i) => values.map((value,k)=>`<span${k===i?' class="pm-on"':''}>${value}</span>`).join('');
+const rail = (values,i) => values.map((value,k)=>`<span style="--n:${k}"${k===i?' class="pm-on"':''}>${value}</span>`).join('');
 const tick = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path class="pm-move" pathLength="1" d="M5 16l7 7L27 8"/></svg>';
 const dust = (count=12) => repeat(count, n=>`<i class="pm-move pm-dust" style="--y:${(n*31+22)%94}%;--t:${3+n%5}s;--lag:-${(n*.71).toFixed(2)}s"></i>`);
 
@@ -90,17 +90,23 @@ function studyScene(slug,i,name,caption,mode) {
   const heading = `<strong>${name}</strong>`;
   switch (slug) {
     case 'hse-coffee':
-      return `<div class="pm-cup pm-move"><div><i></i><b class="pm-move"></b></div></div>
+      return `<div class="pm-dial">
+          <div class="pm-rotor pm-move"><div class="pm-hand"></div><i class="pm-move"></i></div>
+          <div class="pm-marker" style="--at:${[315,56,180][i]}deg"></div></div>
         <div class="pm-agenda"><small>HSE Coffee &nbsp; / &nbsp; ${mode}</small>
-        <strong class="pm-move">${['10<span class="pm-move">:</span>30','8<span>,</span>5','Пт'][i]}</strong>
-        <p>${['Бизнес-информатика','Средний балл','Сдать задание'][i]}</p>
+        <strong class="pm-time">${['10<span class="pm-move">:</span>30','Балл','Пт'][i]}</strong>
+        <p>${['Бизнес-информатика','Оценки по дисциплинам','Сдать задание'][i]}</p>
         <div class="pm-dates">${rail(['Пн','Вт','Ср','Чт','Пт','Сб'],[1,2,4][i])}</div></div>`;
-    case 'latelier':
-      return `<div class="pm-plate pm-move"><div class="pm-bowl">
-          <div class="pm-rice"></div><div class="pm-egg pm-move"><i></i></div>
-          ${repeat(6,k=>`<div class="pm-leaf pm-move" style="--leaf:${k*61}deg;--lag:-${(k*.58).toFixed(3)}s"></div>`)}
-        </div></div><div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 0${i+1}</small>
+    case 'latelier': {
+      // The recipe illustration unfolds like a botanical engraving.
+      const blade=(n)=>{
+        const x=630+n*31,y=470-n*52,l=93+n*7;
+        return '<g transform="translate('+x+' '+y+') rotate('+(n%2?54:-31)+')"><path class="pm-move pm-vein" style="--lag:'+(.1*n).toFixed(2)+'s" pathLength="1" d="M0 0Q-48 -69 12 -'+l+'Q34 -36 0 0M0 0L12 -'+l+'"/></g>';
+      };
+      return `${draw('<path class="pm-move pm-vein" pathLength="1" d="M571 568Q785 218 884 56"/>'+repeat(8,blade),'pm-herb')}
+        <div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 0${i+1}</small>
         <strong>${['Рис<br>яйцо<br>лук','Жареный<br>рис','15 мин'][i]}</strong>${sub}</div>`;
+    }
     case 'freelance-bot':
       return `<div class="pm-input">${['Telegram','Магазин','Лендинг','Сервис'].map((x,n)=>`<span class="pm-move" style="--lag:-${(n*1.01).toFixed(3)}s">${x}</span>`).join('')}</div>
         ${draw(repeat(4,n=>`<path opacity=".24" d="M210 ${100+n*120}C355 ${100+n*120} 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-${(n*1.01).toFixed(3)}s" pathLength="1" d="M210 ${100+n*120}C355 ${100+n*120} 325 280 444 280"/>`)+
@@ -118,12 +124,12 @@ function studyScene(slug,i,name,caption,mode) {
           <b>${['Аудио','Темы','Word'][i]}</b>${repeat(7,n=>`<i class="pm-move" style="--lag:-${((7-n)*.3).toFixed(3)}s;--length:${[95,75,92,58,86,79,56][n]}%"></i>`)}</div>`;
     case 'vlados-quiz':
       return `<div class="pm-show"><small>Кто знает Владоса?</small>${heading}${sub}</div>
-        <div class="pm-buzzer pm-move"><div class="pm-orbitals pm-move">${'ABCD'.split('').map((letter,n)=>`<span style="--ang:${n*90}deg"><i class="pm-move">${letter}</i></span>`).join('')}</div>
-          <b>${i===2?tick:'?'}</b></div>`;
+        <div class="pm-answers">${'ABCD'.split('').map((letter,n)=>`<div style="--n:${n}"><span class="pm-move">${letter}</span></div>`).join('')}</div>`;
     case 'focus-plus':
       return `<div class="pm-test"><small>Focus+ &nbsp; / &nbsp; ${mode}</small>
-        <div class="pm-test-options">${[0,1].map(n=>`<div>
-          <b class="pm-candy pm-move"><i></i></b><strong>${i===2?['A','B'][n]:[[14,0],[15,1]][i][n]+' ₽'}</strong></div>`).join('')}</div>
+        <div class="pm-test-options">${[0,1].map(n=>`<div><div class="pm-amount">
+          <span class="pm-move">${i===2?['A','B'][n]:[[14,0],[15,1]][i][n]+'<i> ₽</i>'}</span>
+          <b class="pm-move"></b></div></div>`).join('')}</div>
         <small>${i===2?'Условия исследования':'Какую конфету выберете?'}</small></div>`;
     case 'b2-sprint':
       return `${draw(repeat(7,n=>{
@@ -131,7 +137,7 @@ function studyScene(slug,i,name,caption,mode) {
         return `<path d="${path}" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="${path}" pathLength="1" stroke-width="${n===i*3?12:3}" style="--lag:-${(n*.26).toFixed(3)}s"/>`;
       }))}
       <div class="pm-sprint"><small>${caption}</small><strong>B2</strong>
-        <div>${repeat(7,n=>`<b class="${n===i*3?'pm-on':''}">0${n+1}</b>`)}</div></div>`;
+        <div>${repeat(7,n=>`<b style="--n:${n}" class="${n===i*3?'pm-on':''}">0${n+1}</b>`)}</div></div>`;
     case 'okoshko':
       return `<div class="pm-clock pm-move"><div class="pm-hour pm-move"></div><div class="pm-minute pm-move"></div><b>${i===2?tick:''}</b></div>
         <div class="pm-book">${sub}${heading}<div>${rail(i===0?['Стрижка','Укладка']:['17:00','18:30','19:15'],i===0?0:1)}</div></div>`;
@@ -157,18 +163,18 @@ function studyScene(slug,i,name,caption,mode) {
 function overlay(slug) {
   switch (slug) {
     case 'porsche-911-gt3-rs':
-      return `<div class="pm-speed">${repeat(6,k=>`<i class="pm-move" style="--y:${[5,9,13,87,92,95][k]}%;--lag:-${(k*.81).toFixed(3)}s;--t:${(1.45+k*.21).toFixed(3)}s"></i>`)}</div><div class="pm-rpm"><small>GT3 RS</small><b class="pm-move"></b></div>`;
+      return '<div class="pm-rpm"><small>GT3 RS</small></div>';
     case 'rusjet':
-      return `${draw('<path d="M48 502C455 526 679 343 930 64" opacity=".54"/><path class="pm-move pm-flight" pathLength="1" d="M48 502C455 526 679 343 930 64"/><circle cx="48" cy="502" r="8"/><circle cx="930" cy="64" r="8"/>','pm-airway')}`;
+      return '<div class="pm-runway pm-move"></div>';
     case 'one-zaabeel':
-      return `<div class="pm-lift pm-move"></div>${draw('<path class="pm-trace pm-move" pathLength="1" d="M125 560V134L323 69V560M323 340L715 238V142L850 96V560M323 399L715 298V560M715 238L850 267" stroke-width="2"/>','pm-structure')}`;
+      return '<div class="pm-lift pm-move"></div>';
     case 'last-wind': return dust(14);
-    case 'okoshko': return `<div class="pm-rsvp pm-move">Пт &nbsp; 18:30 ${tick}</div>`;
+    case 'okoshko': return `<div class="pm-rsvp pm-move">Пятница &nbsp;&nbsp; 18:30 ${tick}</div>`;
     case 'glavny-geroy': return `<div class="pm-embers">${dust(9)}</div>`;
     case 'orbit':return '<div class="pm-orbit pm-move"><i></i></div><div class="pm-orbit pm-move"><i></i></div>';
     case 'sochi': return '<div class="pm-era pm-move"></div><span class="pm-coast">Сочи</span>';
     case 'faithoverfear': return '<div class="pm-foil pm-move"></div>';
-    case 'xcelmini': return `<span class="pm-formula pm-move">ƒx &nbsp; =СУММ(A1:A5)</span>`;
+    case 'xcelmini': return `<span class="pm-formula pm-move">=СУММ(A1:A5)</span>`;
     default: return '';
   }
 }

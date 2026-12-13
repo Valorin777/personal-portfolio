@@ -3,14 +3,14 @@
 const skyFS = `#version 300 es
 precision highp float;
 uniform vec2 res,centre,pointer;
-uniform float time,radius,roll,drive,zoom;
+uniform float time,radius,roll,drive,zoom,impulse;
 uniform sampler2D milky, randomMap;
 out vec4 frag;
 float gauss(float x){return exp(-x*x);}
 float noise(vec2 p){return texture(randomMap,p).r;}
 float stream(float u,float v,float rate){
   // Concentric coherent filaments advected at different speeds
-  vec2 p=vec2(u-rate*time*.011+v*.046,v);
+  vec2 p=vec2(u-rate*time*.018+v*.046,v);
   float shear = noise(p*vec2(.014,.067)+time*.0009)-.5;
   p.y+=shear*.071;
   float n=noise(p*vec2(.033,.11))*.31+
@@ -36,7 +36,7 @@ void main(){
   vec2 ratio=vec2(res.x/res.y/1.77778,1.);
   vec2 crop=ratio/max(ratio.x,1.);
   vec2 starUV=(uv-vec2(.72,.5))*crop*(.97-.07*zoom)+vec2(.72,.5)-pointer*.009;
-  vec3 sky=texture(milky,starUV).rgb;
+  vec3 sky=texture(milky,starUV).rgb*.82;
   sky=sky*1.22+vec3(.006,.009,.023);
   vec3 col=sky*smoothstep(.988,1.01,r);
   float view=unit.x*.89+unit.y*.24;
@@ -57,7 +57,7 @@ void main(){
     float back=(.53+.47*above)*approaching;
     float braid=gauss((radial-.08)*8.)*.99+gauss((radial-.18)*4.52)*.5
         +gauss((radial-.395)*3.2)*.209+gauss((radial-.69)*2.1)*.07;
-    float radiance=back*braid*(.44+lanes*1.47)*smoothstep(-.014,.016,radial);
+    float radiance=back*braid*(.21+lanes*1.51)*smoothstep(-.014,.016,radial);
     radiance+=back*gauss((r-1.014)*169.)*1.45+back*gauss((r-1.)*47.)*.41;
     radiance+=gauss((r-1.055)*64.)*.42*lanes;
     col+=emit(radiance)*vec3(.83,.94,1.);
@@ -66,7 +66,7 @@ void main(){
   }
 
   // Disk nearest to the camera. The projected orbit forms a thin ellipse.
-  float tilt=.125+pointer.y*.042+.014*sin(time*.27);
+  float tilt=.1+pointer.y*.054+.016*sin(time*.32);
   float v=y/tilt;
   float rad=max(.01,length(vec2(x,v)));
   float fore=1.-smoothstep(-.28,.17,v);
@@ -83,7 +83,7 @@ void main(){
     float mass=smoothstep(1.16,1.52,rad)*(1.-smoothstep(3.2,7.7,rad));
     float clouds=mass*(1.9*gauss((rad-1.58)*1.95)+.91*gauss((rad-2.14)*1.38)+.37*gauss((rad-3.04)*.84)+.097);
     float filament=gauss((rad-1.42)*23.)+gauss((rad-2.25)*27.)*.41;
-    float fire=front*doppler*lane*((.22+grain*1.15)*clouds+filament);
+    float fire=front*doppler*lane*((.12+grain*1.08)*clouds+filament);
     col=mix(col,col*.36,min(.8,fire*.45));
     col+=emit(fire);
     col+=vec3(.04,.19,.53)*clouds*front*lane;
@@ -98,8 +98,17 @@ void main(){
   col+=vec3(.12,.25,.64)*gauss(point.y*40.)*gauss(point.x*.75)*.59;
   col+=vec3(.14,.28,.59)*exp(-1.3*abs(y+.14))*exp(-.17*d)*(.33+drive);
   col+=vec3(.017,.035,.065)*pow(max(0.,1.-r*.77),2.);
-  col=1.-exp(-col*1.28);
-  col=mix(col,col*vec3(.72,.86,1.)+drive*vec3(.15,.21,.36),drive);
+  // Scattered silver light, caustics and the sliding ring of the pulse
+  float flash=gauss((r-1.05-3.5*(1.-impulse))*9.)*impulse;
+  float spin=atan(p.y,p.x)-time*.23;
+  float bead=pow(max(0.,cos(spin*4.)),12.)*exp(-k*13.);
+  col+=vec3(.56,.64,.68)*(flash*.7+bead*.48);
+  float grey=dot(col,vec3(.23,.63,.14));
+  grey=1.-exp(-pow(grey,1.08)*1.23);
+  col=mix(vec3(grey*.975,grey*.99,grey),1.-exp(-col*1.21),.085);
+  col*=1.-.33*(1.-smoothstep(.15,.55,r));
+
+  col=mix(col,col*vec3(.96,.97,1.)+drive*vec3(.085,.091,.11),drive);
   col+=(dust-.5)*.018;
   frag=vec4(col,1.);
 }`;
@@ -121,6 +130,8 @@ void main(){
   vec2 dir=vec2(cos(a),sin(a));
   vec2 loc=dir*dist*max(res.x,res.y)/z-pointer*res*.014/z;
   float r=length(loc)/radius;
+  float twist=(.026*sin(.6*time+dist*5.)+.3*drive)*exp(-abs(r-1.)*.39);
+  loc+=vec2(-dir.y,dir.x)*radius*twist;
   float op=smoothstep(.12,.26,z)*(1.-smoothstep(.96,1.09,z));
   float power=rnd(i*11.427);
   op*=mix(smoothstep(1.066,1.4,r),1.,min(1.,drive*2.));
@@ -138,7 +149,7 @@ in vec2 pos;
 out vec4 frag;
 void main(){
   float f=max(0.,1.-dot(pos,pos));
-  frag=vec4(vec3(.71,.85,1.)*f*lum,1.);
+  frag=vec4(vec3(.94,.97,1.)*f*lum,1.);
 }`;
 
 function build(canvas,gl) {
@@ -153,7 +164,7 @@ function build(canvas,gl) {
     gl.linkProgram(p);
     if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
     const u={};
-    for(const name of ['milky','randomMap','time','res','centre','roll','drive','pointer','radius','zoom','travel','scale'])u[name]=gl.getUniformLocation(p,name);
+    for(const name of ['milky','randomMap','time','res','centre','roll','drive','pointer','radius','zoom','travel','scale','impulse'])u[name]=gl.getUniformLocation(p,name);
     return {p,u};
   }
   const sky=program(spaceVS,skyFS),points=program(starVS,starFS);
@@ -162,7 +173,7 @@ function build(canvas,gl) {
   const narrow=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
   const follow={x:0,y:0},cursor={x:0,y:0};
   let active=true,frame,clock=0,then=0,progress=0,pace=0,push=0,travel=0,ratio=1,boot=0,budget=2100000,slow=0;
-  let loaded=false;
+  let loaded=false, impulse=0, targetPressure=0, pressure=0;
   const n=512, pixels=new Uint8Array(n*n*4);
   let seed=217483;
   for(let i=0;i<pixels.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;pixels[i]=seed>>>24;}
@@ -201,19 +212,21 @@ function build(canvas,gl) {
       if(dt>.031&&boot>=1)slow++;else slow=Math.max(0,slow-.6);
       if(slow>27&&budget>660000){budget*=.68;slow=0;size();}
       boot=Math.min(1,boot+dt*.72);
-      clock+=dt*(1+pace*3.7);
+      pressure+=(targetPressure-pressure)*(1.-Math.exp(-dt*5.8));
+      clock+=dt*(1+pace*5.4+pressure*2.9);
+      impulse=Math.max(0,impulse-dt*.72);
       push*=Math.exp(-dt*2.5);
       pace+=(push-pace)*(1-Math.exp(-dt*7.9));
       travel+=dt*(.008+pace*.63);
       follow.x+=(cursor.x-follow.x)*k;follow.y+=(cursor.y-follow.y)*k;
-    }else{boot=1;pace=0;push=0;}
+    }else{boot=1;pace=0;push=0;pressure=0;impulse=0;}
     const mob=narrow.matches,w=canvas.width,h=canvas.height;
     const stage=paused?0:progress;
     const zoom=stage*stage*(3.-2.*stage);
-    const drive=Math.min(1,pace+.91*Math.sin(zoom*3.141593)+.17*(1.-boot));
-    const cx=(mob?.641:.742)+follow.x*.016;
-    const cy=(mob?.379:.523)+follow.y*.019;
-    const rad=(mob?Math.min(w*.239,h*.147):Math.min(w*.148,h*.268))*(1+zoom*zoom*4.6+.11*pace-.23*Math.pow(1-boot,3));
+    const drive=Math.min(1,pace+.29*pressure+.87*Math.sin(zoom*3.141593)+.17*(1.-boot));
+    const cx=(mob?.605:.751)+follow.x*.019;
+    const cy=(mob?.382:.51)+follow.y*.022;
+    const rad=(mob?Math.min(w*.251,h*.15):Math.min(w*.155,h*.277))*(1+zoom*zoom*4.6+.11*pace+.045*pressure-.23*Math.pow(1-boot,3));
     function use({p,u}){
       gl.useProgram(p);
       gl.uniform2f(u.res,w,h);gl.uniform2f(u.centre,cx+(.5-cx)*zoom,cy+(.5-cy)*zoom);
@@ -223,8 +236,8 @@ function build(canvas,gl) {
     gl.disable(gl.BLEND);
     use(sky);
     gl.uniform1i(sky.u.milky,0);gl.uniform1i(sky.u.randomMap,1);
-    gl.uniform1f(sky.u.roll,(mob?.316:.347)+follow.x*.085+.029*Math.sin(clock*.31)+.75*zoom+.16*pace);
-    gl.uniform1f(sky.u.zoom,zoom);
+    gl.uniform1f(sky.u.roll,(mob?.31:.312)+follow.x*.132+.048*Math.sin(clock*.31)+.85*zoom+.27*pace+.21*pressure);
+    gl.uniform1f(sky.u.zoom,zoom);gl.uniform1f(sky.u.impulse,impulse);
     gl.drawArrays(gl.TRIANGLES,0,3);
     use(points);
     gl.uniform1f(points.u.travel,travel+zoom*.4);gl.uniform1f(points.u.scale,ratio);
@@ -237,7 +250,10 @@ function build(canvas,gl) {
     cursor.x=ev.clientX/innerWidth*2-1;cursor.y=1-ev.clientY/innerHeight*2;
   },{passive:true});
   canvas.closest('.cosmos').addEventListener('pointerleave',()=>{cursor.x=cursor.y=0;});
-  document.addEventListener('flight:boost',()=>{push=1.9;request();});
+  document.addEventListener('flight:boost',()=>{push=1.8;impulse=1;request();});
+  const focus=document.querySelector('.gravity');
+  focus.addEventListener('pointerdown',e=>{targetPressure=1;focus.setPointerCapture(e.pointerId);});
+  for(const name of ['pointerup','lostpointercapture','pointercancel'])focus.addEventListener(name,()=>targetPressure=0);
   document.addEventListener('flight:scroll',e=>{progress=e.detail;request();});
   document.addEventListener('visibilitychange',()=>{then=0;request();});
   new MutationObserver(request).observe(el,{attributes:true,attributeFilter:['class']});
