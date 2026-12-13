@@ -1,0 +1,147 @@
+/* A short profile set as a spread, with a photographic plate and a running folio. */
+.bio {
+  --hair: color-mix(in srgb,var(--ink) 32%, transparent);
+  --column: clamp(24px, 3.2vw, 88px);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  container-type: inline-size;
+}
+.bio a, .bio button { transition: color .22s ease }
+.bio a:hover, .bio button:hover, .bio a:focus-visible { color: var(--accent) }
+.bio svg { flex: none; transition: transform .42s var(--ease) }
+.bio .bio-mono {
+  font: normal 500 clamp(10px,.82vw,14px)/1.35 "SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  letter-spacing: .035em; text-transform: uppercase;
+}
+.bio-cover, .bio-practice, .bio-method {
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+  column-gap: var(--column);
+}
+.bio-cover { padding: clamp(24px,3vw,72px) 0 clamp(58px,7vw,162px) }
+.bio-intro { display: flex; flex-direction: column; min-width: 0 }
+.bio h1, .bio h2, .bio h3 {
+  font-weight: 700;
+  letter-spacing: -.072em;
+  line-height: .96;
+  margin: 0;
+  text-wrap: initial;
+}
+.bio-intro h1 {
+  font-size: 11vw; font-size: 11.85cqw;
+  line-height: .88;
+  letter-spacing: -.082em;
+  margin: -.045em 0 .36em -.055em;
+}
+.bio-intro h1 > span { display: block; overflow: clip; padding: 0 0 .26em; margin-bottom: -.26em }
+.bio-intro h1 > span > span { display: block }
+.bio-statement {
+  max-width: 22em; padding-inline-end: 4%;
+  font-size: clamp(22px,2.4vw,60px); line-height: 1.075;
+  letter-spacing: -.049em; text-wrap: pretty; margin-block: auto;
+}
+.bio-statement p+p { color: #595952; margin-top: .55em; font-size: .73em; letter-spacing: -.035em; line-height: 1.25 }
+.bio-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .3em clamp(18px,2.5vw,56px);
+  padding-top: clamp(19px,3vw,65px);
+}
+.bio-links a, .bio-caption a, .bio-case {
+  display: inline-flex; gap: .48em; align-items: center; min-height: 44px;
+  font-size: clamp(14px,1.13vw,22px); letter-spacing: -.025em; font-weight: 500;
+}
+.bio-links a svg { transform: rotate(90deg) }
+.bio-links a:hover svg { transform: translateY(3px) rotate(90deg) }
+.bio-links a:last-child svg, .bio-caption a svg, .bio-case svg { transform: rotate(-45deg) }
+.bio-links a:last-child:hover svg,.bio-caption a:hover svg,.bio-case:hover svg { transform: translate(2px,-2px) rotate(-45deg) }
+.bio-plates { display: flex; flex-direction: column; min-width: 0 }
+.bio-film { position: relative; flex: 1; min-height: 39vw; min-height: 42cqw; overflow: hidden; background: #d3d2c9; isolation: isolate; touch-action: pan-y pinch-zoom }
+.bio-shot { position: absolute; inset: 0; display: block; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-user-drag: none }
+.bio-shot:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px }
+.bio-film img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center;
+  filter: grayscale(1) contrast(1.09);
+  transition: filter .65s ease;
+}
+.bio-shot:first-child img { object-position: 69% center }
+.bio-shot:nth-child(3) img { object-position: 77% center }
+.bio-shot:is(:hover,:focus-visible) img { filter: grayscale(0) contrast(1) }
+.bio-caption {
+  display: flex; gap: 10px; align-items: center; min-height: 44px; margin-top: 6px;
+  justify-content: space-between;
+}
+.bio-caption a .bio-mono { margin-right: clamp(6px,1vw,22px); color: var(--accent); white-space: nowrap }
+.bio-switch { display: flex; margin-right: -8px; align-self: stretch }
+.bio-switch button {
+  padding: 0; min-width: 44px; min-height: 44px; display: grid; place-items: center;
+  background: none; border: 0; font-size: clamp(23px,2vw,38px);
+}
+.bio-switch button:first-child { transform: rotate(180deg) }
+.bio-switch button:hover svg { transform: translateX(4px) }
+.bio-practice, .bio-method { border-top: 1px solid; padding-block: clamp(22px,2.5vw,60px) clamp(65px,8vw,180px) }
+.bio-spine {
+  position: sticky; top: clamp(32px,9vh,135px); align-self: start;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.bio .bio-spine h2, .bio .bio-method h2 { font-size: clamp(46px,6.6vw,166px); font-size: 7.3cqw; margin-left: -.045em }
+.bio-count {
+  font: italic 400 min(25vw,43vh)/.93 "Times New Roman",Times,serif;
+  display: none; color: var(--accent); margin: .15em 0 0 -.03em;
+  letter-spacing: -.07em; font-variant-numeric: lining-nums tabular-nums;
+}
+.bio-count div { height: .93em; overflow: hidden; padding-right: .11em }
+.bio-count span { display: block; transition: transform .75s var(--ease); transform: translateY(var(--folio,0)) }
+.bio-project { display: grid; justify-items: start; padding-bottom: clamp(38px,5vw,90px) }
+.bio-project+.bio-project { padding-top: clamp(25px,2.5vw,60px); border-top: 1px solid var(--hair) }
+.bio-project:last-child { padding-bottom: 0 }
+.bio-project .bio-mono { position: relative; padding-left: 2.8em }
+.bio-project .bio-mono span { color: var(--accent); position: absolute; left: 0 }
+.bio .bio-project h3 { font-size: clamp(26px,4.6vw,108px); font-size: 4.95cqw; margin-block: .45em .35em }
+.bio-copy, .bio-method p, .bio-source p {
+  max-width: 36em; font-size: clamp(17px,1.5vw,34px); line-height: 1.35;
+  letter-spacing: -.028em; text-wrap: pretty;
+}
+.bio-stack { margin: 1.25em 0 1.6em; color: #585851; font-size: clamp(14px,1.08vw,24px); letter-spacing: -.018em; line-height: 1.42 }
+.bio-case { border-bottom: 1px solid; font-size: clamp(17px,1.6vw,34px); gap: .5em; padding-block: .35em; line-height: 1.2 }
+.bio-case sup { font: 500 .6em/1 monospace; color: var(--accent); align-self: flex-start; margin: .18em 0 0 -.45em }
+.bio-method p:first-child { font-size: clamp(28px,3vw,72px); letter-spacing: -.046em; line-height: 1.06 }
+.bio-method p+p, .bio-source p+p { margin-top: 1em }
+.bio-method .bio-case { margin-top: 1.5em }
+.bio h1.bio-credits-title {
+  font-size: clamp(55px,10.6vw,220px); line-height: .88;
+  margin: .4em 0 .7em -.05em;
+}
+.bio-source {
+  display: grid; grid-template-columns: 1fr 4fr 6fr; gap: var(--column);
+  border-top: 1px solid; padding-block: clamp(20px,2.15vw,50px) clamp(46px,5vw,130px);
+}
+.bio-source .bio-mono { color: var(--accent) }
+.bio .bio-source h2 { font-size: clamp(28px,3vw,72px); line-height: 1.05; letter-spacing: -.06em; text-wrap: balance }
+.bio-source a { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px }
+@media (min-width: 761px) and (min-height: 530px) {
+  .bio-count.ready { display: flex }
+}
+@media (max-width: 760px) {
+  .bio-cover, .bio-practice, .bio-method { grid-template-columns: 1fr; gap: 30px }
+  .bio-intro h1 { font-size: 20.25vw; font-size: 22.9cqw; margin-bottom: .35em; line-height: .91 }
+  .bio-intro h1 > span { padding-bottom: .22em; margin-bottom: -.22em }
+  .bio-statement { font-size: clamp(23px,5.3vw,34px); padding: 0 }
+  .bio-links { padding-top: 14px; justify-content: space-between; gap: .1em 8px }
+  .bio-links a { gap: .21em; font-size: clamp(12px,3.55vw,16px) }
+  .bio-cover { gap: 14px }
+  .bio-film { min-height: 0; flex: none; aspect-ratio: 1.08 }
+  .bio-spine { position: relative; top: 0 }
+  .bio .bio-spine h2,.bio .bio-method h2 { font-size: 12.8vw; font-size: 14cqw }
+  .bio .bio-project h3 { font-size: 9.5vw; font-size: 10.4cqw }
+  .bio-caption { gap: 2px }
+  .bio-caption a { font-size: clamp(12px,3.55vw,16px); gap: .3em }
+  .bio-caption a span.bio-mono { font-size: 10px; margin-right: 4px }
+  .bio-source { grid-template-columns: 1fr auto; gap: 18px }
+  .bio-source .bio-mono { grid-column: 2; grid-row: 1; padding-top: 4px }
+  .bio-source h2 { grid-column: 1; grid-row: 1 }
+  .bio-source div { grid-column: 1 / -1 }
+  .bio h1.bio-credits-title { font-size: 14.8vw; line-height: .98 }
+}
+.motion-paused .bio * { animation: none !important; transition: none !important }
+@media (prefers-reduced-motion: reduce) {
+  .bio * { animation: none !important; transition: none !important }
+}

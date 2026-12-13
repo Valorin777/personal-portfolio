@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#f6f5f0">
 <title>XcelMini — Валерий Чарыгин</title>
 <meta name="description" content="Excel-тренер в Telegram: короткие уроки, самостоятельная практика и 30 заданий в сюжетном квесте. При входе из Telegram прогресс сохраняется в аккаунте.">
 <link rel="canonical" href="https://valorininfo.online/projects/xcelmini.html">
@@ -9,98 +9,159 @@
 <meta property="og:description" content="Excel-тренер в Telegram: короткие уроки, самостоятельная практика и 30 заданий в сюжетном квесте. При входе из Telegram прогресс сохраняется в аккаунте.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://valorininfo.online/assets/v5/xcelmini-site.jpg">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../portfolio.css?v=10.0">
-<link rel="stylesheet" href="../project-motion.css?v=10.0">
-<link rel="stylesheet" href="../orbit.css?v=10.0">
+<link rel="icon" href="../icon.svg?v=11.0" type="image/svg+xml">
+
+<link rel="stylesheet" href="../portfolio.css?v=11.0">
+<link rel="stylesheet" href="../project-motion.css?v=11.0">
+<link rel="stylesheet" href="../cuts.css?v=11.0">
+<link rel="stylesheet" href="../press.css?v=11.0">
+<link rel="stylesheet" href="../print-cases.css?v=11.0">
 <script defer src="../gsap.min.js"></script>
-<script defer src="../portfolio.js?v=10.0"></script>
-<link rel="stylesheet" href="../chapter.css?v=10.0">
-<script defer src="../chapter.js?v=10.0"></script>
-<link rel="stylesheet" href="../cuts.css?v=10.0">
-<script defer src="../cuts.js?v=10.0"></script>
+<script defer src="../CustomEase.min.js"></script>
+<script defer src="../ScrollTrigger.min.js"></script>
+<script defer src="../SplitText.min.js"></script>
+<script defer src="../portfolio.js?v=11.0"></script>
+<script defer src="../cuts.js?v=11.0"></script>
+<script defer src="../press.js?v=11.0"></script>
+<script defer src="../print-cases.js?v=11.0"></script>
 </head>
-<body class="case" id="top" style="--case-accent:#bccbc0">
+<body class="case print-case" id="top">
 <a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg></a>
-  <nav class="head-links" aria-label="Главная навигация">
-    <a class="shortlist" href="../index.html#selected">Избранное</a>
-    <a href="../work.html">Проекты<sup>17</sup></a>
-    <a href="../about.html">Обо мне</a>
-  </nav>
-  <div class="head-actions">
-    <button type="button" class="motion-control" data-motion-control hidden aria-pressed="false"></button>
-    <a class="head-contact" href="../index.html#contact">Связаться <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </div>
+ <a class="press-brand brand" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg><span>Валерий Чарыгин</span></a>
+ <div class="city-time" hidden>Москва <time data-city></time></div>
+ <nav class="head-links" aria-label="Главная навигация">
+   <a href="../work.html">Проекты<sup>17</sup></a>
+   <a href="../about.html">Обо мне</a>
+ </nav>
+ <div class="press-actions"><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false" aria-label="Пауза анимации"><i></i><i></i></button>
+ <a class="head-contact" href="#contact">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
-<main id="main-content">
-  <section class="shell case-lead">
-    <div class="case-breadcrumb"><a href="../work.html">Все проекты</a><p class="meta">Учебный продукт</p></div>
-    <div class="case-heading"><h1>XcelMini</h1><p>Excel-тренер в Telegram: короткие уроки, самостоятельная практика и 30 заданий в сюжетном квесте. При входе из Telegram прогресс сохраняется в аккаунте.</p></div>
-    <div class="case-actions">
-      <a class="pill primary" href="https://valorin777.github.io/xcelmini/" target="_blank" rel="noopener noreferrer"><span>Открыть тренажёр</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="text-arrow" href="#case-story">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+<main class="pc-main" id="main-content">
+  <article aria-labelledby="pc-name">
+    <div class="shell">
+      <div class="pc-topline pc-mono">
+        <a href="../work.html" aria-label="Все проекты"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg> Все проекты</a>
+        <span>Учебный продукт</span>
+        <span class="pc-count"><b>12</b> / 17</span>
+      </div>
+      <div class="pc-mast">
+        <h1 id="pc-name" style="--pc-size:10.1vw">XcelMini</h1>
+        <a class="pc-cta" href="https://valorin777.github.io/xcelmini/" target="_blank" rel="noopener noreferrer"><span>Открыть тренажёр</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <figure class="pc-photo" data-hero-image>
+        <div class="pc-window"><div class="art" data-art="xcelmini" data-art-type="capture" style="--art-accent:#bccbc0;--art-ink:#19221e"><img class="art-image " src="../assets/v5/xcelmini-site.jpg" alt="Жёлтый главный экран Excel-тренера XcelMini с персонажем и учебной таблицей" loading="eager" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><span class="pm-formula pm-move">=СУММ(A1:A5)</span></div></div></div>
+        <figcaption>
+          <a href="#case-story" class="pc-mono">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+          <span>XcelMini — фрагмент главного экрана опубликованного Excel-тренера.</span>
+        </figcaption>
+      </figure>
     </div>
-    <figure class="case-art" data-hero-image><div class="art" data-art="xcelmini" data-art-type="capture" style="--art-accent:#bccbc0;--art-ink:#19221e"><img class="art-image " src="../assets/v5/xcelmini-site.jpg" alt="Жёлтый главный экран Excel-тренера XcelMini с персонажем и учебной таблицей" loading="eager" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><span class="pm-formula pm-move">=СУММ(A1:A5)</span></div></div><figcaption>XcelMini — фрагмент главного экрана опубликованного Excel-тренера.</figcaption></figure>
-  </section>
-  <div class="paper case-paper" id="case-story">
-    <div class="shell case-information">
-      <section class="case-row" aria-labelledby="task-title">
-        <h2 id="task-title">Задача</h2><div class="case-prose"><p>Собрать обучение основам Excel в короткий маршрут, который удобно проходить с телефона: объяснение темы, понятный пример, практика и проверка знаний.</p><p>Отделить упражнения после уроков от самостоятельного квеста. Вместо повторяющихся вопросов предложить задачи про фестиваль, кофейню, поездку и другие узнаваемые ситуации.</p></div>
-      </section>
-      <section class="case-row" aria-labelledby="build-title">
-        <h2 id="build-title">Как устроено</h2><div class="case-prose"><p>Интерфейс написан на React и TypeScript и собирается через Vite. Статическая версия размещена на GitHub Pages, открывается в браузере и запускается внутри Telegram через кнопку бота.</p><p>API и Telegram-бот работают на Node.js на отдельном VPS. Сервер проверяет подпись Telegram, сохраняет прогресс в SQLite и обращается к AI через OpenRouter. Ключи остаются на сервере; в браузере результаты дополнительно сохраняются локально.</p><ul class="tags" aria-label="Технологии"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Telegram</li></ul></div>
-      </section>
-    </div>
-    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#bccbc0;--art-ink:#19221e">
-  <div class="shell study-head"><h2 id="scenario-title">Практика</h2><p class="meta">Иллюстрация сценария</p></div>
-  <div class="shell study-layout">
-    <div class="study-controls" data-study-controls hidden>
-      <div class="study-buttons" role="group" aria-label="Выбрать шаг">
-        <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span>1</span>Формула<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span>2</span>Задание<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span>3</span>Результат<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="case-story" class="shell pc-overview">
+      <aside class="pc-guide" aria-label="Разделы проекта">
+        <nav class="pc-nav pc-mono" aria-label="В этом проекте">
+          <a href="#case-story">Задача</a>
+          <a href="#build">Как устроено</a>
+          <a href="#frames">Практика</a>
+          <a href="#features">Возможности</a>
+          <a href="#status">Статус</a>
+        </nav>
+      </aside>
+      <div class="pc-story">
+        <p class="pc-intro">Excel-тренер в Telegram: короткие уроки, самостоятельная практика и 30 заданий в сюжетном квесте. При входе из Telegram прогресс сохраняется в аккаунте.</p>
+        <section class="pc-essay" aria-labelledby="task-title">
+          <h2 id="task-title">Задача</h2><div class="pc-copy"><p>Собрать обучение основам Excel в короткий маршрут, который удобно проходить с телефона: объяснение темы, понятный пример, практика и проверка знаний.</p><p>Отделить упражнения после уроков от самостоятельного квеста. Вместо повторяющихся вопросов предложить задачи про фестиваль, кофейню, поездку и другие узнаваемые ситуации.</p></div>
+        </section>
+        <section id="build" class="pc-essay" aria-labelledby="build-title">
+          <h2 id="build-title">Как устроено</h2><div class="pc-copy"><p>Интерфейс написан на React и TypeScript и собирается через Vite. Статическая версия размещена на GitHub Pages, открывается в браузере и запускается внутри Telegram через кнопку бота.</p><p>API и Telegram-бот работают на Node.js на отдельном VPS. Сервер проверяет подпись Telegram, сохраняет прогресс в SQLite и обращается к AI через OpenRouter. Ключи остаются на сервере; в браузере результаты дополнительно сохраняются локально.</p><ul class="tags" aria-label="Технологии"><li>React</li><li>TypeScript</li><li>Node.js</li><li>SQLite</li><li>Telegram</li></ul></div>
+        </section>
       </div>
     </div>
-    <div class="study-scenes"><figure id="study-0" class="study-frame" data-frame="0">
-      <div class="study-media art" data-art="xcelmini" data-shot="0"><div class="pm-box" role="img" aria-label="XcelMini. =СУММ(A1:A5). Урок по формулам">
+    <section class="pc-contact-sheet" id="frames" aria-labelledby="scenario-title" data-study style="--art-accent:#bccbc0;--art-ink:#19221e">
+    <div class="shell pc-spread">
+      <div class="pc-spine">
+        <p class="pc-mono">Иллюстрация сценария</p>
+        <h2 id="scenario-title">Практика</h2>
+        <div class="pc-controls" data-study-controls hidden>
+          <div class="pc-steps" role="group" aria-label="Выбрать кадр">
+          <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span class="pc-mono" aria-hidden="true">01</span><span>Формула</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span class="pc-mono" aria-hidden="true">02</span><span>Задание</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span class="pc-mono" aria-hidden="true">03</span><span>Результат</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+          <div class="pc-pager">
+            <button type="button" data-skip="-1" aria-label="Предыдущий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+            <button type="button" data-skip="1" aria-label="Следующий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="pc-frames" aria-live="polite">
+        <figure id="study-0" class="pc-frame" data-frame="0">
+          <div class="study-media art" data-art="xcelmini" data-shot="0"><div class="pm-box" role="img" aria-label="XcelMini. =СУММ(A1:A5). Урок по формулам">
       <div class="pm-stage" aria-hidden="true"><div class="pm-sheet"><div><small>ƒx</small><strong>=СУММ(A1:A5)</strong></div>
       <div class="pm-cells"><b class="" style="--lag:0.000s"></b><b class="" style="--lag:0.044s">A</b><b class="" style="--lag:0.088s">B</b><b class="" style="--lag:0.132s">C</b><b class="" style="--lag:0.176s">1</b><b class="pm-move" style="--lag:0.220s">12</b><b class="" style="--lag:0.264s"></b><b class="" style="--lag:0.308s"></b><b class="" style="--lag:0.352s">2</b><b class="pm-move" style="--lag:0.396s">25</b><b class="" style="--lag:0.440s"></b><b class="" style="--lag:0.484s"></b><b class="" style="--lag:0.528s">3</b><b class="pm-move" style="--lag:0.572s">14</b><b class="" style="--lag:0.616s"></b><b class="" style="--lag:0.660s"></b><b class="" style="--lag:0.704s">4</b><b class="pm-move" style="--lag:0.748s">7</b><b class="" style="--lag:0.792s"></b><b class="" style="--lag:0.836s"></b><b class="" style="--lag:0.880s">5</b><b class="pm-move" style="--lag:0.924s">22</b><b class="" style="--lag:0.968s"></b><b class="" style="--lag:1.012s"></b><b class="" style="--lag:1.056s">6</b><b class="pm-move" style="--lag:1.100s">?</b><b class="" style="--lag:1.144s"></b><b class="" style="--lag:1.188s"></b></div></div></div>
     </div></div>
-      <figcaption><strong>Формула</strong><span>Перед практикой тренажёр даёт короткий урок.</span></figcaption>
-    </figure><figure id="study-1" class="study-frame" data-frame="1">
-      <div class="study-media art" data-art="xcelmini" data-shot="1"><div class="pm-box" role="img" aria-label="XcelMini. Заполните итог. Практическое задание">
+          <figcaption><span class="pc-mono">01 / 03</span><span><strong class="sr">Формула. </strong>Перед практикой тренажёр даёт короткий урок.</span></figcaption>
+        </figure><figure id="study-1" class="pc-frame" data-frame="1">
+          <div class="study-media art" data-art="xcelmini" data-shot="1"><div class="pm-box" role="img" aria-label="XcelMini. Заполните итог. Практическое задание">
       <div class="pm-stage" aria-hidden="true"><div class="pm-sheet"><div><small>ƒx</small><strong>=СУММ(…)</strong></div>
       <div class="pm-cells"><b class="" style="--lag:0.000s"></b><b class="" style="--lag:0.044s">A</b><b class="" style="--lag:0.088s">B</b><b class="" style="--lag:0.132s">C</b><b class="" style="--lag:0.176s">1</b><b class="pm-move" style="--lag:0.220s">12</b><b class="" style="--lag:0.264s"></b><b class="" style="--lag:0.308s"></b><b class="" style="--lag:0.352s">2</b><b class="pm-move" style="--lag:0.396s">25</b><b class="" style="--lag:0.440s"></b><b class="" style="--lag:0.484s"></b><b class="" style="--lag:0.528s">3</b><b class="pm-move" style="--lag:0.572s">14</b><b class="" style="--lag:0.616s"></b><b class="" style="--lag:0.660s"></b><b class="" style="--lag:0.704s">4</b><b class="pm-move" style="--lag:0.748s">7</b><b class="" style="--lag:0.792s"></b><b class="" style="--lag:0.836s"></b><b class="" style="--lag:0.880s">5</b><b class="pm-move" style="--lag:0.924s">22</b><b class="" style="--lag:0.968s"></b><b class="" style="--lag:1.012s"></b><b class="" style="--lag:1.056s">6</b><b class="pm-move" style="--lag:1.100s">?</b><b class="" style="--lag:1.144s"></b><b class="" style="--lag:1.188s"></b></div></div></div>
     </div></div>
-      <figcaption><strong>Задание</strong><span>Пользователь применяет формулу на задании.</span></figcaption>
-    </figure><figure id="study-2" class="study-frame" data-frame="2">
-      <div class="study-media art" data-art="xcelmini" data-shot="2"><div class="pm-box" role="img" aria-label="XcelMini. Миссия пройдена. Прогресс сохранён">
+          <figcaption><span class="pc-mono">02 / 03</span><span><strong class="sr">Задание. </strong>Пользователь применяет формулу на задании.</span></figcaption>
+        </figure><figure id="study-2" class="pc-frame" data-frame="2">
+          <div class="study-media art" data-art="xcelmini" data-shot="2"><div class="pm-box" role="img" aria-label="XcelMini. Миссия пройдена. Прогресс сохранён">
       <div class="pm-stage" aria-hidden="true"><div class="pm-sheet"><div><small>ƒx</small><strong>=СУММ(A1:A5)</strong></div>
       <div class="pm-cells"><b class="" style="--lag:0.000s"></b><b class="" style="--lag:0.044s">A</b><b class="" style="--lag:0.088s">B</b><b class="" style="--lag:0.132s">C</b><b class="" style="--lag:0.176s">1</b><b class="pm-move" style="--lag:0.220s">12</b><b class="" style="--lag:0.264s"></b><b class="" style="--lag:0.308s"></b><b class="" style="--lag:0.352s">2</b><b class="pm-move" style="--lag:0.396s">25</b><b class="" style="--lag:0.440s"></b><b class="" style="--lag:0.484s"></b><b class="" style="--lag:0.528s">3</b><b class="pm-move" style="--lag:0.572s">14</b><b class="" style="--lag:0.616s"></b><b class="" style="--lag:0.660s"></b><b class="" style="--lag:0.704s">4</b><b class="pm-move" style="--lag:0.748s">7</b><b class="" style="--lag:0.792s"></b><b class="" style="--lag:0.836s"></b><b class="" style="--lag:0.880s">5</b><b class="pm-move" style="--lag:0.924s">22</b><b class="" style="--lag:0.968s"></b><b class="" style="--lag:1.012s"></b><b class="" style="--lag:1.056s">6</b><b class="pm-move" style="--lag:1.100s">80</b><b class="" style="--lag:1.144s"></b><b class="" style="--lag:1.188s"></b></div></div></div>
     </div></div>
-      <figcaption><strong>Результат</strong><span>Прогресс квеста сохраняется в приложении.</span></figcaption>
-    </figure></div>
-  </div>
-</section>
-    <div class="shell case-information">
-      <section class="case-row features" aria-labelledby="features-title">
+          <figcaption><span class="pc-mono">03 / 03</span><span><strong class="sr">Результат. </strong>Прогресс квеста сохраняется в приложении.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+    <div class="shell">
+      <section id="features" class="pc-features" aria-labelledby="features-title">
         <h2 id="features-title">Возможности</h2>
-        <div class="feature-notes"><article data-reveal><h3>Уроки и практика</h3><p>Десять тем ведут от адресов ячеек и первых формул до условий, сортировки и процентов. Объяснения сопровождаются примерами и тестами.</p></article><article data-reveal><h3>Десять сюжетных миссий</h3><p>Тридцать самостоятельных заданий предлагают считать расходы, читать таблицы, выбирать формулы и находить ошибки. Таймер можно отключить.</p></article><article data-reveal><h3>Прогресс и награды</h3><p>Пройденные уроки и шаги квеста сохраняются в аккаунте Telegram. За прохождение маршрута пользователь получает три награды.</p></article><article data-reveal><h3>Помощник по Excel</h3><p>Готовые подсказки и подключённый AI-помощник позволяют вернуться к объяснению темы и задать свой вопрос.</p></article></div>
+        <div class="pc-list">
+        <div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">01</span>
+          <h3>Уроки и практика</h3><p>Десять тем ведут от адресов ячеек и первых формул до условий, сортировки и процентов. Объяснения сопровождаются примерами и тестами.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">02</span>
+          <h3>Десять сюжетных миссий</h3><p>Тридцать самостоятельных заданий предлагают считать расходы, читать таблицы, выбирать формулы и находить ошибки. Таймер можно отключить.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">03</span>
+          <h3>Прогресс и награды</h3><p>Пройденные уроки и шаги квеста сохраняются в аккаунте Telegram. За прохождение маршрута пользователь получает три награды.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">04</span>
+          <h3>Помощник по Excel</h3><p>Готовые подсказки и подключённый AI-помощник позволяют вернуться к объяснению темы и задать свой вопрос.</p>
+        </div>
+        </div>
       </section>
-      <section class="case-row status" aria-labelledby="status-title">
-        <h2 id="status-title">Статус</h2><div class="case-prose"><p>Тренажёр опубликован на GitHub Pages и доступен как Telegram Mini App через @XcelMini_bot. Серверная часть и бот работают на VPS.</p></div>
+      <section id="status" class="pc-status" aria-labelledby="status-title">
+        <h2 id="status-title">Статус</h2>
+        <div class="pc-copy"><p>Тренажёр опубликован на GitHub Pages и доступен как Telegram Mini App через @XcelMini_bot. Серверная часть и бот работают на VPS.</p><a class="pc-cta" href="https://valorin777.github.io/xcelmini/" target="_blank" rel="noopener noreferrer"><span>Открыть тренажёр</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </section>
     </div>
-  </div>
-  <a class="next-work shell" href="glavny-geroy.html" aria-label="Следующий проект: Главный герой">
-    <div><p class="meta">Следующий проект</p><strong>Главный герой</strong></div><span class="next-arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </article>
+  <a class="pc-next shell" href="glavny-geroy.html" aria-label="Следующий проект: Главный герой">
+    <div class="pc-mono"><span>Следующий проект</span><span>13 / 17</span></div>
+    <div class="pc-next-line">
+      <div class="pc-next-art" aria-hidden="true"><div class="art" data-art="glavny-geroy" data-art-type="capture" style="--art-accent:#d9cac0;--art-ink:#231e1c"><img class="art-image " src="../assets/glavny-geroy-cafe.jpg" alt="Игровая сцена «Главного героя» с персонажами у кафе" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-embers"><i class="pm-move pm-dust" style="--y:22%;--t:3s;--lag:-0.00s"></i><i class="pm-move pm-dust" style="--y:53%;--t:4s;--lag:-0.71s"></i><i class="pm-move pm-dust" style="--y:84%;--t:5s;--lag:-1.42s"></i><i class="pm-move pm-dust" style="--y:21%;--t:6s;--lag:-2.13s"></i><i class="pm-move pm-dust" style="--y:52%;--t:7s;--lag:-2.84s"></i><i class="pm-move pm-dust" style="--y:83%;--t:3s;--lag:-3.55s"></i><i class="pm-move pm-dust" style="--y:20%;--t:4s;--lag:-4.26s"></i><i class="pm-move pm-dust" style="--y:51%;--t:5s;--lag:-4.97s"></i><i class="pm-move pm-dust" style="--y:82%;--t:6s;--lag:-5.68s"></i></div></div></div></div>
+      <strong>Главный герой</strong><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg>
+    </div>
   </a>
 </main>
-<footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg><span>VALORIN</span></a>
-  <a href="../credits.html">Материалы и авторство</a>
-  <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
-  <a href="#top">Наверх</a>
-</div></footer></body></html>
+<footer id="contact" class="site-end">
+ <div class="shell">
+  <div class="press-call">
+   <span>Связаться со мной</span>
+   <a class="press-mail" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
+   <button type="button" hidden class="press-copy" data-copy="https://t.me/valorinin">Скопировать ссылку</button>
+   <span role="status" class="sr"></span>
+  </div>
+  <a class="press-telegram" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Telegram</span><svg width="150" height="150" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="press-bottom">
+   <a class="press-stamp" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg> © VALORIN 2026</a>
+   <a href="../credits.html">Материалы и авторство</a>
+   <a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+  </div>
+ </div>
+</footer></body></html>

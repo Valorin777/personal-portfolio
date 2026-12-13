@@ -1,0 +1,266 @@
+/* Project spreads. Margins and text align to the same 12-column print grid. */
+.print-case .site-head {border-bottom-color:currentColor}
+.pc-main {
+  --pc-line: color-mix(in srgb, var(--ink) 24%, transparent);
+  --pc-space: clamp(62px,8.5vw,166px);
+  --pc-gutter: clamp(14px,1.8vw,40px);
+  --pc-ease: cubic-bezier(.2,.8,.18,1);
+  font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  letter-spacing:-.02em;
+}
+.pc-main :is(section,.pc-overview) {scroll-margin-top:clamp(22px,6vh,80px)}
+.pc-main :is(h1,h2,h3) {
+  font:700 clamp(38px,5.6vw,112px)/.93 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.071em;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+.pc-mono,.pc-main .tags {
+  font:500 clamp(10px,.82vw,14px)/1.35 "SFMono-Regular",Menlo,Consolas,monospace;
+  text-transform:uppercase;
+  letter-spacing:.025em;
+}
+.pc-main a,.pc-main button {transition:color .26s ease}
+.pc-main :is(a,button):hover {color:var(--accent)}
+.pc-topline,.pc-photo figcaption,.pc-next>.pc-mono {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; padding-block:clamp(12px,1.05vw,19px);
+}
+.pc-topline {display:grid;grid-template-columns:1fr 2fr 1fr;text-align:center}
+.pc-topline a,.pc-photo a {display:inline-flex;align-items:center;gap:12px;width:max-content;white-space:nowrap}
+.pc-topline a svg,.pc-photo a svg {height:17px;width:17px;transition:translate .5s var(--pc-ease)}
+.pc-topline a svg {transform:rotate(180deg)}
+.pc-topline a:hover svg {translate:-5px 0}
+.pc-photo a:hover svg {translate:0 4px}
+.pc-count {text-align:right}
+.pc-count b {font-weight:500;color:var(--accent)}
+.pc-mast {
+  display:flex; align-items:flex-end; justify-content:space-between; gap:1.75vw;
+  padding:clamp(12px,1.85vw,38px) 0 clamp(24px,2.4vw,48px);
+}
+.pc-main h1 {font-size:min(var(--pc-size),198px);margin-left:-.043em;min-width:0;line-height:.98}
+.pc-word {display:inline-block;clip-path:inset(-25%)}
+.pc-cta {
+  display:inline-flex; align-items:center;justify-content:space-between;gap:clamp(14px,1.5vw,28px);
+  flex-shrink:0; min-height:44px; margin-bottom:.45vw; padding:8px 0; max-width:23%;
+  font-size:clamp(15px,1.4vw,30px); line-height:1.08; font-weight:600; letter-spacing:-.04em;
+  color:var(--accent); position:relative; border-bottom:1px solid var(--pc-line);
+}
+.pc-cta::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:1px;
+  background:currentColor; transform-origin:left; transition:transform .65s var(--pc-ease);
+}
+.pc-cta svg {flex:none;width:1.35em;height:1.35em;transition:transform .6s var(--pc-ease)}
+.pc-main .pc-cta:hover {color:var(--ink)}
+.pc-cta:hover svg {transform:translate(.1em,-.12em)}
+.pc-cta[href^="#"]:hover svg {transform:translateY(.12em)}
+.pc-cta:hover::after {transform:scaleX(.14)}
+.pc-window,.pc-next-art {overflow:hidden;isolation:isolate}
+.pc-window {aspect-ratio:2.35;position:relative;clip-path:inset(0 0 0 0)}
+.pc-window .art[data-art-type=diagram],.pc-frames .art {font-family:Manrope,sans-serif}
+.pc-window .art[data-art=porsche-911-gt3-rs] .art-image {--overscan:1.01}
+.pc-window :is(.pm-rpm,.pm-rsvp,.pm-formula),.pc-next-art :is(.pm-rpm,.pm-rsvp,.pm-formula) {display:none}
+.pc-window .art[data-art=okoshko] img {max-height:88%;box-shadow:none}
+.pc-window .art[data-art=orbit] img {max-width:60%}
+.pc-photo figcaption {align-items:baseline;font-size:clamp(12px,1vw,17px)}
+.pc-photo figcaption span {color:#50504d;max-width:70%;text-align:right;text-wrap:pretty;line-height:1.35}
+
+.pc-overview,.pc-spread,.pc-status {
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--pc-gutter);
+  align-items:start;
+}
+.pc-overview {padding-block:var(--pc-space)}
+.pc-guide {grid-column:span 3;align-self:stretch}
+.pc-nav {position:sticky;top:max(12vh,72px);display:grid;width:fit-content}
+.pc-nav a {display:flex;align-items:center;gap:10px;padding-block:9px}
+.pc-nav a::before {
+  content:"";height:1px;width:24px;
+  background:currentColor;transform:scaleX(.3);transform-origin:0 50%;
+  transition:transform .66s var(--pc-ease);
+}
+.pc-nav a:is(:hover,[aria-current]) {color:var(--accent)}
+.pc-nav a:is(:hover,[aria-current])::before {transform:scaleX(1)}
+.pc-story {grid-column:4/-1}
+.pc-intro {
+  font-size:clamp(29px,3.8vw,77px);line-height:1.05;letter-spacing:-.055em;font-weight:500;
+  margin-bottom:clamp(44px,6vw,110px);text-wrap:pretty;
+}
+.pc-essay,.pc-detail,.pc-status,.pc-next {position:relative;--pc-width:1}
+.pc-essay::before,.pc-detail::before,.pc-status::before,.pc-next::before {
+  content:""; display:block;position:absolute;inset:0 0 auto;height:1px;background:var(--pc-line);
+  transform:scaleX(var(--pc-width,1));transform-origin:left center;
+}
+.pc-essay {padding-top:clamp(16px,2vw,40px);display:grid;grid-template-columns:1fr 1.94fr;gap:var(--pc-gutter)}
+.pc-essay+.pc-essay {margin-top:clamp(32px,4vw,74px)}
+.pc-essay h2,.pc-detail h3 {
+  font-size:clamp(24px,2.55vw,52px);line-height:1;letter-spacing:-.055em;
+}
+.pc-copy p,.pc-detail p {font-size:clamp(17px,1.45vw,27px);line-height:1.37;letter-spacing:-.024em;text-wrap:pretty;overflow-wrap:anywhere}
+.pc-copy p+p {margin-top:.85em}
+.pc-copy .tags {display:flex;gap:.45em 0;flex-wrap:wrap;margin-top:1.7em;color:var(--accent)}
+.pc-copy .tags li {padding:0;border:0;border-radius:0;font:inherit}
+.pc-copy .tags li:not(:last-child)::after {content:" / ";margin-inline:.52em;color:var(--ink)}
+
+.pc-contact-sheet {background:var(--ink);color:var(--paper);padding-block:clamp(46px,6vw,122px)}
+.pc-spine {grid-column:span 4;align-self:stretch;display:flex;flex-direction:column;padding-right:2vw}
+.pc-spine h2 {margin-top:.35em;font-size:clamp(34px,4.6vw,90px)}
+.pc-spine>p,.pc-frames figcaption .pc-mono {color:#b9b9b3}
+.pc-controls {display:flex;flex-direction:column;flex:1;margin-top:clamp(24px,3vw,60px)}
+.pc-contact-sheet button {
+  background:transparent; color:inherit; border:0;padding:0;
+  border-radius:0; text-align:left;transition:color .3s;
+}
+.pc-steps button {
+  width:100%; min-height:48px;display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:clamp(10px,1.5vw,30px);padding-block:.75em;
+  position:relative; font-size:clamp(17px,1.62vw,33px);letter-spacing:-.04em;
+  color:#ababaa;border-bottom:1px solid #ffffff36;
+}
+.pc-steps button::after {
+  position:absolute;content:"";inset:auto 0 -1px;height:1px;background:var(--paper);
+  transform-origin:left;transform:scaleX(0);transition:transform .65s var(--pc-ease);
+}
+.pc-steps button[aria-pressed=true]::after {transform:scaleX(1)}
+.pc-steps button:is([aria-pressed=true],:hover) {color:var(--paper)}
+.pc-steps button svg {opacity:0;transform:translateX(-1em);transition:opacity .42s,transform .56s var(--pc-ease)}
+.pc-steps button[aria-pressed=true] svg {opacity:1;transform:none}
+.pc-pager {display:flex;gap:10px;margin-top:auto;padding-top:20px}
+.pc-pager button {height:44px;width:46px;display:grid;place-items:center}
+.pc-pager svg {width:35px;height:35px;transition:transform .56s var(--pc-ease)}
+.pc-pager button[data-skip="-1"] {transform:rotate(180deg)}
+.pc-pager button:hover {color:var(--paper)}
+.pc-pager button:hover svg {transform:translateX(6px)}
+.pc-frames {grid-column:5/-1;min-width:0;align-self:center;position:relative;clip-path:inset(-8%);touch-action:pan-y pinch-zoom}
+.pc-frames .study-media {aspect-ratio:1.74;height:auto}
+.pc-frames .study-media[data-art=porsche-911-gt3-rs] {background:radial-gradient(ellipse at 56% 50%, #484948 0%, #232425 60%,#1d1d1c)}
+.pc-frames .study-media[data-art=porsche-911-gt3-rs] img {padding:4%;object-position:center}
+.pc-frames .study-media[data-art=last-wind][data-shot="1"] {background:#302e2a}
+.pc-frame+.pc-frame {margin-top:34px}
+.pc-spine:has(.pc-controls:not([hidden]))+.pc-frames .pc-frame {margin-top:0}
+.pc-frame figcaption {
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,3vw,45px);align-items:baseline;
+  padding-top:16px; font-size:clamp(14px,1.15vw,24px); line-height:1.27;min-height:4.2em;
+}
+.pc-frame figcaption span:last-child {text-wrap:pretty}
+
+.pc-features {padding-block:var(--pc-space)}
+.pc-list {margin-top:clamp(34px,4.6vw,100px)}
+.pc-detail {
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--pc-gutter);align-items:baseline;
+  padding-block:clamp(20px,2.8vw,60px)
+}
+.pc-detail>.pc-mono {grid-column:span 2;color:var(--accent);transition:translate .66s var(--pc-ease)}
+.pc-detail h3 {grid-column:span 4}
+.pc-detail p {grid-column:span 6}
+.pc-detail:last-child {border-bottom:1px solid var(--pc-line)}
+.pc-detail h3 {transition:color .3s}
+@media (hover:hover) {
+  .pc-detail:hover h3 {color:var(--accent)}
+  .pc-detail:hover>.pc-mono {translate:.75em 0}
+}
+.pc-status {padding-block:clamp(22px,3vw,50px) var(--pc-space)}
+.pc-status::before,.pc-next::before {background:var(--ink)}
+.pc-status h2 {grid-column:span 5}
+.pc-status .pc-copy {grid-column:7/-1}
+.pc-status .pc-cta {margin-top:1.35em;max-width:100%}
+.pc-next {display:block}
+.pc-next-line {
+  display:grid; align-items:center;grid-template-columns:1fr 2.4fr .32fr;
+  gap:3vw;padding-block:clamp(16px,2vw,50px) clamp(36px,6vw,125px);
+}
+.pc-next-line strong {font-size:clamp(35px,6vw,124px);letter-spacing:-.07em;line-height:.98;overflow-wrap:anywhere;text-wrap:balance}
+.pc-next-line>svg {width:100%;height:auto;transition:transform .6s var(--pc-ease)}
+.pc-next-art {aspect-ratio:1.78}
+.pc-next-art .art {transition:transform .95s var(--pc-ease)}
+.pc-next:hover .pc-next-art .art {transform:scale(1.09)}
+.pc-next:hover .pc-next-line>svg {transform:translateX(12%)}
+
+@media(max-width:980px) {
+  .pc-essay {grid-template-columns:1fr}
+  .pc-guide {grid-column:span 3}
+  .pc-copy .tags {font-size:11px}
+  .pc-detail>.pc-mono {grid-column:span 1}
+  .pc-detail h3 {grid-column:span 5}
+  .pc-spine h2 {font-size:4.7vw}
+  .pc-window {aspect-ratio:2}
+  .pc-frames {align-self:start}
+}
+@media(max-width:760px) {
+  .pc-mast {display:block;padding:18px 0}
+  .pc-main h1 {font-size:clamp(41px,13.2vw,86px);line-height:.98}
+  .pc-main h1 .pc-word {max-width:100%}
+  .pc-cta {margin-top:12px;max-width:100%;font-size:17px}
+  .pc-topline {display:flex;gap:12px;padding-top:16px}
+  .pc-topline a {font-size:0;gap:0;min-width:36px}
+  .pc-topline a svg {height:22px;width:22px}
+  .pc-count {white-space:nowrap}
+  .pc-window {aspect-ratio:1.55}
+  .pc-window:has([data-art=porsche-911-gt3-rs]) {aspect-ratio:1.94}
+  .pc-window .art[data-art=porsche-911-gt3-rs] .art-image {object-position:77% center}
+  .pc-window .art[data-art=orbit] img {max-width:90%}
+  .pc-photo figcaption {gap:12px}
+  .pc-photo figcaption span {font-size:11px}
+  .pc-overview,.pc-spread,.pc-status {display:block}
+  .pc-guide {display:none}
+  .pc-spine {padding-right:0;position:relative}
+  .pc-spine h2 {font-size:clamp(32px,8.4vw,47px);max-width:calc(100% - 88px)}
+  .pc-steps {display:flex;gap:13px;margin:0 0 16px;align-items:stretch}
+  .pc-steps button {display:block;font-size:clamp(13px,3.55vw,18px);line-height:1.05;min-height:44px;padding-block:.56em}
+  .pc-steps button span:nth-child(2) {overflow-wrap:anywhere}
+  .pc-steps button .pc-mono {display:block;margin-bottom:.6em}
+  .pc-steps button svg {display:none}
+  .pc-pager {position:absolute;top:17px;right:0;padding:0;gap:2px}
+  .pc-pager button {width:39px}
+  .pc-pager button svg {width:26px;height:26px}
+  .pc-frames .study-media {aspect-ratio:1.58}
+  .pc-frame figcaption {min-height:5.25em}
+  .pc-detail {grid-template-columns:26px 1fr;gap:12px 8px}
+  .pc-detail h3,.pc-detail p {grid-column:2}
+  .pc-status h2 {margin-bottom:20px}
+  .pc-next-line {grid-template-columns:1fr 32px;gap:16px 10px}
+  .pc-next-art {grid-column:1/-1;aspect-ratio:2.1}
+  .pc-next-line strong {font-size:8.8vw}
+}
+@media (min-width:761px) and (max-width:1150px) {
+  .pc-mast .pc-cta {font-size:14px}
+}
+@media (min-width:761px) and (max-width:860px) {
+  .pc-mast .pc-cta {font-size:13px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .pc-main * {transition:none!important}
+}
+html.motion-paused .pc-main * {transition:none!important}
+
+
+/* Continue the original two-colour plates from the work index. */
+.pc-main .pa-print>svg {display:block;width:100%;height:100%}
+.pc-main .pa-print :is(.pa-turn,.pa-type,.pa-leaf,.pa-voice,.pa-cross,.pa-route) {
+  transform-origin:center;transform-box:fill-box;
+}
+.pc-main .art[data-art=okoshko][data-art-type] {background:#dbd1c7}
+.pc-main .art[data-art=faithoverfear] {background:#afa899}
+.pc-main .art[data-art=xcelmini] {background:#b9cbbf}
+.pc-main .art[data-art=orbit] {background:#131514}
+@media(min-width:761px) {
+  .pc-window:has(.pa-print) {aspect-ratio:1.9}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.motion-paused) .pc-main .pa-print.is-live {
+    & .pa-type {animation:pc-press 5.2s cubic-bezier(.68,0,.24,1) calc(var(--j) * -140ms) infinite alternate}
+    & .pa-turn {animation:pc-turn 68s linear infinite}
+    & .pa-cross {animation:pc-ring 4.8s ease-in-out infinite alternate}
+    & .pa-voice {animation:pc-talk 1.8s ease-in-out calc(var(--j) * -.23s) infinite alternate}
+    & .pa-route {stroke-dasharray:1.12 .89;animation:pc-trace 4.2s cubic-bezier(.6,0,.22,1) calc(var(--j) * -.08s) infinite}
+    & .pa-leaf {animation:pc-leaf 5.8s ease-in-out calc(var(--j) * -.31s) infinite alternate}
+  }
+}
+@keyframes pc-trace {to {stroke-dashoffset:-2.01}}
+@keyframes pc-press {to {transform:translateX(calc((var(--j) - 4) * 21px))}}
+@keyframes pc-turn {to {transform:rotate(360deg)}}
+@keyframes pc-ring {to {transform:translateX(var(--shift))}}
+@keyframes pc-talk {from {transform:scaleY(.28)} to {transform:scaleY(1.13)}}
+@keyframes pc-leaf {to {transform:skewX(-11deg)}}
+

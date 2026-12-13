@@ -1,113 +1,173 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#f6f5f0">
 <title>L’atelier / Pocket Chef — Валерий Чарыгин</title>
 <meta name="description" content="Кулинарный проект в двух версиях: облачный AI-шеф L’atelier и офлайн-приложение Pocket Chef, которое собирает рецепты из домашних продуктов.">
 <link rel="canonical" href="https://valorininfo.online/projects/latelier.html">
 <meta property="og:title" content="L’atelier / Pocket Chef — Валерий Чарыгин">
 <meta property="og:description" content="Кулинарный проект в двух версиях: облачный AI-шеф L’atelier и офлайн-приложение Pocket Chef, которое собирает рецепты из домашних продуктов.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://valorininfo.online/assets/cover-911.webp">
+<link rel="icon" href="../icon.svg?v=11.0" type="image/svg+xml">
 
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../portfolio.css?v=10.0">
-<link rel="stylesheet" href="../project-motion.css?v=10.0">
-<link rel="stylesheet" href="../orbit.css?v=10.0">
+<link rel="stylesheet" href="../portfolio.css?v=11.0">
+<link rel="stylesheet" href="../project-motion.css?v=11.0">
+<link rel="stylesheet" href="../cuts.css?v=11.0">
+<link rel="stylesheet" href="../press.css?v=11.0">
+<link rel="stylesheet" href="../print-cases.css?v=11.0">
 <script defer src="../gsap.min.js"></script>
-<script defer src="../portfolio.js?v=10.0"></script>
-<link rel="stylesheet" href="../chapter.css?v=10.0">
-<script defer src="../chapter.js?v=10.0"></script>
-<link rel="stylesheet" href="../cuts.css?v=10.0">
-<script defer src="../cuts.js?v=10.0"></script>
+<script defer src="../CustomEase.min.js"></script>
+<script defer src="../ScrollTrigger.min.js"></script>
+<script defer src="../SplitText.min.js"></script>
+<script defer src="../portfolio.js?v=11.0"></script>
+<script defer src="../cuts.js?v=11.0"></script>
+<script defer src="../press.js?v=11.0"></script>
+<script defer src="../print-cases.js?v=11.0"></script>
 </head>
-<body class="case" id="top" style="--case-accent:#d1d1b3">
+<body class="case print-case" id="top">
 <a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg></a>
-  <nav class="head-links" aria-label="Главная навигация">
-    <a class="shortlist" href="../index.html#selected">Избранное</a>
-    <a href="../work.html">Проекты<sup>17</sup></a>
-    <a href="../about.html">Обо мне</a>
-  </nav>
-  <div class="head-actions">
-    <button type="button" class="motion-control" data-motion-control hidden aria-pressed="false"></button>
-    <a class="head-contact" href="../index.html#contact">Связаться <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </div>
+ <a class="press-brand brand" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg><span>Валерий Чарыгин</span></a>
+ <div class="city-time" hidden>Москва <time data-city></time></div>
+ <nav class="head-links" aria-label="Главная навигация">
+   <a href="../work.html">Проекты<sup>17</sup></a>
+   <a href="../about.html">Обо мне</a>
+ </nav>
+ <div class="press-actions"><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false" aria-label="Пауза анимации"><i></i><i></i></button>
+ <a class="head-contact" href="#contact">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
-<main id="main-content">
-  <section class="shell case-lead">
-    <div class="case-breadcrumb"><a href="../work.html">Все проекты</a><p class="meta">Продукт / Мобильное приложение</p></div>
-    <div class="case-heading"><h1>L’atelier / Pocket Chef</h1><p>Кулинарный проект в двух версиях: облачный AI-шеф L’atelier и офлайн-приложение Pocket Chef, которое собирает рецепты из домашних продуктов.</p></div>
-    <div class="case-actions">
-      
-      <a class="text-arrow" href="#case-story">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+<main class="pc-main" id="main-content">
+  <article aria-labelledby="pc-name">
+    <div class="shell">
+      <div class="pc-topline pc-mono">
+        <a href="../work.html" aria-label="Все проекты"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg> Все проекты</a>
+        <span>Продукт / Мобильное приложение</span>
+        <span class="pc-count"><b>10</b> / 17</span>
+      </div>
+      <div class="pc-mast">
+        <h1 id="pc-name" style="--pc-size:7.7vw">L’atelier / Pocket Chef</h1>
+        <a class="pc-cta" href="#frames"><span>Посмотреть сценарий</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+      </div>
+      <figure class="pc-photo" data-hero-image>
+        <div class="pc-window"><div class="art pa-print" style="background:#213628;color:#d1dca7" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g transform="translate(476 512) rotate(25)"><path d="M0 0V-560" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <g transform="translate(0 0) scale(-1 1)"><path class="pa-leaf" style="--j:0" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -64) scale(1 1)"><path class="pa-leaf" style="--j:1" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -128) scale(-1 1)"><path class="pa-leaf" style="--j:2" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -192) scale(1 1)"><path class="pa-leaf" style="--j:3" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -256) scale(-1 1)"><path class="pa-leaf" style="--j:4" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -320) scale(1 1)"><path class="pa-leaf" style="--j:5" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -384) scale(-1 1)"><path class="pa-leaf" style="--j:6" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -448) scale(1 1)"><path class="pa-leaf" style="--j:7" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g></g>
+      <text x="95" y="397" font-size="428" font-style="italic" font-family="Times New Roman,serif" fill="#f3f2d5" letter-spacing="-20">L’</text></svg></div></div>
+        <figcaption>
+          <a href="#case-story" class="pc-mono">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+          <span>Графическая иллюстрация сценария проекта.</span>
+        </figcaption>
+      </figure>
     </div>
-    <figure class="case-art" data-hero-image><div class="art" data-art="latelier" data-art-type="diagram" style="--art-accent:#d1d1b3;--art-ink:#1c221c"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Рис · яйцо · лук. Из списка запасов">
-      <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing pm-herb" fill="none" stroke="currentColor" aria-hidden="true"><path class="pm-move pm-vein" pathLength="1" d="M571 568Q785 218 884 56"/><g transform="translate(630 470) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.00s" pathLength="1" d="M0 0Q-48 -69 12 -93Q34 -36 0 0M0 0L12 -93"/></g><g transform="translate(661 418) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.10s" pathLength="1" d="M0 0Q-48 -69 12 -100Q34 -36 0 0M0 0L12 -100"/></g><g transform="translate(692 366) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.20s" pathLength="1" d="M0 0Q-48 -69 12 -107Q34 -36 0 0M0 0L12 -107"/></g><g transform="translate(723 314) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.30s" pathLength="1" d="M0 0Q-48 -69 12 -114Q34 -36 0 0M0 0L12 -114"/></g><g transform="translate(754 262) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.40s" pathLength="1" d="M0 0Q-48 -69 12 -121Q34 -36 0 0M0 0L12 -121"/></g><g transform="translate(785 210) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.50s" pathLength="1" d="M0 0Q-48 -69 12 -128Q34 -36 0 0M0 0L12 -128"/></g><g transform="translate(816 158) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.60s" pathLength="1" d="M0 0Q-48 -69 12 -135Q34 -36 0 0M0 0L12 -135"/></g><g transform="translate(847 106) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.70s" pathLength="1" d="M0 0Q-48 -69 12 -142Q34 -36 0 0M0 0L12 -142"/></g></svg>
-        <div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 01</small>
-        <strong>Рис<br>яйцо<br>лук</strong><small>Из списка запасов</small></div></div>
-    </div></div><figcaption>Графическая иллюстрация сценария проекта.</figcaption></figure>
-  </section>
-  <div class="paper case-paper" id="case-story">
-    <div class="shell case-information">
-      <section class="case-row" aria-labelledby="task-title">
-        <h2 id="task-title">Задача</h2><div class="case-prose"><p>Помочь решить повседневный вопрос «что приготовить» через продукты, которые уже есть дома. Рецепт должен содержать список ингредиентов, понятные шаги и ориентир по пищевой ценности.</p><p>Проект развивался в двух версиях: L’atelier с генерацией через серверную AI-модель и Pocket Chef с локальным движком, которому не требуется подключение к интернету.</p></div>
-      </section>
-      <section class="case-row" aria-labelledby="build-title">
-        <h2 id="build-title">Как устроено</h2><div class="case-prose"><p>В версии L’atelier клиент работает как PWA и Telegram Mini App. Интерфейс написан на JavaScript, пользовательские данные связаны с Firebase, а FastAPI обращается к LLM через OpenRouter. Каталог рецептов и блог представлены статическими страницами.</p><p>В Pocket Chef рецепты собираются локально из базы ингредиентов, шаблонов приготовления и правил совместимости. Движок учитывает выбранные продукты, аллергии и предпочтения, формирует шаги и расчёт пищевой ценности.</p><p>Capacitor связывает офлайн-приложение с мобильными платформами. Pocket Chef я собрал как офлайн-приложение для iOS и Android. Первая версия, L’atelier, работала с сервером.</p><ul class="tags" aria-label="Технологии"><li>JavaScript</li><li>FastAPI</li><li>Firebase</li><li>Capacitor</li><li>iOS / Android</li></ul></div>
-      </section>
-    </div>
-    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#d1d1b3;--art-ink:#1c221c">
-  <div class="shell study-head"><h2 id="scenario-title">От продуктов к блюду</h2><p class="meta">Иллюстрация сценария</p></div>
-  <div class="shell study-layout">
-    <div class="study-controls" data-study-controls hidden>
-      <div class="study-buttons" role="group" aria-label="Выбрать шаг">
-        <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span>1</span>Продукты<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span>2</span>Подбор<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span>3</span>Рецепт<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="case-story" class="shell pc-overview">
+      <aside class="pc-guide" aria-label="Разделы проекта">
+        <nav class="pc-nav pc-mono" aria-label="В этом проекте">
+          <a href="#case-story">Задача</a>
+          <a href="#build">Как устроено</a>
+          <a href="#frames">От продуктов к блюду</a>
+          <a href="#features">Возможности</a>
+          <a href="#status">Статус</a>
+        </nav>
+      </aside>
+      <div class="pc-story">
+        <p class="pc-intro">Кулинарный проект в двух версиях: облачный AI-шеф L’atelier и офлайн-приложение Pocket Chef, которое собирает рецепты из домашних продуктов.</p>
+        <section class="pc-essay" aria-labelledby="task-title">
+          <h2 id="task-title">Задача</h2><div class="pc-copy"><p>Помочь решить повседневный вопрос «что приготовить» через продукты, которые уже есть дома. Рецепт должен содержать список ингредиентов, понятные шаги и ориентир по пищевой ценности.</p><p>Проект развивался в двух версиях: L’atelier с генерацией через серверную AI-модель и Pocket Chef с локальным движком, которому не требуется подключение к интернету.</p></div>
+        </section>
+        <section id="build" class="pc-essay" aria-labelledby="build-title">
+          <h2 id="build-title">Как устроено</h2><div class="pc-copy"><p>В версии L’atelier клиент работает как PWA и Telegram Mini App. Интерфейс написан на JavaScript, пользовательские данные связаны с Firebase, а FastAPI обращается к LLM через OpenRouter. Каталог рецептов и блог представлены статическими страницами.</p><p>В Pocket Chef рецепты собираются локально из базы ингредиентов, шаблонов приготовления и правил совместимости. Движок учитывает выбранные продукты, аллергии и предпочтения, формирует шаги и расчёт пищевой ценности.</p><p>Capacitor связывает офлайн-приложение с мобильными платформами. Pocket Chef я собрал как офлайн-приложение для iOS и Android. Первая версия, L’atelier, работала с сервером.</p><ul class="tags" aria-label="Технологии"><li>JavaScript</li><li>FastAPI</li><li>Firebase</li><li>Capacitor</li><li>iOS / Android</li></ul></div>
+        </section>
       </div>
     </div>
-    <div class="study-scenes"><figure id="study-0" class="study-frame" data-frame="0">
-      <div class="study-media art" data-art="latelier" data-shot="0"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Рис · яйцо · лук. Из списка запасов">
+    <section class="pc-contact-sheet" id="frames" aria-labelledby="scenario-title" data-study style="--art-accent:#d1d1b3;--art-ink:#1c221c">
+    <div class="shell pc-spread">
+      <div class="pc-spine">
+        <p class="pc-mono">Иллюстрация сценария</p>
+        <h2 id="scenario-title">От продуктов к блюду</h2>
+        <div class="pc-controls" data-study-controls hidden>
+          <div class="pc-steps" role="group" aria-label="Выбрать кадр">
+          <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span class="pc-mono" aria-hidden="true">01</span><span>Продукты</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span class="pc-mono" aria-hidden="true">02</span><span>Подбор</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span class="pc-mono" aria-hidden="true">03</span><span>Рецепт</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+          <div class="pc-pager">
+            <button type="button" data-skip="-1" aria-label="Предыдущий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+            <button type="button" data-skip="1" aria-label="Следующий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="pc-frames" aria-live="polite">
+        <figure id="study-0" class="pc-frame" data-frame="0">
+          <div class="study-media art" data-art="latelier" data-shot="0"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Рис · яйцо · лук. Из списка запасов">
       <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing pm-herb" fill="none" stroke="currentColor" aria-hidden="true"><path class="pm-move pm-vein" pathLength="1" d="M571 568Q785 218 884 56"/><g transform="translate(630 470) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.00s" pathLength="1" d="M0 0Q-48 -69 12 -93Q34 -36 0 0M0 0L12 -93"/></g><g transform="translate(661 418) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.10s" pathLength="1" d="M0 0Q-48 -69 12 -100Q34 -36 0 0M0 0L12 -100"/></g><g transform="translate(692 366) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.20s" pathLength="1" d="M0 0Q-48 -69 12 -107Q34 -36 0 0M0 0L12 -107"/></g><g transform="translate(723 314) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.30s" pathLength="1" d="M0 0Q-48 -69 12 -114Q34 -36 0 0M0 0L12 -114"/></g><g transform="translate(754 262) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.40s" pathLength="1" d="M0 0Q-48 -69 12 -121Q34 -36 0 0M0 0L12 -121"/></g><g transform="translate(785 210) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.50s" pathLength="1" d="M0 0Q-48 -69 12 -128Q34 -36 0 0M0 0L12 -128"/></g><g transform="translate(816 158) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.60s" pathLength="1" d="M0 0Q-48 -69 12 -135Q34 -36 0 0M0 0L12 -135"/></g><g transform="translate(847 106) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.70s" pathLength="1" d="M0 0Q-48 -69 12 -142Q34 -36 0 0M0 0L12 -142"/></g></svg>
         <div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 01</small>
         <strong>Рис<br>яйцо<br>лук</strong><small>Из списка запасов</small></div></div>
     </div></div>
-      <figcaption><strong>Продукты</strong><span>Пользователь выбирает продукты, которые уже есть.</span></figcaption>
-    </figure><figure id="study-1" class="study-frame" data-frame="1">
-      <div class="study-media art" data-art="latelier" data-shot="1"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Жареный рис. Подходит к продуктам">
+          <figcaption><span class="pc-mono">01 / 03</span><span><strong class="sr">Продукты. </strong>Пользователь выбирает продукты, которые уже есть.</span></figcaption>
+        </figure><figure id="study-1" class="pc-frame" data-frame="1">
+          <div class="study-media art" data-art="latelier" data-shot="1"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Жареный рис. Подходит к продуктам">
       <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing pm-herb" fill="none" stroke="currentColor" aria-hidden="true"><path class="pm-move pm-vein" pathLength="1" d="M571 568Q785 218 884 56"/><g transform="translate(630 470) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.00s" pathLength="1" d="M0 0Q-48 -69 12 -93Q34 -36 0 0M0 0L12 -93"/></g><g transform="translate(661 418) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.10s" pathLength="1" d="M0 0Q-48 -69 12 -100Q34 -36 0 0M0 0L12 -100"/></g><g transform="translate(692 366) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.20s" pathLength="1" d="M0 0Q-48 -69 12 -107Q34 -36 0 0M0 0L12 -107"/></g><g transform="translate(723 314) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.30s" pathLength="1" d="M0 0Q-48 -69 12 -114Q34 -36 0 0M0 0L12 -114"/></g><g transform="translate(754 262) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.40s" pathLength="1" d="M0 0Q-48 -69 12 -121Q34 -36 0 0M0 0L12 -121"/></g><g transform="translate(785 210) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.50s" pathLength="1" d="M0 0Q-48 -69 12 -128Q34 -36 0 0M0 0L12 -128"/></g><g transform="translate(816 158) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.60s" pathLength="1" d="M0 0Q-48 -69 12 -135Q34 -36 0 0M0 0L12 -135"/></g><g transform="translate(847 106) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.70s" pathLength="1" d="M0 0Q-48 -69 12 -142Q34 -36 0 0M0 0L12 -142"/></g></svg>
         <div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 02</small>
         <strong>Жареный<br>рис</strong><small>Подходит к продуктам</small></div></div>
     </div></div>
-      <figcaption><strong>Подбор</strong><span>Система сопоставляет ингредиенты с возможными блюдами.</span></figcaption>
-    </figure><figure id="study-2" class="study-frame" data-frame="2">
-      <div class="study-media art" data-art="latelier" data-shot="2"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. 15 минут. Шаги приготовления">
+          <figcaption><span class="pc-mono">02 / 03</span><span><strong class="sr">Подбор. </strong>Система сопоставляет ингредиенты с возможными блюдами.</span></figcaption>
+        </figure><figure id="study-2" class="pc-frame" data-frame="2">
+          <div class="study-media art" data-art="latelier" data-shot="2"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. 15 минут. Шаги приготовления">
       <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing pm-herb" fill="none" stroke="currentColor" aria-hidden="true"><path class="pm-move pm-vein" pathLength="1" d="M571 568Q785 218 884 56"/><g transform="translate(630 470) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.00s" pathLength="1" d="M0 0Q-48 -69 12 -93Q34 -36 0 0M0 0L12 -93"/></g><g transform="translate(661 418) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.10s" pathLength="1" d="M0 0Q-48 -69 12 -100Q34 -36 0 0M0 0L12 -100"/></g><g transform="translate(692 366) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.20s" pathLength="1" d="M0 0Q-48 -69 12 -107Q34 -36 0 0M0 0L12 -107"/></g><g transform="translate(723 314) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.30s" pathLength="1" d="M0 0Q-48 -69 12 -114Q34 -36 0 0M0 0L12 -114"/></g><g transform="translate(754 262) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.40s" pathLength="1" d="M0 0Q-48 -69 12 -121Q34 -36 0 0M0 0L12 -121"/></g><g transform="translate(785 210) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.50s" pathLength="1" d="M0 0Q-48 -69 12 -128Q34 -36 0 0M0 0L12 -128"/></g><g transform="translate(816 158) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.60s" pathLength="1" d="M0 0Q-48 -69 12 -135Q34 -36 0 0M0 0L12 -135"/></g><g transform="translate(847 106) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.70s" pathLength="1" d="M0 0Q-48 -69 12 -142Q34 -36 0 0M0 0L12 -142"/></g></svg>
         <div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 03</small>
         <strong>15 мин</strong><small>Шаги приготовления</small></div></div>
     </div></div>
-      <figcaption><strong>Рецепт</strong><span>Pocket Chef умеет делать подбор офлайн.</span></figcaption>
-    </figure></div>
-  </div>
-</section>
-    <div class="shell case-information">
-      <section class="case-row features" aria-labelledby="features-title">
+          <figcaption><span class="pc-mono">03 / 03</span><span><strong class="sr">Рецепт. </strong>Pocket Chef умеет делать подбор офлайн.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+    <div class="shell">
+      <section id="features" class="pc-features" aria-labelledby="features-title">
         <h2 id="features-title">Возможности</h2>
-        <div class="feature-notes"><article data-reveal><h3>От запасов к блюду</h3><p>В обеих версиях отправная точка — продукты пользователя, из которых получается рецепт с последовательностью приготовления.</p></article><article data-reveal><h3>Облачная версия</h3><p>L’atelier использует AI-генерацию, сохраняет рецепты и связывает недостающие ингредиенты со списком покупок.</p></article><article data-reveal><h3>Офлайн-движок</h3><p>Pocket Chef составляет рецепты на устройстве из локальной базы и правил; интернет для этого не требуется.</p></article><article data-reveal><h3>Мобильный формат</h3><p>Проект прошёл путь от браузера и Telegram до кодовой базы с проектами сборки для iOS и Android.</p></article></div>
+        <div class="pc-list">
+        <div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">01</span>
+          <h3>От запасов к блюду</h3><p>В обеих версиях отправная точка — продукты пользователя, из которых получается рецепт с последовательностью приготовления.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">02</span>
+          <h3>Облачная версия</h3><p>L’atelier использует AI-генерацию, сохраняет рецепты и связывает недостающие ингредиенты со списком покупок.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">03</span>
+          <h3>Офлайн-движок</h3><p>Pocket Chef составляет рецепты на устройстве из локальной базы и правил; интернет для этого не требуется.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">04</span>
+          <h3>Мобильный формат</h3><p>Проект прошёл путь от браузера и Telegram до кодовой базы с проектами сборки для iOS и Android.</p>
+        </div>
+        </div>
       </section>
-      <section class="case-row status" aria-labelledby="status-title">
-        <h2 id="status-title">Статус</h2><div class="case-prose"><p>Две версии моего кулинарного проекта. L’atelier ранее размещался на prolatelier.ru; актуальная работа этого домена не подтверждена. Pocket Chef представлен офлайн-движком и проектами мобильной сборки.</p></div>
+      <section id="status" class="pc-status" aria-labelledby="status-title">
+        <h2 id="status-title">Статус</h2>
+        <div class="pc-copy"><p>Две версии моего кулинарного проекта. L’atelier ранее размещался на prolatelier.ru; актуальная работа этого домена не подтверждена. Pocket Chef представлен офлайн-движком и проектами мобильной сборки.</p></div>
       </section>
     </div>
-  </div>
-  <a class="next-work shell" href="freelance-bot.html" aria-label="Следующий проект: Freelance Bot">
-    <div><p class="meta">Следующий проект</p><strong>Freelance Bot</strong></div><span class="next-arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </article>
+  <a class="pc-next shell" href="freelance-bot.html" aria-label="Следующий проект: Freelance Bot">
+    <div class="pc-mono"><span>Следующий проект</span><span>11 / 17</span></div>
+    <div class="pc-next-line">
+      <div class="pc-next-art" aria-hidden="true"><div class="art pa-print" style="background:#153fff;color:#f6f5f0" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="13"><path class="pa-route" pathLength="1" style="--j:0" d="M-40 -30H140C320 -30 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:1" d="M-40 40H140C320 40 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:2" d="M-40 110H140C320 110 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:3" d="M-40 180H140C320 180 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:4" d="M-40 250H140C320 250 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:5" d="M-40 320H140C320 320 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:6" d="M-40 390H140C320 390 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:7" d="M-40 460H140C320 460 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:8" d="M-40 530H140C320 530 267 250 490 250H619"/>
+      <path d="M500 130L620 250 500 370"/></g></svg></div></div>
+      <strong>Freelance Bot</strong><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg>
+    </div>
   </a>
 </main>
-<footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg><span>VALORIN</span></a>
-  <a href="../credits.html">Материалы и авторство</a>
-  <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
-  <a href="#top">Наверх</a>
-</div></footer></body></html>
+<footer id="contact" class="site-end">
+ <div class="shell">
+  <div class="press-call">
+   <span>Связаться со мной</span>
+   <a class="press-mail" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
+   <button type="button" hidden class="press-copy" data-copy="https://t.me/valorinin">Скопировать ссылку</button>
+   <span role="status" class="sr"></span>
+  </div>
+  <a class="press-telegram" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Telegram</span><svg width="150" height="150" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="press-bottom">
+   <a class="press-stamp" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg> © VALORIN 2026</a>
+   <a href="../credits.html">Материалы и авторство</a>
+   <a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+  </div>
+ </div>
+</footer></body></html>

@@ -1,173 +1,149 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#f6f5f0">
 <title>VALORIN — Валерий Чарыгин</title>
-<meta name="description" content="VALORIN. Валерий Чарыгин. Дизайн и разработка интерактивных сайтов, 3D-графики и приложений.">
+<meta name="description" content="Валерий Чарыгин. Дизайн и разработка сайтов, мобильных приложений и интерактивных 3D-проектов.">
 <link rel="canonical" href="https://valorininfo.online/">
 <meta property="og:title" content="VALORIN — Валерий Чарыгин">
-<meta property="og:description" content="VALORIN. Валерий Чарыгин. Дизайн и разработка интерактивных сайтов, 3D-графики и приложений.">
+<meta property="og:description" content="Валерий Чарыгин. Дизайн и разработка сайтов, мобильных приложений и интерактивных 3D-проектов.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://valorininfo.online/assets/deep-space.jpg">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=10.0">
-<link rel="stylesheet" href="project-motion.css?v=10.0">
-<link rel="stylesheet" href="orbit.css?v=10.1">
+<meta property="og:image" content="https://valorininfo.online/assets/cover-911.webp">
+<link rel="icon" href="icon.svg?v=11.0" type="image/svg+xml">
+<link rel="preload" href="assets/cover-911.webp" media="(min-width:681px), (orientation:landscape)" as="image" fetchpriority="high"><link rel="preload" href="assets/cover-911-vertical.webp" media="(max-width:680px) and (orientation:portrait)" as="image" fetchpriority="high">
+<link rel="stylesheet" href="portfolio.css?v=11.0">
+<link rel="stylesheet" href="project-motion.css?v=11.0">
+<link rel="stylesheet" href="cuts.css?v=11.0">
+<link rel="stylesheet" href="press.css?v=11.0">
+<link rel="stylesheet" href="print-home.css?v=11.0">
+<link rel="stylesheet" href="print-reel.css?v=11.0">
 <script defer src="gsap.min.js"></script>
-<script defer src="portfolio.js?v=10.0"></script>
-<link rel="preload" as="image" href="assets/deep-space.jpg">
 <script defer src="CustomEase.min.js"></script>
 <script defer src="ScrollTrigger.min.js"></script>
-<script defer src="journey.js?v=10.1"></script>
-<script defer src="orbit-world.js?v=10.0"></script>
-<script defer src="space-sound.js?v=10.0"></script>
-<script type="module" src="portfolio-object.js?v=10.0"></script>
-<script type="module" src="particle-lab.js?v=10.0"></script>
-<link rel="stylesheet" href="cuts.css?v=10.0">
-<script defer src="cuts.js?v=10.0"></script>
+<script defer src="SplitText.min.js"></script>
+<script defer src="portfolio.js?v=11.0"></script>
+<script defer src="cuts.js?v=11.0"></script>
+<script defer src="press.js?v=11.0"></script>
+<script defer src="print-home.js?v=11.0"></script>
+<script defer src="print-reel.js?v=11.0"></script>
 </head>
-<body class="home" id="top"><a class="skip" href="#main-content">К содержанию</a>
+<body id="top" class="home"><a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="#top" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg></a>
-  <nav class="head-links" aria-label="Главная навигация">
-    <a class="shortlist" href="#selected">Избранное</a>
-    <a href="work.html">Проекты<sup>17</sup></a>
-    <a href="about.html">Обо мне</a>
-  </nav>
-  <div class="head-actions">
-    <button type="button" class="motion-control" data-motion-control hidden aria-pressed="false"></button>
-    <a class="head-contact" href="#contact">Связаться <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </div>
+ <a class="press-brand brand" href="#top" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg><span>Валерий Чарыгин</span></a>
+ <div class="city-time" hidden>Москва <time data-city></time></div>
+ <nav class="head-links" aria-label="Главная навигация">
+   <a href="work.html">Проекты<sup>17</sup></a>
+   <a href="about.html">Обо мне</a>
+ </nav>
+ <div class="press-actions"><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false" aria-label="Пауза анимации"><i></i><i></i></button>
+ <a class="head-contact" href="#contact">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
 <main id="main-content">
-  <button type="button" class="silence" hidden aria-label="Выключить звук"><span class="spectrum" aria-hidden="true"><i style="--h:4px;--beat:-0ms"></i><i style="--h:10px;--beat:-91ms"></i><i style="--h:16px;--beat:-182ms"></i><i style="--h:8px;--beat:-273ms"></i><i style="--h:13px;--beat:-364ms"></i><i style="--h:6px;--beat:-455ms"></i></span></button>
-  <div class="travel">
-    <section class="cosmos" aria-labelledby="name">
-      <div class="sky" aria-hidden="true"><div class="shadow-star"></div><canvas id="horizon"></canvas></div>
-      <button class="gravity" type="button" aria-label="Ускорить вращение диска"><span aria-hidden="true"><i></i><i></i></span></button>
-      <div class="shell space-layout">
-        <div class="intro">
-          <div class="pilot"><span class="name-rule"></span>Валерий Чарыгин</div>
-          <h1 id="name"><span class="sr">VALORIN</span><svg class="signature" viewBox="0 -3 555 106" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M0 0H22L48 76 74 0H95L59 100H36Z"/><path d="M74 100 111 0H136L174 100H151L144 80H102L95 100Z M108 63H138L123 20Z"/><path d="M178 0H199V82H246V100H178Z"/><path d="M289 -2C319 -2 338 19 338 50S319 102 289 102 240 81 240 50 259 -2 289 -2ZM289 16C271 16 262 30 262 50S271 84 289 84 316 70 316 50 307 16 289 16Z"/><path d="M346 100V0H390Q426 0 426 32Q426 54 407 61L430 100H406L386 65H367V100Z M367 17V48H388Q405 48 405 32.5T388 17Z"/><path d="M436 0H457V100H436Z"/><path d="M470 100V0H492L535 67V0H555V100H534L490 33V100Z"/></g></svg></h1>
-          <p>Проектирую сайты и приложения.<br>Создаю интерактивную 3D-графику.</p>
-          <a href="#selected" class="launch" data-magnet><span>Смотреть работы</span><i><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></i></a>
-        </div>
-        <div class="deck">
-          <div class="deck-tools">
-            <button type="button" data-sound aria-pressed="false" hidden><span class="spectrum" aria-hidden="true"><i style="--h:3px;--beat:0.000s"></i><i style="--h:7px;--beat:-0.194s"></i><i style="--h:13px;--beat:-0.388s"></i><i style="--h:6px;--beat:-0.582s"></i><i style="--h:16px;--beat:-0.776s"></i><i style="--h:10px;--beat:-0.970s"></i><i style="--h:5px;--beat:-1.164s"></i></span><span data-sound-text>Звук выкл</span></button>
-            <span class="deck-rule"></span>
-            <span class="local">МСК <time data-clock></time></span>
-          </div>
-          <a href="#selected" class="flight-guide" aria-label="К избранным работам"><span></span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
-          <div class="trailer">
-           <div class="trailer-aperture"><a href="projects/porsche-911-gt3-rs.html" class="reel-chip" ><img class="" src="assets/gt3rs-track.webp" alt="" loading="eager" decoding="async" draggable="false"><span><small>Избранное <b>01 / 06</b></small><strong>Porsche 911 GT3 RS <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></span></a><a href="projects/rusjet.html" class="reel-chip" hidden><img class="" src="assets/v5/rusjet-dusk-poster.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span><small>Избранное <b>02 / 06</b></small><strong>RusJet <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></span></a><a href="projects/okoshko.html" class="reel-chip" hidden><img class="" src="assets/v5/okoshko-og.png" alt="" loading="lazy" decoding="async" draggable="false"><span><small>Избранное <b>03 / 06</b></small><strong>Окошко <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></span></a><a href="projects/one-zaabeel.html" class="reel-chip" hidden><img class="" src="assets/v5/one-zaabeel-link.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span><small>Избранное <b>04 / 06</b></small><strong>One Za’abeel <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></span></a><a href="projects/orbit.html" class="reel-chip" hidden><img class="" src="assets/orbit-preview.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span><small>Избранное <b>05 / 06</b></small><strong>ORBIT <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></span></a><a href="projects/last-wind.html" class="reel-chip" hidden><img class="" src="assets/v5/last-wind-field.webp" alt="" loading="lazy" decoding="async" draggable="false"><span><small>Избранное <b>06 / 06</b></small><strong>LAST WIND <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></span></a></div>
-           <button type="button" data-skip aria-label="Показать следующую работу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </section>
+  <section class="cover-page shell" aria-labelledby="name">
+    <h1 id="name"><span class="sr">VALORIN</span><svg class="mast-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 569 104" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><g><path d="M0 0H30L49 68L68 0H98L65 100H33Z"/></g><g><path d="M69 100L102 0H137L171 100H141L136 82H103L98 100ZM109 61H130L119.5 24Z"/></g><g><path d="M174 0H202V77H239V100H174Z"/></g><g><path d="M290 -2C322 -2 342 18 342 50C342 82 322 102 290 102C258,102 238,82 238,50C238 18 258 -2 290 -2ZM290 21C275 21 267 32 267 50S275 79 290 79 313 68 313 50 305 21 290 21Z"/></g><g><path d="M346 0H398Q435 0 435 33Q435 54 417 62L439 100H408L390 67H374V100H346ZM374 22V46H393Q407 46 407 34T393 22Z"/></g><g><path d="M442 0H470V100H442Z"/></g><g><path d="M476 0H504L542 55V0H569V100H542L503 44V100H476Z"/></g></svg></h1>
+    <div class="mast-row">
+     <p>Дизайн и разработка</p>
+     <button hidden type="button" class="watch-reel" data-open-reel aria-label="Смотреть шоурил, 18 секунд"><svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18" fill="currentColor"><path d="M3 1 17 9 3 17Z"/></svg>Шоурил <span>00:18</span></button>
+    </div>
+    <div class="contact-print" id="selected" role="region" aria-label="Избранные проекты" aria-roledescription="Карусель">
+     <div class="proofs"><article class="proof" data-proof="0">
+    <a class="proof-link" href="projects/porsche-911-gt3-rs.html" draggable="false">
+     <div class="proof-window">
+      <picture><source media="(max-width:680px) and (orientation:portrait)" srcset="assets/cover-911-vertical.webp"><img src="assets/cover-911.webp" alt="Белый Porsche на гоночной трассе" draggable="false" fetchpriority="high"></picture>
+      
+      
+     </div>
+     <div class="proof-caption"><span>3D и разработка</span><h2>Porsche 911 GT3 RS <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h2></div>
+    </a></article>
+<article class="proof" data-proof="1" hidden>
+    <a class="proof-link" href="projects/rusjet.html" draggable="false">
+     <div class="proof-window">
+      <picture><img src="assets/v5/rusjet-taxi-poster.jpg" alt="Самолёт на взлётной полосе" draggable="false" loading="lazy" decoding="async"></picture>
+      <video loop muted playsinline preload="none" src="assets/v5/rusjet-taxi.mp4" poster="assets/v5/rusjet-taxi-poster.jpg" aria-hidden="true"></video>
+      
+     </div>
+     <div class="proof-caption"><span>Сайт об авиации</span><h2>RusJet <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h2></div>
+    </a></article>
+<article class="proof" data-proof="2" hidden>
+    <a class="proof-link" href="projects/one-zaabeel.html" draggable="false">
+     <div class="proof-window">
+      <picture><img src="assets/zaabeel-gallery.jpg" alt="Стеклянная галерея The Link в Дубае" draggable="false" loading="lazy" decoding="async"></picture>
+      
+      
+     </div>
+     <div class="proof-caption"><span>Сайт о жилом комплексе</span><h2>One Za’abeel <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h2></div>
+    </a></article>
+<article class="proof" data-proof="3" hidden>
+    <a class="proof-link" href="projects/last-wind.html" draggable="false">
+     <div class="proof-window">
+      <picture><img src="assets/v5/last-wind-field.webp" alt="Странник в лунном поле" draggable="false" loading="lazy" decoding="async"></picture>
+      
+      <img class="wind-actor" src="assets/v5/last-wind-ronin.webp" loading="lazy" draggable="false" alt="">
+     </div>
+     <div class="proof-caption"><span>Интерактивный фильм</span><h2>LAST WIND <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></h2></div>
+    </a></article></div>
+     <div class="proof-tools" hidden>
+      <span class="proof-num" aria-hidden="true"><b>01</b><span> / 04</span></span>
+      <button type="button" data-prev aria-label="Предыдущий проект"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16H28M17 5l11 11-11 11"/></svg></button>
+      <button type="button" data-next aria-label="Следующий проект"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16H28M17 5l11 11-11 11"/></svg></button>
+     </div>
+     <span role="status" aria-live="polite" class="sr" data-proof-name></span>
+     <div class="proof-cursor" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="below-photo"><span>Избранные работы</span><a href="#products">Дальше <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a></div>
+  </section>
+  <section class="shell lead-print" aria-label="Обо мне">
+   <div><h2 class="imprint">Валерий Чарыгин</h2><a href="about.html">Обо мне <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+   <div><p class="ink-sentence">Проектирую интерфейсы и пишу код. В одних проектах можно разобрать Porsche прямо в браузере. В других — записаться на занятие или превратить лекцию в конспект.</p>
+   <p class="bio-note">Живу в Москве, учусь на бизнес-информатике в НИУ ВШЭ.</p></div>
+  </section>
+  <section id="products" class="shell products-print" aria-labelledby="p-title">
+    <h2 id="p-title">Сервисы <em>и</em> приложения</h2>
+    <div class="product-list"><article class="product-print">
+  <a class="product-plate plate-0" href="projects/okoshko.html" aria-label="Открыть проект Окошко">
+   <div class="plate-frame" aria-hidden="true"><div class="hours-object"><div class="hours-day"><b>Пт</b><span>18</span></div><div class="hours-stack"><span style="--j:0">10:00</span><span style="--j:1">13:30</span><span style="--j:2">16:00</span><span style="--j:3">18:30</span><span style="--j:4">20:00</span></div>
+  <div class="hours-footer"><span>Консультация</span><span>60 мин</span></div></div></div>
+  </a>
+  <div class="product-edition"><span class="imprint">01 / 03</span><span class="imprint">Онлайн-запись</span></div>
+  <div class="product-blurb"><h3><a href="projects/okoshko.html">Окошко<svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3><p>Мастер публикует свободные часы. Клиент выбирает услугу и время, подтверждение приходит в Telegram.</p></div>
+ </article>
+<article class="product-print">
+  <a class="product-plate plate-1" href="projects/lektoriy.html" aria-label="Открыть проект Лекторий">
+   <div class="plate-frame" aria-hidden="true"><div class="sound-caption"><span>Лекция 04</span><span>12:45</span></div>
+  <div class="soundbars"><i style="--h:34.8%;--d:0.00s"></i><i style="--h:17.7%;--d:-0.03s"></i><i style="--h:59.4%;--d:-0.06s"></i><i style="--h:30.0%;--d:-0.09s"></i><i style="--h:64.9%;--d:-0.12s"></i><i style="--h:22.2%;--d:-0.15s"></i><i style="--h:44.4%;--d:-0.18s"></i><i style="--h:7.0%;--d:-0.21s"></i><i style="--h:25.7%;--d:-0.24s"></i><i style="--h:11.8%;--d:-0.27s"></i><i style="--h:28.7%;--d:-0.30s"></i><i style="--h:33.6%;--d:-0.33s"></i><i style="--h:37.7%;--d:-0.36s"></i><i style="--h:46.3%;--d:-0.39s"></i><i style="--h:32.5%;--d:-0.42s"></i><i style="--h:40.0%;--d:-0.45s"></i><i style="--h:15.8%;--d:-0.48s"></i><i style="--h:27.2%;--d:-0.51s"></i><i style="--h:2.1%;--d:-0.54s"></i><i style="--h:22.8%;--d:-0.57s"></i><i style="--h:1.8%;--d:-0.60s"></i><i style="--h:31.4%;--d:-0.63s"></i><i style="--h:12.6%;--d:-0.66s"></i><i style="--h:42.1%;--d:-0.69s"></i><i style="--h:19.9%;--d:-0.72s"></i><i style="--h:39.2%;--d:-0.75s"></i><i style="--h:14.7%;--d:-0.78s"></i><i style="--h:24.1%;--d:-0.81s"></i><i style="--h:6.7%;--d:-0.84s"></i><i style="--h:12.5%;--d:-0.87s"></i><i style="--h:6.0%;--d:-0.90s"></i><i style="--h:9.5%;--d:-0.93s"></i><i style="--h:8.4%;--d:-0.96s"></i><i style="--h:9.1%;--d:-0.99s"></i><i style="--h:9.6%;--d:-1.02s"></i><i style="--h:10.0%;--d:-1.05s"></i><i style="--h:13.2%;--d:-1.08s"></i><i style="--h:10.9%;--d:-1.11s"></i><i style="--h:17.1%;--d:-1.14s"></i><i style="--h:5.6%;--d:-1.17s"></i><i style="--h:20.1%;--d:-1.20s"></i><i style="--h:0.5%;--d:-1.23s"></i><i style="--h:34.5%;--d:-1.26s"></i><i style="--h:11.4%;--d:-1.29s"></i><i style="--h:62.5%;--d:-1.32s"></i><i style="--h:29.7%;--d:-1.35s"></i><i style="--h:77.6%;--d:-1.38s"></i><i style="--h:29.1%;--d:-1.41s"></i><i style="--h:61.2%;--d:-1.44s"></i><i style="--h:10.6%;--d:-1.47s"></i><i style="--h:34.3%;--d:-1.50s"></i><i style="--h:2.7%;--d:-1.53s"></i><i style="--h:25.5%;--d:-1.56s"></i><i style="--h:15.9%;--d:-1.59s"></i><i style="--h:32.1%;--d:-1.62s"></i><i style="--h:32.8%;--d:-1.65s"></i><i style="--h:34.7%;--d:-1.68s"></i><i style="--h:37.0%;--d:-1.71s"></i><i style="--h:25.1%;--d:-1.74s"></i><i style="--h:29.5%;--d:-1.77s"></i><i style="--h:9.6%;--d:-1.80s"></i><i style="--h:21.6%;--d:-1.83s"></i><i style="--h:1.4%;--d:-1.86s"></i><i style="--h:24.5%;--d:-1.89s"></i><i style="--h:7.0%;--d:-1.92s"></i><i style="--h:34.7%;--d:-1.95s"></i><i style="--h:16.0%;--d:-1.98s"></i><i style="--h:36.3%;--d:-2.01s"></i><i style="--h:15.0%;--d:-2.04s"></i><i style="--h:24.5%;--d:-2.07s"></i><i style="--h:8.0%;--d:-2.10s"></i><i style="--h:12.6%;--d:-2.13s"></i><i style="--h:5.3%;--d:-2.16s"></i><i style="--h:8.3%;--d:-2.19s"></i><i style="--h:6.3%;--d:-2.22s"></i><i style="--h:8.7%;--d:-2.25s"></i><i style="--h:9.4%;--d:-2.28s"></i><i style="--h:13.6%;--d:-2.31s"></i><i style="--h:17.7%;--d:-2.34s"></i><i style="--h:19.4%;--d:-2.37s"></i><i style="--h:25.1%;--d:-2.40s"></i><i style="--h:14.3%;--d:-2.43s"></i><i style="--h:25.0%;--d:-2.46s"></i><i style="--h:1.9%;--d:-2.49s"></i><i style="--h:30.8%;--d:-2.52s"></i><i style="--h:4.4%;--d:-2.55s"></i><i style="--h:55.3%;--d:-2.58s"></i><i style="--h:23.8%;--d:-2.61s"></i><i style="--h:77.8%;--d:-2.64s"></i><i style="--h:32.3%;--d:-2.67s"></i><i style="--h:71.1%;--d:-2.70s"></i><i style="--h:17.8%;--d:-2.73s"></i><i style="--h:44.0%;--d:-2.76s"></i><i style="--h:2.0%;--d:-2.79s"></i><i style="--h:25.9%;--d:-2.82s"></i><i style="--h:4.5%;--d:-2.85s"></i><i style="--h:26.6%;--d:-2.88s"></i><i style="--h:19.5%;--d:-2.91s"></i><i style="--h:33.5%;--d:-2.94s"></i><i style="--h:31.4%;--d:-2.97s"></i><i style="--h:32.4%;--d:-3.00s"></i></div>
+  <span class="sound-needle"></span><strong>Лекторий</strong></div>
+  </a>
+  <div class="product-edition"><span class="imprint">02 / 03</span><span class="imprint">Учебное приложение</span></div>
+  <div class="product-blurb"><h3><a href="projects/lektoriy.html">Лекторий<svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3><p>С однокурсником делаем приложение для студентов. Из аудиозаписи лекции оно собирает конспект и сохраняет его в тетрадь по предмету.</p></div>
+ </article>
+<article class="product-print">
+  <a class="product-plate plate-2" href="projects/b2-sprint.html" aria-label="Открыть проект B2 Sprint">
+   <div class="plate-frame" aria-hidden="true"><div class="sprint-print"><span style="--j:0">B2</span><span style="--j:1">B2</span><span style="--j:2">B2</span><span style="--j:3">B2</span><span style="--j:4">B2</span><span style="--j:5">B2</span><span style="--j:6">B2</span></div><div class="sprint-tag"><b>Sprint</b><span>01 — 07</span></div></div>
+  </a>
+  <div class="product-edition"><span class="imprint">03 / 03</span><span class="imprint">Тренажёр английского</span></div>
+  <div class="product-blurb"><h3><a href="projects/b2-sprint.html">B2 Sprint<svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h3><p>Собрал недельный курс для уровня B2. Первая диагностика определяет, какие темы стоит повторить в следующих занятиях.</p></div>
+ </article></div>
+  </section>
+  <section class="last-spread shell" aria-labelledby="archive-title">
+    <a href="work.html" class="bind-link"><h2 id="archive-title">Все проекты<sup>(17)</sup></h2><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16H28M17 5l11 11-11 11"/></svg></a>
+    <div class="print-strip">
+     <a href="projects/porsche-911-gt3-rs.html" aria-label="Porsche 911 GT3 RS" style="--i:0"><img loading="lazy" src="assets/gt3rs-wheel.webp" alt=""><span>Porsche 911 GT3 RS</span></a><a href="projects/rusjet.html" aria-label="RusJet" style="--i:1"><img loading="lazy" src="assets/v5/rusjet-dusk-poster.jpg" alt=""><span>RusJet</span></a><a href="projects/one-zaabeel.html" aria-label="One Za’abeel" style="--i:2"><img loading="lazy" src="assets/zaabeel-interior.jpg" alt=""><span>One Za’abeel</span></a><a href="projects/last-wind.html" aria-label="LAST WIND" style="--i:3"><img loading="lazy" src="assets/v5/last-wind-field.webp" alt=""><span>LAST WIND</span></a><a href="projects/sochi.html" aria-label="Хроносфера" style="--i:4"><img loading="lazy" src="assets/sochi.jpg" alt=""><span>Хроносфера</span></a><a href="projects/glavny-geroy.html" aria-label="Главный герой" style="--i:5"><img loading="lazy" src="assets/glavny-geroy-cafe.jpg" alt=""><span>Главный герой</span></a>
+    </div>
+  </section>
+</main><footer id="contact" class="site-end">
+ <div class="shell">
+  <div class="press-call">
+   <span>Связаться со мной</span>
+   <a class="press-mail" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
+   <button type="button" hidden class="press-copy" data-copy="https://t.me/valorinin">Скопировать ссылку</button>
+   <span role="status" class="sr"></span>
   </div>
-  <section id="selected" class="showcase" aria-label="Избранное">
-    <div class="theatre">
-      <div class="stage-head shell"><h2>Избранное</h2><a href="work.html">Все 17 проектов <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-      <div class="reel"><article id="cine-porsche-911-gt3-rs" data-film="porsche-911-gt3-rs" class="sequence" style="--project:#dddeda">
-   <a class="seq-link" href="projects/porsche-911-gt3-rs.html" aria-label="Открыть кейс Porsche 911 GT3 RS">
-     <div class="seq-image"><img class="main-shot" src="assets/gt3rs-floor.webp" alt="Porsche 911 GT3 RS" loading="eager" decoding="async" draggable="false"><img class="over-shot" src="assets/gt3rs-studio.webp" alt="" loading="lazy" decoding="async" draggable="false"></div>
-     <div class="seq-info"><div class="meta"><span>01 / 06</span>3D / WebGL</div>
-       <h3>Porsche 911<em>GT3 RS</em></h3>
-       <p>Интерактивная студия с круговым обзором, разборкой кузова и звуком двигателя.</p>
-       <span class="sequence-cta">Открыть проект <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     </div>
-   </a>
-   </article>
-<article id="cine-rusjet" data-film="rusjet" class="sequence" style="--project:#c5cdd2">
-   <a class="seq-link" href="projects/rusjet.html" aria-label="Открыть кейс RusJet">
-     <div class="seq-image"><img class="main-shot" src="assets/v5/rusjet-dusk-poster.jpg" alt="RusJet" loading="lazy" decoding="async" draggable="false"><video muted loop playsinline preload="none" poster="assets/v5/rusjet-taxi-poster.jpg" src="assets/v5/rusjet-taxi.mp4" aria-hidden="true"></video></div>
-     <div class="seq-info"><div class="meta"><span>02 / 06</span>Независимый веб-концепт</div>
-       <h3>RusJet</h3>
-       <p>От перрона до взлёта. Прокрутка управляет движением самолёта в кадре.</p>
-       <span class="sequence-cta">Открыть проект <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     </div>
-   </a>
-   </article>
-<article id="cine-okoshko" data-film="okoshko" class="sequence" style="--project:#e3cfca">
-   <a class="seq-link" href="projects/okoshko.html" aria-label="Открыть кейс Окошко">
-     <div class="seq-image"><div class="art" data-art="okoshko" data-art-type="graphic" style="--art-accent:#e3cfca;--art-ink:#242021"><img class="art-image " src="assets/v5/okoshko-og.png" alt="Официальная графическая обложка сервиса Окошко с описанием онлайн-записи" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-rsvp pm-move">Пятница &nbsp;&nbsp; 18:30 <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path class="pm-move" pathLength="1" d="M5 16l7 7L27 8"/></svg></div></div></div></div>
-     <div class="seq-info"><div class="meta"><span>03 / 06</span>Продукт / Сервис записи</div>
-       <h3>Окошко</h3>
-       <p>Онлайн-запись к частным специалистам. От выбора услуги до подтверждения в Telegram.</p>
-       <span class="sequence-cta">Открыть проект <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     </div>
-   </a>
-   </article>
-<article id="cine-one-zaabeel" data-film="one-zaabeel" class="sequence" style="--project:#c5ced1">
-   <a class="seq-link" href="projects/one-zaabeel.html" aria-label="Открыть кейс One Za’abeel">
-     <div class="seq-image"><img class="main-shot" src="assets/v5/one-zaabeel-link.jpg" alt="One Za’abeel" loading="lazy" decoding="async" draggable="false"><img class="over-shot" src="assets/zaabeel-gallery.jpg" alt="" loading="lazy" decoding="async" draggable="false"></div>
-     <div class="seq-info"><div class="meta"><span>04 / 06</span>Архитектура / Веб</div>
-       <h3>One Za’abeel</h3>
-       <p>Маршрут между двумя башнями Дубая, от панорамы города до галереи The Link.</p>
-       <span class="sequence-cta">Открыть проект <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     </div>
-   </a>
-   </article>
-<article id="cine-orbit" data-film="orbit" class="sequence" style="--project:#cbd2d5">
-   <a class="seq-link" href="projects/orbit.html" aria-label="Открыть кейс ORBIT">
-     <div class="seq-image"><canvas id="kepler" aria-hidden="true"></canvas><img class="orb-backup" src="assets/orbit-preview.jpg" alt="Экран проекта ORBIT" loading="lazy" decoding="async" draggable="false"></div>
-     <div class="seq-info"><div class="meta"><span>05 / 06</span>Процедурная 3D-графика</div>
-       <h3>Orbit</h3>
-       <p>Три вымышленные планеты. Ландшафт, атмосфера и звук создаются в браузере.</p>
-       <span class="sequence-cta">Открыть проект <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     </div>
-   </a>
-   </article>
-<article id="cine-last-wind" data-film="last-wind" class="sequence" style="--project:#d3d0c6">
-   <a class="seq-link" href="projects/last-wind.html" aria-label="Открыть кейс LAST WIND">
-     <div class="seq-image"><img class="main-shot" src="assets/v5/last-wind-field.webp" alt="LAST WIND" loading="lazy" decoding="async" draggable="false"><img class="over-shot" src="assets/v5/last-wind-ronin.webp" alt="" loading="lazy" decoding="async" draggable="false"></div>
-     <div class="seq-info"><div class="meta"><span>06 / 06</span>Скролл-фильм</div>
-       <h3>Last Wind</h3>
-       <p>Одинокий путник в лунном поле. Прокрутка управляет камерой, ветром и светом.</p>
-       <span class="sequence-cta">Открыть проект <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-     </div>
-   </a>
-   </article></div>
-      <div class="timeline shell" hidden>
-        <div class="reel-picker" role="group" aria-label="Выбрать проект"><button type="button" aria-label="Porsche 911 GT3 RS" aria-pressed="true" data-index="0"><img class="" src="assets/gt3rs-track.webp" alt="" loading="eager" decoding="async" draggable="false"><i></i></button><button type="button" aria-label="RusJet" aria-pressed="false" data-index="1"><img class="" src="assets/v5/rusjet-dusk-poster.jpg" alt="" loading="lazy" decoding="async" draggable="false"><i></i></button><button type="button" aria-label="Окошко" aria-pressed="false" data-index="2"><img class="" src="assets/v5/okoshko-og.png" alt="" loading="lazy" decoding="async" draggable="false"><i></i></button><button type="button" aria-label="One Za’abeel" aria-pressed="false" data-index="3"><img class="" src="assets/v5/one-zaabeel-link.jpg" alt="" loading="lazy" decoding="async" draggable="false"><i></i></button><button type="button" aria-label="ORBIT" aria-pressed="false" data-index="4"><img class="" src="assets/orbit-preview.jpg" alt="" loading="lazy" decoding="async" draggable="false"><i></i></button><button type="button" aria-label="LAST WIND" aria-pressed="false" data-index="5"><img class="" src="assets/v5/last-wind-field.webp" alt="" loading="lazy" decoding="async" draggable="false"><i></i></button></div>
-        <div class="reel-arrows"><button type="button" aria-label="Предыдущий проект" data-delta="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button><button type="button" aria-label="Следующий проект" data-delta="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
-      </div>
-    </div>
-  </section>
-  <section class="archive shell" aria-label="Архив проектов">
-    <div class="archive-strip">
-      <a href="projects/sochi.html" class="archive-cell" aria-label="Хроносфера" data-work="sochi"><div><img class="" src="assets/sochi.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>Хроносфера</span></div></a><a href="projects/last-wind.html" class="archive-cell" aria-label="LAST WIND" data-work="last-wind"><div><img class="" src="assets/v5/last-wind-field.webp" alt="" loading="lazy" decoding="async" draggable="false"><span>LAST WIND</span></div></a><a href="projects/rusjet.html" class="archive-cell" aria-label="RusJet" data-work="rusjet"><div><img class="" src="assets/v5/rusjet-dusk-poster.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>RusJet</span></div></a><a href="projects/porsche-911-gt3-rs.html" class="archive-cell" aria-label="Porsche 911 GT3 RS" data-work="porsche-911-gt3-rs"><div><img class="" src="assets/gt3rs-track.webp" alt="" loading="lazy" decoding="async" draggable="false"><span>Porsche 911 GT3 RS</span></div></a><a href="projects/one-zaabeel.html" class="archive-cell" aria-label="One Za’abeel" data-work="one-zaabeel"><div><img class="" src="assets/zaabeel-gallery.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>One Za’abeel</span></div></a><a href="projects/glavny-geroy.html" class="archive-cell" aria-label="Главный герой" data-work="glavny-geroy"><div><img class="" src="assets/glavny-geroy-cafe.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>Главный герой</span></div></a><a href="projects/orbit.html" class="archive-cell" aria-label="ORBIT" data-work="orbit"><div><img class="" src="assets/orbit-preview.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>ORBIT</span></div></a>
-    </div>
-    <a class="archive-open" href="work.html"><span>Все проекты<sup>17</sup></span><svg width="83" height="83" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </section>
-  <section class="lab shell" id="profile" aria-labelledby="profile-title">
-    <div class="lab-copy"><p class="pilot"><span class="name-rule"></span>Обо мне</p>
-      <h2 id="profile-title">Валерий<br>Чарыгин</h2>
-      <p class="lab-story">Сам проектирую интерфейс, пишу код и довожу проект до запуска.</p>
-      <p>Учусь на бизнес-информатике в НИУ ВШЭ. Разработал сервис записи <a href="projects/okoshko.html" class="prose-link">«Окошко»</a>. Вместе с командой делаю <a href="projects/lektoriy.html" class="prose-link">«Лекторий»</a>, который превращает аудиозаписи лекций в конспекты.</p>
-      <a class="text-arrow" href="about.html">Опыт и технологии <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="laboratory">
-      <div class="lab-orbit"><canvas id="lab-field"></canvas></div>
-      <div class="modes" role="group" aria-label="Форма частиц"><button type="button" data-form="0" aria-pressed="true">Галактика</button><button type="button" data-form="1" aria-pressed="false">Узел</button><button type="button" data-form="2" aria-pressed="false">Монограмма</button></div>
-    </div>
-  </section>
-  <section class="transmission" id="contact">
-    <div class="rim" aria-hidden="true"><i></i></div>
-    <div class="shell" data-reveal>
-     <div class="pilot"><span class="name-rule"></span>Telegram</div>
-     <h2><a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Связаться <svg width="105" height="105" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
-     <div class="signal-line"><a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
-     <button hidden type="button" data-copy="@valorinin" aria-label="Скопировать ник в Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M9 8h11v13H9zM5 17H3V3h11v2"/></svg><span aria-live="polite"></span></button></div>
-    </div>
-  </section>
-</main><footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg><span>VALORIN</span></a>
-  <a href="credits.html">Материалы и авторство</a>
-  <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
-  <a href="#top">Наверх</a>
-</div></footer></body></html>
+  <a class="press-telegram" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Telegram</span><svg width="150" height="150" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="press-bottom">
+   <a class="press-stamp" href="index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg> © VALORIN 2026</a>
+   <a href="credits.html">Материалы и авторство</a>
+   <a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+  </div>
+ </div>
+</footer></body></html>

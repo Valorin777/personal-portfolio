@@ -1,113 +1,173 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#f6f5f0">
 <title>B2 Sprint — Валерий Чарыгин</title>
 <meta name="description" content="Семидневный тренажёр английского: грамматика, устойчивые сочетания, разговорная практика и повторение сложных тем уровня B2.">
 <link rel="canonical" href="https://valorininfo.online/projects/b2-sprint.html">
 <meta property="og:title" content="B2 Sprint — Валерий Чарыгин">
 <meta property="og:description" content="Семидневный тренажёр английского: грамматика, устойчивые сочетания, разговорная практика и повторение сложных тем уровня B2.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://valorininfo.online/assets/cover-911.webp">
+<link rel="icon" href="../icon.svg?v=11.0" type="image/svg+xml">
 
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../portfolio.css?v=10.0">
-<link rel="stylesheet" href="../project-motion.css?v=10.0">
-<link rel="stylesheet" href="../orbit.css?v=10.0">
+<link rel="stylesheet" href="../portfolio.css?v=11.0">
+<link rel="stylesheet" href="../project-motion.css?v=11.0">
+<link rel="stylesheet" href="../cuts.css?v=11.0">
+<link rel="stylesheet" href="../press.css?v=11.0">
+<link rel="stylesheet" href="../print-cases.css?v=11.0">
 <script defer src="../gsap.min.js"></script>
-<script defer src="../portfolio.js?v=10.0"></script>
-<link rel="stylesheet" href="../chapter.css?v=10.0">
-<script defer src="../chapter.js?v=10.0"></script>
-<link rel="stylesheet" href="../cuts.css?v=10.0">
-<script defer src="../cuts.js?v=10.0"></script>
+<script defer src="../CustomEase.min.js"></script>
+<script defer src="../ScrollTrigger.min.js"></script>
+<script defer src="../SplitText.min.js"></script>
+<script defer src="../portfolio.js?v=11.0"></script>
+<script defer src="../cuts.js?v=11.0"></script>
+<script defer src="../press.js?v=11.0"></script>
+<script defer src="../print-cases.js?v=11.0"></script>
 </head>
-<body class="case" id="top" style="--case-accent:#c8d3c8">
+<body class="case print-case" id="top">
 <a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg></a>
-  <nav class="head-links" aria-label="Главная навигация">
-    <a class="shortlist" href="../index.html#selected">Избранное</a>
-    <a href="../work.html">Проекты<sup>17</sup></a>
-    <a href="../about.html">Обо мне</a>
-  </nav>
-  <div class="head-actions">
-    <button type="button" class="motion-control" data-motion-control hidden aria-pressed="false"></button>
-    <a class="head-contact" href="../index.html#contact">Связаться <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </div>
+ <a class="press-brand brand" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg><span>Валерий Чарыгин</span></a>
+ <div class="city-time" hidden>Москва <time data-city></time></div>
+ <nav class="head-links" aria-label="Главная навигация">
+   <a href="../work.html">Проекты<sup>17</sup></a>
+   <a href="../about.html">Обо мне</a>
+ </nav>
+ <div class="press-actions"><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false" aria-label="Пауза анимации"><i></i><i></i></button>
+ <a class="head-contact" href="#contact">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
-<main id="main-content">
-  <section class="shell case-lead">
-    <div class="case-breadcrumb"><a href="../work.html">Все проекты</a><p class="meta">Учебный тренажёр</p></div>
-    <div class="case-heading"><h1>B2 Sprint</h1><p>Семидневный тренажёр английского: грамматика, устойчивые сочетания, разговорная практика и повторение сложных тем уровня B2.</p></div>
-    <div class="case-actions">
-      <a class="pill primary" href="https://valorin777.github.io/b2/" target="_blank" rel="noopener noreferrer"><span>Открыть тренажёр</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="text-arrow" href="#case-story">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+<main class="pc-main" id="main-content">
+  <article aria-labelledby="pc-name">
+    <div class="shell">
+      <div class="pc-topline pc-mono">
+        <a href="../work.html" aria-label="Все проекты"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg> Все проекты</a>
+        <span>Учебный тренажёр</span>
+        <span class="pc-count"><b>07</b> / 17</span>
+      </div>
+      <div class="pc-mast">
+        <h1 id="pc-name" style="--pc-size:10.1vw">B2 Sprint</h1>
+        <a class="pc-cta" href="https://valorin777.github.io/b2/" target="_blank" rel="noopener noreferrer"><span>Открыть тренажёр</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <figure class="pc-photo" data-hero-image>
+        <div class="pc-window"><div class="art pa-print" style="background:#cfd598;color:#1b281b" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g transform="skewX(-11)" font-family="Helvetica Neue,Arial,sans-serif" font-size="364" font-weight="700" letter-spacing="-30"><text class="pa-type" style="--j:0" stroke="currentColor" stroke-width="2" x="122" y="381" fill="none">B2</text><text class="pa-type" style="--j:1" stroke="currentColor" stroke-width="2" x="150" y="381" fill="none">B2</text><text class="pa-type" style="--j:2" stroke="currentColor" stroke-width="2" x="178" y="381" fill="none">B2</text><text class="pa-type" style="--j:3" stroke="currentColor" stroke-width="2" x="206" y="381" fill="none">B2</text><text class="pa-type" style="--j:4" stroke="currentColor" stroke-width="2" x="234" y="381" fill="currentColor">B2</text></g></svg></div></div>
+        <figcaption>
+          <a href="#case-story" class="pc-mono">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+          <span>Графическая иллюстрация сценария проекта.</span>
+        </figcaption>
+      </figure>
     </div>
-    <figure class="case-art" data-hero-image><div class="art" data-art="b2-sprint" data-art-type="diagram" style="--art-accent:#c8d3c8;--art-ink:#19211e"><div class="pm-box" role="img" aria-label="B2 Sprint. День 01. Стартовая проверка">
-      <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing " fill="none" stroke="currentColor" aria-hidden="true"><path d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" pathLength="1" stroke-width="12" style="--lag:-0.000s"/><path d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" pathLength="1" stroke-width="3" style="--lag:-0.260s"/><path d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" pathLength="1" stroke-width="3" style="--lag:-0.520s"/><path d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" pathLength="1" stroke-width="3" style="--lag:-0.780s"/><path d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" pathLength="1" stroke-width="3" style="--lag:-1.040s"/><path d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" pathLength="1" stroke-width="3" style="--lag:-1.300s"/><path d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" pathLength="1" stroke-width="3" style="--lag:-1.560s"/></svg>
-      <div class="pm-sprint"><small>Стартовая проверка</small><strong>B2</strong>
-        <div><b style="--n:0" class="pm-on">01</b><b style="--n:1" class="">02</b><b style="--n:2" class="">03</b><b style="--n:3" class="">04</b><b style="--n:4" class="">05</b><b style="--n:5" class="">06</b><b style="--n:6" class="">07</b></div></div></div>
-    </div></div><figcaption>Графическая иллюстрация сценария проекта.</figcaption></figure>
-  </section>
-  <div class="paper case-paper" id="case-story">
-    <div class="shell case-information">
-      <section class="case-row" aria-labelledby="task-title">
-        <h2 id="task-title">Задача</h2><div class="case-prose"><p>Собрать короткую программу самостоятельной практики английского в один последовательный интерфейс: от стартовой проверки до ежедневных упражнений и финального теста.</p><p>Дать место разным навыкам: грамматике, словосочетаниям, повторению и устной речи. Семидневная структура задаёт ритм занятий, а не обещание получить новый языковой уровень за неделю.</p></div>
-      </section>
-      <section class="case-row" aria-labelledby="build-title">
-        <h2 id="build-title">Как устроено</h2><div class="case-prose"><p>Публичная версия — статическая сборка приложения на Next.js и React. Отдельные маршруты ведут к проверке знаний, дням курса, упражнениям, повторению и разговорной практике.</p><p>Прогресс и серия занятий сохраняются локально в браузере. В приложении также предусмотрена необязательная синхронизация через Firebase для пользователя с аккаунтом.</p><ul class="tags" aria-label="Технологии"><li>Next.js</li><li>React</li><li>localStorage</li><li>Firebase</li></ul></div>
-      </section>
-    </div>
-    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#c8d3c8;--art-ink:#19211e">
-  <div class="shell study-head"><h2 id="scenario-title">Учебный маршрут</h2><p class="meta">Иллюстрация сценария</p></div>
-  <div class="shell study-layout">
-    <div class="study-controls" data-study-controls hidden>
-      <div class="study-buttons" role="group" aria-label="Выбрать шаг">
-        <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span>1</span>Диагностика<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span>2</span>Практика<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span>3</span>Повторение<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="case-story" class="shell pc-overview">
+      <aside class="pc-guide" aria-label="Разделы проекта">
+        <nav class="pc-nav pc-mono" aria-label="В этом проекте">
+          <a href="#case-story">Задача</a>
+          <a href="#build">Как устроено</a>
+          <a href="#frames">Учебный маршрут</a>
+          <a href="#features">Возможности</a>
+          <a href="#status">Статус</a>
+        </nav>
+      </aside>
+      <div class="pc-story">
+        <p class="pc-intro">Семидневный тренажёр английского: грамматика, устойчивые сочетания, разговорная практика и повторение сложных тем уровня B2.</p>
+        <section class="pc-essay" aria-labelledby="task-title">
+          <h2 id="task-title">Задача</h2><div class="pc-copy"><p>Собрать короткую программу самостоятельной практики английского в один последовательный интерфейс: от стартовой проверки до ежедневных упражнений и финального теста.</p><p>Дать место разным навыкам: грамматике, словосочетаниям, повторению и устной речи. Семидневная структура задаёт ритм занятий, а не обещание получить новый языковой уровень за неделю.</p></div>
+        </section>
+        <section id="build" class="pc-essay" aria-labelledby="build-title">
+          <h2 id="build-title">Как устроено</h2><div class="pc-copy"><p>Публичная версия — статическая сборка приложения на Next.js и React. Отдельные маршруты ведут к проверке знаний, дням курса, упражнениям, повторению и разговорной практике.</p><p>Прогресс и серия занятий сохраняются локально в браузере. В приложении также предусмотрена необязательная синхронизация через Firebase для пользователя с аккаунтом.</p><ul class="tags" aria-label="Технологии"><li>Next.js</li><li>React</li><li>localStorage</li><li>Firebase</li></ul></div>
+        </section>
       </div>
     </div>
-    <div class="study-scenes"><figure id="study-0" class="study-frame" data-frame="0">
-      <div class="study-media art" data-art="b2-sprint" data-shot="0"><div class="pm-box" role="img" aria-label="B2 Sprint. День 01. Стартовая проверка">
+    <section class="pc-contact-sheet" id="frames" aria-labelledby="scenario-title" data-study style="--art-accent:#c8d3c8;--art-ink:#19211e">
+    <div class="shell pc-spread">
+      <div class="pc-spine">
+        <p class="pc-mono">Иллюстрация сценария</p>
+        <h2 id="scenario-title">Учебный маршрут</h2>
+        <div class="pc-controls" data-study-controls hidden>
+          <div class="pc-steps" role="group" aria-label="Выбрать кадр">
+          <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span class="pc-mono" aria-hidden="true">01</span><span>Диагностика</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span class="pc-mono" aria-hidden="true">02</span><span>Практика</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span class="pc-mono" aria-hidden="true">03</span><span>Повторение</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+          <div class="pc-pager">
+            <button type="button" data-skip="-1" aria-label="Предыдущий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+            <button type="button" data-skip="1" aria-label="Следующий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="pc-frames" aria-live="polite">
+        <figure id="study-0" class="pc-frame" data-frame="0">
+          <div class="study-media art" data-art="b2-sprint" data-shot="0"><div class="pm-box" role="img" aria-label="B2 Sprint. День 01. Стартовая проверка">
       <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing " fill="none" stroke="currentColor" aria-hidden="true"><path d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" pathLength="1" stroke-width="12" style="--lag:-0.000s"/><path d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" pathLength="1" stroke-width="3" style="--lag:-0.260s"/><path d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" pathLength="1" stroke-width="3" style="--lag:-0.520s"/><path d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" pathLength="1" stroke-width="3" style="--lag:-0.780s"/><path d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" pathLength="1" stroke-width="3" style="--lag:-1.040s"/><path d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" pathLength="1" stroke-width="3" style="--lag:-1.300s"/><path d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" pathLength="1" stroke-width="3" style="--lag:-1.560s"/></svg>
       <div class="pm-sprint"><small>Стартовая проверка</small><strong>B2</strong>
         <div><b style="--n:0" class="pm-on">01</b><b style="--n:1" class="">02</b><b style="--n:2" class="">03</b><b style="--n:3" class="">04</b><b style="--n:4" class="">05</b><b style="--n:5" class="">06</b><b style="--n:6" class="">07</b></div></div></div>
     </div></div>
-      <figcaption><strong>Диагностика</strong><span>Стартовый тест отмечает темы для повторения.</span></figcaption>
-    </figure><figure id="study-1" class="study-frame" data-frame="1">
-      <div class="study-media art" data-art="b2-sprint" data-shot="1"><div class="pm-box" role="img" aria-label="B2 Sprint. День 04. Грамматика и речь">
+          <figcaption><span class="pc-mono">01 / 03</span><span><strong class="sr">Диагностика. </strong>Стартовый тест отмечает темы для повторения.</span></figcaption>
+        </figure><figure id="study-1" class="pc-frame" data-frame="1">
+          <div class="study-media art" data-art="b2-sprint" data-shot="1"><div class="pm-box" role="img" aria-label="B2 Sprint. День 04. Грамматика и речь">
       <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing " fill="none" stroke="currentColor" aria-hidden="true"><path d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" pathLength="1" stroke-width="3" style="--lag:-0.000s"/><path d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" pathLength="1" stroke-width="3" style="--lag:-0.260s"/><path d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" pathLength="1" stroke-width="3" style="--lag:-0.520s"/><path d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" pathLength="1" stroke-width="12" style="--lag:-0.780s"/><path d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" pathLength="1" stroke-width="3" style="--lag:-1.040s"/><path d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" pathLength="1" stroke-width="3" style="--lag:-1.300s"/><path d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" pathLength="1" stroke-width="3" style="--lag:-1.560s"/></svg>
       <div class="pm-sprint"><small>Грамматика и речь</small><strong>B2</strong>
         <div><b style="--n:0" class="">01</b><b style="--n:1" class="">02</b><b style="--n:2" class="">03</b><b style="--n:3" class="pm-on">04</b><b style="--n:4" class="">05</b><b style="--n:5" class="">06</b><b style="--n:6" class="">07</b></div></div></div>
     </div></div>
-      <figcaption><strong>Практика</strong><span>Семидневный маршрут совмещает задания и разговорную практику.</span></figcaption>
-    </figure><figure id="study-2" class="study-frame" data-frame="2">
-      <div class="study-media art" data-art="b2-sprint" data-shot="2"><div class="pm-box" role="img" aria-label="B2 Sprint. День 07. Итоговая проверка">
+          <figcaption><span class="pc-mono">02 / 03</span><span><strong class="sr">Практика. </strong>Семидневный маршрут совмещает задания и разговорную практику.</span></figcaption>
+        </figure><figure id="study-2" class="pc-frame" data-frame="2">
+          <div class="study-media art" data-art="b2-sprint" data-shot="2"><div class="pm-box" role="img" aria-label="B2 Sprint. День 07. Итоговая проверка">
       <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing " fill="none" stroke="currentColor" aria-hidden="true"><path d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" pathLength="1" stroke-width="3" style="--lag:-0.000s"/><path d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" pathLength="1" stroke-width="3" style="--lag:-0.260s"/><path d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" pathLength="1" stroke-width="3" style="--lag:-0.520s"/><path d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" pathLength="1" stroke-width="3" style="--lag:-0.780s"/><path d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" pathLength="1" stroke-width="3" style="--lag:-1.040s"/><path d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" pathLength="1" stroke-width="3" style="--lag:-1.300s"/><path d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" pathLength="1" stroke-width="12" style="--lag:-1.560s"/></svg>
       <div class="pm-sprint"><small>Итоговая проверка</small><strong>B2</strong>
         <div><b style="--n:0" class="">01</b><b style="--n:1" class="">02</b><b style="--n:2" class="">03</b><b style="--n:3" class="">04</b><b style="--n:4" class="">05</b><b style="--n:5" class="">06</b><b style="--n:6" class="pm-on">07</b></div></div></div>
     </div></div>
-      <figcaption><strong>Повторение</strong><span>Итоговая проверка помогает увидеть оставшиеся пробелы.</span></figcaption>
-    </figure></div>
-  </div>
-</section>
-    <div class="shell case-information">
-      <section class="case-row features" aria-labelledby="features-title">
+          <figcaption><span class="pc-mono">03 / 03</span><span><strong class="sr">Повторение. </strong>Итоговая проверка помогает увидеть оставшиеся пробелы.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+    <div class="shell">
+      <section id="features" class="pc-features" aria-labelledby="features-title">
         <h2 id="features-title">Возможности</h2>
-        <div class="feature-notes"><article data-reveal><h3>Маршрут на семь дней</h3><p>Занятия собирают темы грамматики, модели глагольного управления и устойчивые сочетания в короткую программу.</p></article><article data-reveal><h3>Две проверки</h3><p>Диагностический и финальный тест помогают сравнить свои ответы до и после практики.</p></article><article data-reveal><h3>Повторение и ошибки</h3><p>Карточки, отдельные упражнения и журнал ошибок возвращают внимание к сложным темам.</p></article><article data-reveal><h3>Разговорная практика</h3><p>В программу включены задания на устную речь и отдельный раздел для её тренировки.</p></article></div>
+        <div class="pc-list">
+        <div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">01</span>
+          <h3>Маршрут на семь дней</h3><p>Занятия собирают темы грамматики, модели глагольного управления и устойчивые сочетания в короткую программу.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">02</span>
+          <h3>Две проверки</h3><p>Диагностический и финальный тест помогают сравнить свои ответы до и после практики.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">03</span>
+          <h3>Повторение и ошибки</h3><p>Карточки, отдельные упражнения и журнал ошибок возвращают внимание к сложным темам.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">04</span>
+          <h3>Разговорная практика</h3><p>В программу включены задания на устную речь и отдельный раздел для её тренировки.</p>
+        </div>
+        </div>
       </section>
-      <section class="case-row status" aria-labelledby="status-title">
-        <h2 id="status-title">Статус</h2><div class="case-prose"><p>Опубликованный учебный веб-тренажёр с публичной собранной версией. Результаты обучения и изменение языкового уровня не заявляются как доказанный эффект проекта.</p></div>
+      <section id="status" class="pc-status" aria-labelledby="status-title">
+        <h2 id="status-title">Статус</h2>
+        <div class="pc-copy"><p>Опубликованный учебный веб-тренажёр с публичной собранной версией. Результаты обучения и изменение языкового уровня не заявляются как доказанный эффект проекта.</p><a class="pc-cta" href="https://valorin777.github.io/b2/" target="_blank" rel="noopener noreferrer"><span>Открыть тренажёр</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </section>
     </div>
-  </div>
-  <a class="next-work shell" href="porsche-911-gt3-rs.html" aria-label="Следующий проект: Porsche 911 GT3 RS">
-    <div><p class="meta">Следующий проект</p><strong>Porsche 911 GT3 RS</strong></div><span class="next-arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </article>
+  <a class="pc-next shell" href="hse-coffee.html" aria-label="Следующий проект: HSE Coffee">
+    <div class="pc-mono"><span>Следующий проект</span><span>08 / 17</span></div>
+    <div class="pc-next-line">
+      <div class="pc-next-art" aria-hidden="true"><div class="art pa-print" style="background:#292422;color:#e3c9a8" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g transform="translate(446 257)"><g class="pa-turn"><path transform="rotate(0)" d="M-1 -294h9v120H-1z"/><path transform="rotate(6)" d="M-1 -294h2v63H-1z"/><path transform="rotate(12)" d="M-1 -294h2v63H-1z"/><path transform="rotate(18)" d="M-1 -294h2v63H-1z"/><path transform="rotate(24)" d="M-1 -294h2v63H-1z"/><path transform="rotate(30)" d="M-1 -294h9v120H-1z"/><path transform="rotate(36)" d="M-1 -294h2v63H-1z"/><path transform="rotate(42)" d="M-1 -294h2v63H-1z"/><path transform="rotate(48)" d="M-1 -294h2v63H-1z"/><path transform="rotate(54)" d="M-1 -294h2v63H-1z"/><path transform="rotate(60)" d="M-1 -294h9v120H-1z"/><path transform="rotate(66)" d="M-1 -294h2v63H-1z"/><path transform="rotate(72)" d="M-1 -294h2v63H-1z"/><path transform="rotate(78)" d="M-1 -294h2v63H-1z"/><path transform="rotate(84)" d="M-1 -294h2v63H-1z"/><path transform="rotate(90)" d="M-1 -294h9v120H-1z"/><path transform="rotate(96)" d="M-1 -294h2v63H-1z"/><path transform="rotate(102)" d="M-1 -294h2v63H-1z"/><path transform="rotate(108)" d="M-1 -294h2v63H-1z"/><path transform="rotate(114)" d="M-1 -294h2v63H-1z"/><path transform="rotate(120)" d="M-1 -294h9v120H-1z"/><path transform="rotate(126)" d="M-1 -294h2v63H-1z"/><path transform="rotate(132)" d="M-1 -294h2v63H-1z"/><path transform="rotate(138)" d="M-1 -294h2v63H-1z"/><path transform="rotate(144)" d="M-1 -294h2v63H-1z"/><path transform="rotate(150)" d="M-1 -294h9v120H-1z"/><path transform="rotate(156)" d="M-1 -294h2v63H-1z"/><path transform="rotate(162)" d="M-1 -294h2v63H-1z"/><path transform="rotate(168)" d="M-1 -294h2v63H-1z"/><path transform="rotate(174)" d="M-1 -294h2v63H-1z"/><path transform="rotate(180)" d="M-1 -294h9v120H-1z"/><path transform="rotate(186)" d="M-1 -294h2v63H-1z"/><path transform="rotate(192)" d="M-1 -294h2v63H-1z"/><path transform="rotate(198)" d="M-1 -294h2v63H-1z"/><path transform="rotate(204)" d="M-1 -294h2v63H-1z"/><path transform="rotate(210)" d="M-1 -294h9v120H-1z"/><path transform="rotate(216)" d="M-1 -294h2v63H-1z"/><path transform="rotate(222)" d="M-1 -294h2v63H-1z"/><path transform="rotate(228)" d="M-1 -294h2v63H-1z"/><path transform="rotate(234)" d="M-1 -294h2v63H-1z"/><path transform="rotate(240)" d="M-1 -294h9v120H-1z"/><path transform="rotate(246)" d="M-1 -294h2v63H-1z"/><path transform="rotate(252)" d="M-1 -294h2v63H-1z"/><path transform="rotate(258)" d="M-1 -294h2v63H-1z"/><path transform="rotate(264)" d="M-1 -294h2v63H-1z"/><path transform="rotate(270)" d="M-1 -294h9v120H-1z"/><path transform="rotate(276)" d="M-1 -294h2v63H-1z"/><path transform="rotate(282)" d="M-1 -294h2v63H-1z"/><path transform="rotate(288)" d="M-1 -294h2v63H-1z"/><path transform="rotate(294)" d="M-1 -294h2v63H-1z"/><path transform="rotate(300)" d="M-1 -294h9v120H-1z"/><path transform="rotate(306)" d="M-1 -294h2v63H-1z"/><path transform="rotate(312)" d="M-1 -294h2v63H-1z"/><path transform="rotate(318)" d="M-1 -294h2v63H-1z"/><path transform="rotate(324)" d="M-1 -294h2v63H-1z"/><path transform="rotate(330)" d="M-1 -294h9v120H-1z"/><path transform="rotate(336)" d="M-1 -294h2v63H-1z"/><path transform="rotate(342)" d="M-1 -294h2v63H-1z"/><path transform="rotate(348)" d="M-1 -294h2v63H-1z"/><path transform="rotate(354)" d="M-1 -294h2v63H-1z"/></g>
+      <path d="M-10 5V-141H10V-9H202V5Z" transform="rotate(-45)"/>
+      <circle r="12"/><circle r="4" fill="#292422"/></g>
+      <text x="50" y="406" font-family="Helvetica Neue,Arial,sans-serif" font-size="122" font-weight="700" letter-spacing="-8" fill="#fffdf3">10:30</text></svg></div></div>
+      <strong>HSE Coffee</strong><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg>
+    </div>
   </a>
 </main>
-<footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg><span>VALORIN</span></a>
-  <a href="../credits.html">Материалы и авторство</a>
-  <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
-  <a href="#top">Наверх</a>
-</div></footer></body></html>
+<footer id="contact" class="site-end">
+ <div class="shell">
+  <div class="press-call">
+   <span>Связаться со мной</span>
+   <a class="press-mail" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
+   <button type="button" hidden class="press-copy" data-copy="https://t.me/valorinin">Скопировать ссылку</button>
+   <span role="status" class="sr"></span>
+  </div>
+  <a class="press-telegram" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Telegram</span><svg width="150" height="150" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="press-bottom">
+   <a class="press-stamp" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg> © VALORIN 2026</a>
+   <a href="../credits.html">Материалы и авторство</a>
+   <a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+  </div>
+ </div>
+</footer></body></html>

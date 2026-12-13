@@ -1,14 +1,101 @@
-export function supplementalPages({head,header,footer,n,contact,escapeHtml,external,contactActions}) {
-const about=`${head('Обо мне','Я учусь на бизнес-информатике в НИУ ВШЭ и разрабатываю сайты и приложения. Мой стек, подход и роли в проектах.')}<body class="about-page" id="top">${header('about')}<main class="page-main" id="main-content" tabindex="-1">
-<section class="about-hero section" aria-labelledby="about-title"><p class="eyebrow">Дизайн и разработка</p><h1 id="about-title">Валерий <em>Чарыгин</em></h1><div class="about-hero-bottom"><span class="oversized-monogram" aria-hidden="true">ВЧ</span><div><p class="large-copy">Разрабатываю сайты,<br>мобильные приложения<br>и Telegram-ботов.</p><p>Учусь на бизнес-информатике в НИУ ВШЭ. В работе совмещаю проектирование интерфейсов, разработку серверной части и 3D-графику для браузера.</p><p>В «Окошке» связал расписание мастера с онлайн-записью. В команде «Лектория» работаю над приложением для студентов, которое превращает запись лекции в конспект.</p></div></div><dl class="about-facts reveal" aria-label="Образование и профессиональные направления"><div><dt>Образование</dt><dd>НИУ ВШЭ</dd></div><div><dt>Программа</dt><dd>Бизнес-информатика</dd></div><div><dt>Направления</dt><dd>Веб, мобильные приложения<br>и интерактивная графика</dd></div><div><dt>В работе</dt><dd>Дизайн, код<br>и AI-инструменты</dd></div></dl></section>
-<section class="about-fields section" aria-labelledby="fields-title"><div class="section-heading reveal"><h2 id="fields-title">Что я<br><em>делаю.</em></h2><p>Сервисы, учебные приложения<br>и интерактивные сайты.</p></div><div class="about-field-grid"><article class="reveal"><span class="role-label">ПРОДУКТЫ И СЕРВИСЫ</span><h3>Сервисы и приложения.</h3><p>«Окошко» помогает вести запись к специалистам, «Лекторий» собирает материалы лекций, L’atelier / Pocket Chef подбирает рецепты. Для этих задач разрабатываю интерфейсы и работу с данными.</p><div class="project-references"><a class="text-link" href="projects/okoshko.html">Окошко</a><a class="text-link" href="projects/lektoriy.html">Лекторий</a></div></article><article class="reveal"><span class="role-label">УЧЕБНЫЕ ПРИЛОЖЕНИЯ</span><h3>Практика и обучение.</h3><p>XcelMini помогает осваивать Excel через короткие уроки и сюжетный квест. B2 Sprint объединяет упражнения по английскому и повторение. Focus+ — учебный опрос об эффекте нулевой цены.</p><div class="project-references"><a class="text-link" href="projects/xcelmini.html">XcelMini</a><a class="text-link" href="projects/b2-sprint.html">B2 Sprint</a></div></article><article class="reveal"><span class="role-label">ИНТЕРАКТИВНЫЕ ИСТОРИИ</span><h3>Графика и анимация.</h3><p>В LAST WIND прокрутка управляет камерой, светом и сменой сцен. В ORBIT можно вращать и приближать вымышленные планеты. В этих проектах использую веб-графику и анимацию.</p><div class="project-references"><a class="text-link" href="projects/last-wind.html">LAST WIND</a><a class="text-link" href="projects/orbit.html">ORBIT</a></div></article></div></section>
-<section class="about-stack section" aria-labelledby="stack-title"><div class="section-heading reveal"><h2 id="stack-title">Мой стек.<br><em>На примерах.</em></h2><p>Технологии из представленных<br>проектов, с примерами применения.</p></div><div class="stack-groups"><article class="reveal"><span class="role-label">01 / ВЕБ-ИНТЕРФЕЙСЫ</span><h3>Веб-разработка.</h3><ul class="stack-list"><li>React</li><li>Next.js</li><li>TypeScript</li><li>HTML / CSS</li></ul><p>B2 Sprint собран на Next.js и React. В «Лектории» интерфейс работает на HTML, CSS и JavaScript без сборки.</p><div class="project-references"><a class="text-link" href="projects/lektoriy.html">Лекторий</a><a class="text-link" href="projects/b2-sprint.html">B2 Sprint</a></div></article><article class="reveal"><span class="role-label">02 / МОБИЛЬНЫЕ ПРИЛОЖЕНИЯ</span><h3>Мобильная разработка.</h3><ul class="stack-list"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Capacitor</li></ul><p>«Окошко» использует Expo и React Native, включая веб-версию для Telegram. В истории L’atelier / Pocket Chef есть мобильные проекты на Capacitor для iOS и Android.</p><div class="project-references"><a class="text-link" href="projects/okoshko.html">Окошко</a><a class="text-link" href="projects/latelier.html">L’atelier / Pocket Chef</a></div></article><article class="reveal"><span class="role-label">03 / СЕРВЕР И АВТОМАТИЗАЦИЯ</span><h3>Серверы и боты.</h3><ul class="stack-list"><li>Python</li><li>Node.js</li><li>SQLite</li><li>FastAPI</li><li>Firebase / Firestore</li><li>aiogram</li><li>Telethon</li></ul><p>API, Telegram-боты, хранение данных и обработка событий. XcelMini использует Node.js и SQLite для синхронизации учебного прогресса. В Freelance Bot обработка сообщений помогает отбирать заказы и готовить черновики ответов.</p><div class="project-references"><a class="text-link" href="projects/freelance-bot.html">Freelance Bot</a><a class="text-link" href="projects/lektoriy.html">Лекторий</a></div></article><article class="reveal"><span class="role-label">04 / ГРАФИКА И ДВИЖЕНИЕ</span><h3>Графика и анимация.</h3><ul class="stack-list"><li>Three.js</li><li>GLSL</li><li>GSAP</li><li>Canvas</li><li>CSS</li></ul><p>В LAST WIND графика и шейдеры создают среду, а прокрутка управляет композицией. В RusJet движение построено вокруг реальных видеоматериалов и переходов между сценами.</p><div class="project-references"><a class="text-link" href="projects/last-wind.html">LAST WIND</a><a class="text-link" href="projects/rusjet.html">RusJet</a></div></article></div></section>
-<section class="about-process section" aria-labelledby="process-title"><div class="section-heading reveal"><h2 id="process-title">Как я<br><em>работаю.</em></h2><p>Задача, прототип<br>и проверка результата.</p></div><div class="process-row reveal"><span>01</span><h3>Разобраться<br><em>в задаче.</em></h3><p>Сначала определяю, что должен делать сайт или приложение: какие экраны нужны, какие данные хранить и как пользователь будет с ними работать.</p></div><div class="process-row reveal"><span>02</span><h3>Собрать<br><em>прототип.</em></h3><p>Собираю первую рабочую версию. AI помогает с поиском решений и написанием кода. Затем проверяю, что получилось, и исправляю ошибки.</p></div><div class="process-row reveal"><span>03</span><h3>Проверить<br><em>работу.</em></h3><p>Проверяю ссылки, кнопки, формы и отображение на телефоне. Отдельно смотрю, что происходит при ошибках и повторных действиях. Для анимированных сайтов проверяю режим уменьшения движения.</p></div></section>
-<section class="about-roles section" aria-labelledby="roles-title"><div class="section-heading reveal"><h2 id="roles-title">Моя роль<br><em>в проектах.</em></h2><p>Учебные проекты,<br>совместная работа и свои идеи.</p></div><div class="role-list"><article class="reveal"><span class="role-label">УЧЕБНЫЙ ИНСТРУМЕНТ</span><h3>B2 Sprint</h3><p>Собрал тренажёр английского с диагностикой, занятиями и повторением. Прогресс сохраняется в браузере; семидневная структура задаёт порядок практики.</p><div class="project-references"><a class="text-link" href="projects/b2-sprint.html">О тренажёре B2 Sprint</a></div></article><article class="reveal"><span class="role-label">СОВМЕСТНАЯ РАЗРАБОТКА</span><h3>Лекторий</h3><p>Совместный проект с Владиком (@SAMSAIU). Telegram Mini App объединяет аудиозаписи, подготовку конспектов и учебные материалы. В портфолио он представлен как общая работа.</p><div class="project-references"><a class="text-link" href="projects/lektoriy.html">Об устройстве Лектория</a></div></article><article class="reveal"><span class="role-label">КОМАНДНЫЙ УЧЕБНЫЙ ПРОЕКТ</span><h3>Хроносфера</h3><p>Работа команды НИУ ВШЭ по курсу «Основы российской государственности»: документальный маршрут по Сочи с главами, картами и архивами. Авторы отдельных глав указаны на сайте.</p><div class="project-references"><a class="text-link" href="projects/sochi.html">О Хроносфере</a></div></article><article class="reveal"><span class="role-label">АВТОРСКИЕ ПРОЕКТЫ</span><h3>Продукты и эксперименты</h3><p>Собственные идеи развиваю в разных форматах: «Окошко» — как сервис записи, Freelance Bot — как прикладной инструмент, LAST WIND и ORBIT — как исследования интерактивного веба. Учебные работы и независимые концепты отдельно обозначены в кейсах.</p><div class="project-references"><a class="text-link" href="projects/okoshko.html">Окошко</a><a class="text-link" href="projects/freelance-bot.html">Freelance Bot</a><a class="text-link" href="work.html#experiments">Эксперименты</a></div></article></div></section>
-<section class="about-contact section" aria-labelledby="about-contact-title"><p class="eyebrow">ОБСУДИМ ВАШУ ИДЕЮ</p><h2 id="about-contact-title">На связи.</h2><p>Если хотите обсудить проект или предложить совместную работу, напишите мне в Telegram.</p>${contactActions()}<p class="contact-handle">Telegram: @${escapeHtml(contact.telegramUsername)}</p></section>
-<section class="about-next section"><p class="eyebrow">ПОДРОБНОСТИ — В РАБОТАХ</p><a class="all-work reveal" href="work.html"><span>Смотреть проекты <sup>${n}</sup></span></a><p>В каждом кейсе — задача, устройство, текущий статус и ссылки на доступные материалы.</p></section>
-</main>${footer()}</body></html>`;
-const credits=`${head('Материалы и авторство','Источники, лицензии и авторство материалов личного портфолио.')}<body class="credits-page" id="top">${header()}<main class="page-main" id="main-content" tabindex="-1"><section class="catalog-hero section"><h1>Материалы и авторство</h1></section><div class="credits-content section"><section class="case-section"><h2>Оформление</h2><div class="case-prose"><p>Чёрная дыра и звёздные частицы отрисовываются в браузере с помощью WebGL. Фоновая текстура звёздного неба создана с помощью генеративной графики. Для движения использованы GSAP, Three.js и Web Animations API. Звуковая дорожка синтезируется в Web Audio после включения звука.</p><p>В каталоге рядом со снимками проектов есть схематические иллюстрации интерфейсов.</p></div></section><section class="case-section"><h2>Материалы проектов</h2><div class="case-prose"><p>Для обложки LAST WIND я использовал снимок сайта, а для сцены — фон и AI-персонажа из проекта. «Окошко» — официальная графическая обложка сервиса. XcelMini — снимок опубликованного Excel-тренера.</p><p>Фотография The Link — <a class="text-link" href="https://commons.wikimedia.org/wiki/File:The_LinK-_The_Cantilever_of_One_Za%27abeel.jpg" ${external}>AbhijithPC1</a>, <a class="text-link" href="https://creativecommons.org/licenses/by-sa/4.0/" ${external}>CC BY-SA 4.0</a>. Размер изменён.</p><p>Для RusJet я использовал авиационные кадры авторов <a class="text-link" href="https://www.pexels.com/video/airplane-preparing-for-take-off-1650628/" ${external}>Jake Heinemann</a> и <a class="text-link" href="https://www.pexels.com/video/luxury-private-jet-on-tarmac-at-dusk-34746862/" ${external}>Joerg Mangelsen</a>. Использую их по <a class="text-link" href="https://www.pexels.com/license/" ${external}>лицензии Pexels</a>.</p><p><a class="text-link" href="https://valorin777.github.io/sochi/istochniki/" ${external}>Хроносфера: источники и авторство</a> — обложка командного учебного проекта.</p><p>В каждом кейсе я указываю формат работы, статус и доступные демонстрации. Снимки сделаны в ноябре 2026 года; проекты могут меняться.</p></div></section><section class="case-section"><h2>Шрифт</h2><div class="case-prose"><p>Manrope распространяется по SIL Open Font License. Файлы размещены вместе с сайтом.</p><a class="text-link" href="assets/Manrope-OFL.txt">Лицензия Manrope</a></div></section><section class="case-section"><h2>Приватность<br>и движение</h2><div class="case-prose"><p>Сайт не использует аналитику и формы сбора данных. Для связи указан мой Telegram. Шрифты и медиа хранятся вместе с сайтом.</p><p>Кнопка паузы в верхнем меню останавливает движение на главной, в витрине и в ленте проектов. Системная настройка уменьшения движения учитывается автоматически. Все кейсы доступны из каталога независимо от анимации.</p></div></section></div><section class="section case-section"><h2>Кадры кейсов</h2><div class="case-prose"><p>ORBIT и «Главный герой» показаны на снимках демонстраций.</p><p>Для One Za’abeel использованы <a href="https://www.pexels.com/photo/modern-glass-corridor-in-dubai-architecture-36339281/" target="_blank" rel="noopener noreferrer">фото галереи Lajos Kristóf Kántor</a> и <a href="https://www.pexels.com/video/interior-of-an-aparment-8572176/" target="_blank" rel="noopener noreferrer">кадр интерьера cottonbro studio</a>. <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Лицензия Pexels</a>.</p></div></section><section class="section case-section"><h2>Porsche 911 GT3 RS</h2><div class="case-prose"><p>Кадры в кейсе иллюстрируют студию и гоночную главу. В интерактивной демонстрации используется 3D-модель Black Snow под CC BY 4.0 и реальные записи двигателя 991 под CC BY 3.0.</p><p><a href="https://valorin777.github.io/gt3rs/credits.txt">Атрибуция модели, звука и инструментов</a></p></div></section></main>${footer()}</body></html>`;
+const arrow = '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg>';
+const photoIndex = [
+  ['One Za’abeel', 'one-zaabeel', 'zaabeel-gallery.jpg', 'Свет и тень в галерее One Za’abeel'],
+  ['RusJet', 'rusjet', 'v5/rusjet-dusk-poster.jpg', 'Частный самолёт в сумерках'],
+  ['Хроносфера', 'sochi', 'sochi.jpg', 'Закат на берегу Чёрного моря'],
+  ['Porsche 911 GT3 RS', 'porsche-911-gt3-rs', 'gt3rs-track.webp', 'Porsche 911 GT3 RS на трассе']
+];
+const practices = [
+  ['Интерфейсы', 'Для магазина одежды Faith over Fear я собрал каталог, корзину и личный кабинет. Бренд мог сам менять коллекции и управлять заказами через CMS.', 'Next.js · React · TypeScript · Payload CMS', 'faithoverfear', 'Faith over Fear', 'На заказ'],
+  ['Приложения', 'В «Окошке» я связал календарь мастера с онлайн-записью. Клиент выбирает услугу и видит свободные часы. У мастера новая запись сразу появляется в расписании.', 'React Native · Expo · FastAPI', 'okoshko', 'Окошко', 'Свой продукт'],
+  ['Автоматизация', 'Вместе с Владиком (@SAMSAIU) разрабатываю «Лекторий». После пары можно загрузить аудиозапись в Telegram и получить конспект с формулами и разбивкой по темам.', 'Python · Whisper · Gemini · SQLite', 'lektoriy', 'Лекторий', 'Вдвоём'],
+  ['Графика', 'В фильме LAST WIND зритель управляет камерой с помощью прокрутки. Чтобы сцена оставалась живой, даже когда камера стоит, я добавил движение травы и ткани.', 'Three.js · GLSL · GSAP', 'last-wind', 'LAST WIND', 'Эксперимент']
+];
+const number = i => String(i + 1).padStart(2, '0');
 
-return {about,credits};
+export function supplementalPages({head,header,footer,n,contact,escapeHtml,external}) {
+  const about = `${head('Обо мне', 'Я Валерий Чарыгин. Проектирую сайты, создаю приложения и интерактивную графику. Учусь на бизнес-информатике в НИУ ВШЭ.')}
+<body class="about-page" id="top">${header('about')}
+<main class="bio shell" id="main-content" tabindex="-1">
+  <section class="bio-cover" aria-labelledby="about-title">
+    <div class="bio-intro">
+      <h1 id="about-title"><span><span>Валерий</span></span> <span><span>Чарыгин</span></span></h1>
+      <div class="bio-statement">
+        <p>Проектирую сайты, пишу приложения и&nbsp;создаю интерактивную графику.</p>
+        <p>Учусь на бизнес-информатике в&nbsp;НИУ&nbsp;ВШЭ.</p>
+      </div>
+      <nav class="bio-links" aria-label="Об авторе">
+        <a href="#practice">Практика ${arrow}</a>
+        <a href="#method">Как работаю ${arrow}</a>
+        <a href="${escapeHtml(contact.telegramUrl)}" ${external}>Telegram ${arrow}</a>
+      </nav>
+    </div>
+    <figure class="bio-plates" aria-label="Кадры из проектов">
+      <div class="bio-film">${photoIndex.map(([name,slug,file,alt],i)=>`
+        <a class="bio-shot" href="projects/${slug}.html" aria-label="Открыть проект ${name}" ${i?'hidden':''}>
+          <img src="assets/${file}" alt="${alt}" draggable="false" ${i?'loading="lazy"':'fetchpriority="high"'}>
+        </a>`).join('')}
+      </div>
+      <figcaption class="bio-caption">
+        <div aria-live="polite" aria-atomic="true">${photoIndex.map(([name,slug],i)=>`
+          <a href="projects/${slug}.html" ${i?'hidden':''}><span class="bio-mono">${number(i)} / ${number(photoIndex.length-1)}</span> ${name} ${arrow}</a>`).join('')}
+        </div>
+        <div class="bio-switch" hidden><button type="button" aria-label="Предыдущий кадр">${arrow}</button><button type="button" aria-label="Следующий кадр">${arrow}</button></div>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="practice" class="bio-practice" aria-labelledby="practice-title">
+    <div class="bio-spine">
+      <h2 id="practice-title">Практика</h2>
+      <div class="bio-count" aria-hidden="true"><span>0</span><div>${practices.map((_,i)=>`<span>${i+1}</span>`).join('')}</div></div>
+    </div>
+    <div class="bio-projects">${practices.map(([topic,copy,stack,slug,project,role], i)=>`
+      <article class="bio-project">
+        <p class="bio-mono"><span>${number(i)}</span> ${role}</p>
+        <h3>${topic}</h3>
+        <p class="bio-copy">${copy}</p>
+        <p class="bio-stack">${stack}</p>
+        <a class="bio-case" href="projects/${slug}.html">${project} ${arrow}</a>
+      </article>`).join('')}
+    </div>
+  </section>
+  <section class="bio-method" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">Как работаю</h2>
+    <div>
+      <p>Начинаю с&nbsp;одного действия. Например, как записаться к&nbsp;мастеру без десяти сообщений в&nbsp;чате?</p>
+      <p>Собираю короткий путь от выбора услуги до подтверждения. Проверяю его на телефоне. Дальше разбираю, что произойдёт, если два человека выберут одно время или пропадёт связь.</p>
+      <p>С помощью ИИ сравниваю варианты и пишу код. Сам проверяю логику, поведение интерфейса и то, как он работает без анимации.</p>
+      <a class="bio-case" href="work.html">Все проекты <sup>${n}</sup> ${arrow}</a>
+    </div>
+  </section>
+</main>${footer()}</body></html>`;
+
+  const ref = (url, name) => `<a href="${url}" ${external}>${name}</a>`;
+  const sources = [
+    ['Оформление',`
+      <p>Для анимаций я использую GSAP, ScrollTrigger и Web Animations API. В каталоге рядом со снимками проектов есть схематические иллюстрации интерфейсов.</p>
+      <p>Manrope распространяется по <a href="assets/Manrope-OFL.txt">лицензии SIL Open Font License</a>.</p>`],
+    ['Porsche 911 GT3 RS',`
+      <p>Обложка Porsche и фоны интерактивной демонстрации созданы с помощью генеративной графики.</p>
+      <p>В демонстрации использованы 3D-модель Black Snow под лицензией CC BY 4.0 и реальные записи двигателя 991 под CC BY 3.0.</p>
+      <p>${ref('https://valorin777.github.io/gt3rs/credits.txt','Авторы модели и звука, лицензии и инструменты')}</p>`],
+    ['One Za’abeel',`
+      <p>Фотография The Link — ${ref('https://commons.wikimedia.org/wiki/File:The_LinK-_The_Cantilever_of_One_Za%27abeel.jpg','AbhijithPC1')}, ${ref('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}. Размер изменён.</p>
+      <p>${ref('https://www.pexels.com/photo/modern-glass-corridor-in-dubai-architecture-36339281/','Фото галереи Lajos Kristóf Kántor')} и ${ref('https://www.pexels.com/video/interior-of-an-aparment-8572176/','кадр интерьера cottonbro studio')} опубликованы по ${ref('https://www.pexels.com/license/','лицензии Pexels')}.</p>`],
+    ['RusJet',`
+      <p>В независимом концепте использованы авиационные кадры ${ref('https://www.pexels.com/video/airplane-preparing-for-take-off-1650628/','Jake Heinemann')} и ${ref('https://www.pexels.com/video/luxury-private-jet-on-tarmac-at-dusk-34746862/','Joerg Mangelsen')} по ${ref('https://www.pexels.com/license/','лицензии Pexels')}.</p>`],
+    ['Другие проекты',`
+      <p>На обложке LAST WIND — снимок сайта. Фон и сгенерированный персонаж взяты из самого проекта. «Окошко» показано на официальной обложке сервиса, XcelMini — на снимке опубликованного тренажёра. ORBIT и «Главный герой» представлены кадрами демонстраций.</p>
+      <p>«Хроносфера» — командный проект НИУ ВШЭ. Имена авторов глав и ссылки на архивы собраны на ${ref('https://valorin777.github.io/sochi/istochniki/','странице источников')}.</p>`],
+    ['Приватность и движение',`
+      <p>На сайте нет аналитики и форм сбора данных. Медиа и файлы шрифтов хранятся вместе с сайтом. Для связи я оставил ссылку на Telegram.</p>
+      <p>Кнопка паузы в верхнем меню останавливает анимацию. Браузер запоминает выбор. Сайт учитывает системную настройку уменьшения движения.</p>`]
+  ];
+  const credits = `${head('Материалы и авторство','Источники изображений и видео, лицензии и авторство работ в портфолио.')}
+<body class="credits-page" id="top">${header()}
+<main class="bio shell" id="main-content" tabindex="-1">
+  <h1 class="bio-credits-title">Материалы<br>и авторство</h1>
+  ${sources.map(([title,text],i)=>`<section class="bio-source"><span class="bio-mono">${number(i)}</span><h2>${title}</h2><div>${text}</div></section>`).join('')}
+</main>${footer()}</body></html>`;
+  return {about,credits};
 }

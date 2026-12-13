@@ -1,194 +1,255 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090a">
-<title>Все проекты — Валерий Чарыгин</title>
-<meta name="description" content="Мои интерактивные сайты, сервисы, приложения и эксперименты.">
+<meta name="theme-color" content="#f6f5f0">
+<title>Проекты — Валерий Чарыгин</title>
+<meta name="description" content="Мои интерактивные сайты, приложения и эксперименты.">
 <link rel="canonical" href="https://valorininfo.online/work.html">
-<meta property="og:title" content="Все проекты — Валерий Чарыгин">
-<meta property="og:description" content="Мои интерактивные сайты, сервисы, приложения и эксперименты.">
+<meta property="og:title" content="Проекты — Валерий Чарыгин">
+<meta property="og:description" content="Мои интерактивные сайты, приложения и эксперименты.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://valorininfo.online/assets/gt3rs-track.webp">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="portfolio.css?v=10.0">
-<link rel="stylesheet" href="project-motion.css?v=10.0">
-<link rel="stylesheet" href="orbit.css?v=10.0">
+<link rel="icon" href="icon.svg?v=11.0" type="image/svg+xml">
+
+<link rel="stylesheet" href="portfolio.css?v=11.0">
+<link rel="stylesheet" href="project-motion.css?v=11.0">
+<link rel="stylesheet" href="cuts.css?v=11.0">
+<link rel="stylesheet" href="press.css?v=11.0">
+<link rel="stylesheet" href="print-archive.css?v=11.0">
 <script defer src="gsap.min.js"></script>
-<script defer src="portfolio.js?v=10.0"></script>
-<link rel="stylesheet" href="chapter.css?v=10.0">
-<script defer src="chapter.js?v=10.0"></script>
-<link rel="stylesheet" href="cuts.css?v=10.0">
-<script defer src="cuts.js?v=10.0"></script>
+<script defer src="CustomEase.min.js"></script>
+<script defer src="ScrollTrigger.min.js"></script>
+<script defer src="SplitText.min.js"></script>
+<script defer src="portfolio.js?v=11.0"></script>
+<script defer src="cuts.js?v=11.0"></script>
+<script defer src="press.js?v=11.0"></script>
+<script defer src="print-archive.js?v=11.0"></script>
 </head>
 <body id="top" class="work"><a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg></a>
-  <nav class="head-links" aria-label="Главная навигация">
-    <a class="shortlist" href="index.html#selected">Избранное</a>
-    <a href="#catalog" aria-current="page">Проекты<sup>17</sup></a>
-    <a href="about.html">Обо мне</a>
-  </nav>
-  <div class="head-actions">
-    <button type="button" class="motion-control" data-motion-control hidden aria-pressed="false"></button>
-    <a class="head-contact" href="index.html#contact">Связаться <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </div>
+ <a class="press-brand brand" href="index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg><span>Валерий Чарыгин</span></a>
+ <div class="city-time" hidden>Москва <time data-city></time></div>
+ <nav class="head-links" aria-label="Главная навигация">
+   <a href="#catalog" aria-current="page">Проекты<sup>17</sup></a>
+   <a href="about.html">Обо мне</a>
+ </nav>
+ <div class="press-actions"><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false" aria-label="Пауза анимации"><i></i><i></i></button>
+ <a class="head-contact" href="#contact">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
-<main id="main-content" class="paper">
-  <section class="shell work-lead" id="catalog">
-    
-    <h1>Все проекты<sup>17</sup></h1>
-    <div class="work-filters" aria-label="Фильтр по направлению" role="group" data-filters hidden>
-      <button type="button" data-filter="all" aria-pressed="true">Все <span>17</span></button>
-      <button type="button" id="beauty" data-filter="beauty" aria-pressed="false">Веб и графика <span>6</span></button><button type="button" id="business" data-filter="business" aria-pressed="false">Продукты <span>7</span></button><button type="button" id="experiments" data-filter="experiments" aria-pressed="false">Эксперименты <span>4</span></button>
+<main id="main-content" class="paper pa-main">
+  <div class="shell" id="catalog">
+    <div class="pa-lead">
+      <h1>Проекты<sup aria-hidden="true">(17)</sup></h1>
+      <div role="group" aria-label="Вид каталога" class="pa-modes" hidden>
+        <button type="button" aria-pressed="true" data-layout="grid"><svg aria-hidden="true" viewBox="0 0 32 22" fill="currentColor"><path d="M0 0h17v10H0zM19 0h13v10H19zM0 12h13v10H0zM15 12h17v10H15z"/></svg>Сетка</button>
+        <button type="button" aria-pressed="false" data-layout="index"><svg aria-hidden="true" viewBox="0 0 32 22" fill="currentColor"><path d="M0 0h32v3H0zM0 6h32v3H0zM0 13h32v3H0zM0 19h32v3H0z"/></svg>Список</button>
+      </div>
+    </div>
+    <div class="pa-tools" aria-label="Фильтр по направлению" role="group" data-filters hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Все<sup>17</sup></button>
+      <button type="button" id="beauty" data-filter="beauty" aria-pressed="false">Веб и графика<sup>6</sup></button><button type="button" id="business" data-filter="business" aria-pressed="false">Продукты<sup>7</sup></button><button type="button" id="experiments" data-filter="experiments" aria-pressed="false">Эксперименты<sup>4</sup></button>
+      <span class="pa-glider" aria-hidden="true"></span>
     </div>
     <p class="sr" data-filter-status aria-live="polite"></p>
-  </section>
-  <div class="shell catalog-grid" data-catalog><article class="catalog-card" id="work-porsche-911-gt3-rs" data-card="porsche-911-gt3-rs" data-category="beauty">
-    <a href="projects/porsche-911-gt3-rs.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="porsche-911-gt3-rs" data-art-type="illustration" style="--art-accent:#dddeda;--art-ink:#161718"><img class="art-image " src="assets/gt3rs-track.webp" alt="Белый Porsche 911 GT3 RS с чёрным антикрылом на трассе" loading="eager" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-rpm"><small>GT3 RS</small></div></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">3D / WebGL</p><h2>Porsche 911 GT3 RS</h2><p>Управлять машиной прямо в браузере</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-rusjet" data-card="rusjet" data-category="beauty">
-    <a href="projects/rusjet.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="rusjet" data-art-type="film" style="--art-accent:#c5cdd2;--art-ink:#171d21"><img class="art-image " src="assets/v5/rusjet-dusk-poster.jpg" alt="Самолёт на перроне в сумерках" loading="eager" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-runway pm-move"></div></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Независимый веб-концепт</p><h2>RusJet</h2><p>От перрона до взлёта</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-okoshko" data-card="okoshko" data-category="business">
-    <a href="projects/okoshko.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="okoshko" data-art-type="graphic" style="--art-accent:#e3cfca;--art-ink:#242021"><img class="art-image " src="assets/v5/okoshko-og.png" alt="Официальная графическая обложка сервиса Окошко с описанием онлайн-записи" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-rsvp pm-move">Пятница &nbsp;&nbsp; 18:30 <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path class="pm-move" pathLength="1" d="M5 16l7 7L27 8"/></svg></div></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Продукт / Сервис записи</p><h2>Окошко</h2><p>От свободного окна до подтверждения</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-one-zaabeel" data-card="one-zaabeel" data-category="beauty">
-    <a href="projects/one-zaabeel.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="one-zaabeel" data-art-type="film" style="--art-accent:#c5ced1;--art-ink:#192023"><img class="art-image " src="assets/v5/one-zaabeel-link.jpg" alt="Стеклянная галерея The Link между башнями One Za’abeel" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-lift pm-move"></div></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Архитектура / Веб</p><h2>One Za’abeel</h2><p>Маршрут через The Link</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-orbit" data-card="orbit" data-category="beauty">
-    <a href="projects/orbit.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="orbit" data-art-type="capture" style="--art-accent:#cbd2d5;--art-ink:#11171c"><img class="art-image " src="assets/orbit-preview.jpg" alt="Экран ORBIT с процедурной планетой Kepler" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-orbit pm-move"><i></i></div><div class="pm-orbit pm-move"><i></i></div></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Процедурная 3D-графика</p><h2>ORBIT</h2><p>Атлас вымышленных планет</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-last-wind" data-card="last-wind" data-category="beauty">
-    <a href="projects/last-wind.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="last-wind" data-art-type="capture" style="--art-accent:#d3d0c6;--art-ink:#191d21"><img class="art-image " src="assets/v5/last-wind-field.webp" alt="Поле в проекте LAST WIND" loading="lazy" decoding="async" draggable="false"><span class="art-title wind-title" aria-hidden="true">LAST<br>WIND</span><img class="art-image pm-ronin" src="assets/v5/last-wind-ronin.webp" alt="Ронин" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><i class="pm-move pm-dust" style="--y:22%;--t:3s;--lag:-0.00s"></i><i class="pm-move pm-dust" style="--y:53%;--t:4s;--lag:-0.71s"></i><i class="pm-move pm-dust" style="--y:84%;--t:5s;--lag:-1.42s"></i><i class="pm-move pm-dust" style="--y:21%;--t:6s;--lag:-2.13s"></i><i class="pm-move pm-dust" style="--y:52%;--t:7s;--lag:-2.84s"></i><i class="pm-move pm-dust" style="--y:83%;--t:3s;--lag:-3.55s"></i><i class="pm-move pm-dust" style="--y:20%;--t:4s;--lag:-4.26s"></i><i class="pm-move pm-dust" style="--y:51%;--t:5s;--lag:-4.97s"></i><i class="pm-move pm-dust" style="--y:82%;--t:6s;--lag:-5.68s"></i><i class="pm-move pm-dust" style="--y:19%;--t:7s;--lag:-6.39s"></i><i class="pm-move pm-dust" style="--y:50%;--t:3s;--lag:-7.10s"></i><i class="pm-move pm-dust" style="--y:81%;--t:4s;--lag:-7.81s"></i><i class="pm-move pm-dust" style="--y:18%;--t:5s;--lag:-8.52s"></i><i class="pm-move pm-dust" style="--y:49%;--t:6s;--lag:-9.23s"></i></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Скролл-фильм</p><h2>LAST WIND</h2><p>Сцена меняется в такт прокрутке</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-hse-coffee" data-card="hse-coffee" data-category="business">
-    <a href="projects/hse-coffee.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="hse-coffee" data-art-type="diagram" style="--art-accent:#d8caba;--art-ink:#221e1b"><div class="pm-box" role="img" aria-label="HSE Coffee. 10:30. Бизнес-информатика">
-      <div class="pm-stage" aria-hidden="true"><div class="pm-dial">
-          <div class="pm-rotor pm-move"><div class="pm-hand"></div><i class="pm-move"></i></div>
-          <div class="pm-marker" style="--at:315deg"></div></div>
-        <div class="pm-agenda"><small>HSE Coffee &nbsp; / &nbsp; Расписание</small>
-        <strong class="pm-time">10<span class="pm-move">:</span>30</strong>
-        <p>Бизнес-информатика</p>
-        <div class="pm-dates"><span style="--n:0">Пн</span><span style="--n:1" class="pm-on">Вт</span><span style="--n:2">Ср</span><span style="--n:3">Чт</span><span style="--n:4">Пт</span><span style="--n:5">Сб</span></div></div></div>
-    </div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Совместная разработка</p><h2>HSE Coffee</h2><p>Пары, оценки и дедлайны в Telegram</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-faithoverfear" data-card="faithoverfear" data-category="business">
-    <a href="projects/faithoverfear.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="faithoverfear" data-art-type="capture" style="--art-accent:#d7cdb5;--art-ink:#171b24"><img class="art-image " src="assets/v5/faith-site.jpg" alt="Главная страница опубликованного интернет-магазина Faith over Fear" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-foil pm-move"></div></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Заказная работа / Магазин</p><h2>Faith over Fear</h2><p>Витрина бренда одежды</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-latelier" data-card="latelier" data-category="business">
-    <a href="projects/latelier.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="latelier" data-art-type="diagram" style="--art-accent:#d1d1b3;--art-ink:#1c221c"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Рис · яйцо · лук. Из списка запасов">
-      <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing pm-herb" fill="none" stroke="currentColor" aria-hidden="true"><path class="pm-move pm-vein" pathLength="1" d="M571 568Q785 218 884 56"/><g transform="translate(630 470) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.00s" pathLength="1" d="M0 0Q-48 -69 12 -93Q34 -36 0 0M0 0L12 -93"/></g><g transform="translate(661 418) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.10s" pathLength="1" d="M0 0Q-48 -69 12 -100Q34 -36 0 0M0 0L12 -100"/></g><g transform="translate(692 366) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.20s" pathLength="1" d="M0 0Q-48 -69 12 -107Q34 -36 0 0M0 0L12 -107"/></g><g transform="translate(723 314) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.30s" pathLength="1" d="M0 0Q-48 -69 12 -114Q34 -36 0 0M0 0L12 -114"/></g><g transform="translate(754 262) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.40s" pathLength="1" d="M0 0Q-48 -69 12 -121Q34 -36 0 0M0 0L12 -121"/></g><g transform="translate(785 210) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.50s" pathLength="1" d="M0 0Q-48 -69 12 -128Q34 -36 0 0M0 0L12 -128"/></g><g transform="translate(816 158) rotate(-31)"><path class="pm-move pm-vein" style="--lag:0.60s" pathLength="1" d="M0 0Q-48 -69 12 -135Q34 -36 0 0M0 0L12 -135"/></g><g transform="translate(847 106) rotate(54)"><path class="pm-move pm-vein" style="--lag:0.70s" pathLength="1" d="M0 0Q-48 -69 12 -142Q34 -36 0 0M0 0L12 -142"/></g></svg>
-        <div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 01</small>
-        <strong>Рис<br>яйцо<br>лук</strong><small>Из списка запасов</small></div></div>
-    </div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Продукт / Мобильное приложение</p><h2>L’atelier / Pocket Chef</h2><p>Рецепт из того, что уже есть дома</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-freelance-bot" data-card="freelance-bot" data-category="business">
-    <a href="projects/freelance-bot.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="freelance-bot" data-art-type="diagram" style="--art-accent:#bccad7;--art-ink:#13181c"><div class="pm-box" role="img" aria-label="Freelance Bot. 4 новых заказа. Поток Telegram-каналов">
-      <div class="pm-stage" aria-hidden="true"><div class="pm-input"><span class="pm-move" style="--lag:-0.000s">Telegram</span><span class="pm-move" style="--lag:-1.010s">Магазин</span><span class="pm-move" style="--lag:-2.020s">Лендинг</span><span class="pm-move" style="--lag:-3.030s">Сервис</span></div>
-        <svg viewBox="0 0 1000 560" class="pm-drawing " fill="none" stroke="currentColor" aria-hidden="true"><path opacity=".24" d="M210 100C355 100 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-0.000s" pathLength="1" d="M210 100C355 100 325 280 444 280"/><path opacity=".24" d="M210 220C355 220 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-1.010s" pathLength="1" d="M210 220C355 220 325 280 444 280"/><path opacity=".24" d="M210 340C355 340 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-2.020s" pathLength="1" d="M210 340C355 340 325 280 444 280"/><path opacity=".24" d="M210 460C355 460 325 280 444 280"/><path class="pm-move pm-stream" style="--lag:-3.030s" pathLength="1" d="M210 460C355 460 325 280 444 280"/><path opacity=".3" d="M475 280H970"/><path class="pm-move pm-stream" pathLength="1" d="M475 280H970"/></svg>
-        <div class="pm-gate pm-move"><div></div></div>
-        <div class="pm-result"><small>Freelance Bot</small><strong>4 новых заказа</strong><small>Поток Telegram-каналов</small></div></div>
-    </div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Автоматизация</p><h2>Freelance Bot</h2><p>Из потока заказов в короткий список</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-lektoriy" data-card="lektoriy" data-category="business">
-    <a href="projects/lektoriy.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="lektoriy" data-art-type="diagram" style="--art-accent:#c4d2d3;--art-ink:#131919"><div class="pm-box" role="img" aria-label="Лекторий. Лекция · 42 мин. Запись занятия">
-      <div class="pm-stage" aria-hidden="true"><div class="pm-tape"><small>Лекторий &nbsp; / &nbsp; Запись</small>
-        <div class="pm-wave"><i class="pm-move" style="--h:51%;--lag:-0.00s"></i><i class="pm-move" style="--h:57%;--lag:-0.23s"></i><i class="pm-move" style="--h:25%;--lag:-0.46s"></i><i class="pm-move" style="--h:68%;--lag:-0.69s"></i><i class="pm-move" style="--h:96%;--lag:-0.92s"></i><i class="pm-move" style="--h:76%;--lag:-1.15s"></i><i class="pm-move" style="--h:35%;--lag:-1.38s"></i><i class="pm-move" style="--h:33%;--lag:-1.61s"></i><i class="pm-move" style="--h:28%;--lag:-1.84s"></i><i class="pm-move" style="--h:16%;--lag:-2.07s"></i><i class="pm-move" style="--h:14%;--lag:-2.30s"></i><i class="pm-move" style="--h:20%;--lag:-2.53s"></i><i class="pm-move" style="--h:40%;--lag:-2.76s"></i><i class="pm-move" style="--h:63%;--lag:-2.99s"></i><i class="pm-move" style="--h:58%;--lag:-3.22s"></i><i class="pm-move" style="--h:30%;--lag:-3.45s"></i><i class="pm-move" style="--h:79%;--lag:-3.68s"></i><i class="pm-move" style="--h:92%;--lag:-3.91s"></i><i class="pm-move" style="--h:60%;--lag:-4.14s"></i><i class="pm-move" style="--h:15%;--lag:-4.37s"></i><i class="pm-move" style="--h:30%;--lag:-4.60s"></i><i class="pm-move" style="--h:28%;--lag:-4.83s"></i><i class="pm-move" style="--h:22%;--lag:-5.06s"></i><i class="pm-move" style="--h:23%;--lag:-5.29s"></i><i class="pm-move" style="--h:28%;--lag:-5.52s"></i><i class="pm-move" style="--h:47%;--lag:-5.75s"></i><i class="pm-move" style="--h:62%;--lag:-5.98s"></i><i class="pm-move" style="--h:44%;--lag:-6.21s"></i><i class="pm-move" style="--h:36%;--lag:-6.44s"></i><i class="pm-move" style="--h:80%;--lag:-6.67s"></i><i class="pm-move" style="--h:87%;--lag:-6.90s"></i><i class="pm-move" style="--h:53%;--lag:-7.13s"></i><i class="pm-move" style="--h:27%;--lag:-7.36s"></i><i class="pm-move" style="--h:39%;--lag:-7.59s"></i><i class="pm-move" style="--h:30%;--lag:-7.82s"></i><i class="pm-move" style="--h:22%;--lag:-8.05s"></i><i class="pm-move" style="--h:19%;--lag:-8.28s"></i><i class="pm-move" style="--h:24%;--lag:-8.51s"></i><i class="pm-move" style="--h:42%;--lag:-8.74s"></i><i class="pm-move" style="--h:56%;--lag:-8.97s"></i><i class="pm-move" style="--h:34%;--lag:-9.20s"></i><i class="pm-move" style="--h:57%;--lag:-9.43s"></i></div>
-        <strong>42:00</strong></div>
-        <div class="pm-note pm-move"><small>01 &nbsp; / &nbsp; 03</small>
-          <b>Аудио</b><i class="pm-move" style="--lag:-2.100s;--length:95%"></i><i class="pm-move" style="--lag:-1.800s;--length:75%"></i><i class="pm-move" style="--lag:-1.500s;--length:92%"></i><i class="pm-move" style="--lag:-1.200s;--length:58%"></i><i class="pm-move" style="--lag:-0.900s;--length:86%"></i><i class="pm-move" style="--lag:-0.600s;--length:79%"></i><i class="pm-move" style="--lag:-0.300s;--length:56%"></i></div></div>
-    </div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Совместная разработка</p><h2>Лекторий</h2><p>От записи лекции до конспекта</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-xcelmini" data-card="xcelmini" data-category="business">
-    <a href="projects/xcelmini.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="xcelmini" data-art-type="capture" style="--art-accent:#bccbc0;--art-ink:#19221e"><img class="art-image " src="assets/v5/xcelmini-site.jpg" alt="Жёлтый главный экран Excel-тренера XcelMini с персонажем и учебной таблицей" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><span class="pm-formula pm-move">=СУММ(A1:A5)</span></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Учебный продукт</p><h2>XcelMini</h2><p>Excel через упражнения в Telegram</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-glavny-geroy" data-card="glavny-geroy" data-category="experiments">
-    <a href="projects/glavny-geroy.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="glavny-geroy" data-art-type="capture" style="--art-accent:#d9cac0;--art-ink:#231e1c"><img class="art-image " src="assets/glavny-geroy-cafe.jpg" alt="Игровая сцена «Главного героя» с персонажами у кафе" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-embers"><i class="pm-move pm-dust" style="--y:22%;--t:3s;--lag:-0.00s"></i><i class="pm-move pm-dust" style="--y:53%;--t:4s;--lag:-0.71s"></i><i class="pm-move pm-dust" style="--y:84%;--t:5s;--lag:-1.42s"></i><i class="pm-move pm-dust" style="--y:21%;--t:6s;--lag:-2.13s"></i><i class="pm-move pm-dust" style="--y:52%;--t:7s;--lag:-2.84s"></i><i class="pm-move pm-dust" style="--y:83%;--t:3s;--lag:-3.55s"></i><i class="pm-move pm-dust" style="--y:20%;--t:4s;--lag:-4.26s"></i><i class="pm-move pm-dust" style="--y:51%;--t:5s;--lag:-4.97s"></i><i class="pm-move pm-dust" style="--y:82%;--t:6s;--lag:-5.68s"></i></div></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Игровой прототип</p><h2>Главный герой</h2><p>История, в которой можно выбирать</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-sochi" data-card="sochi" data-category="beauty">
-    <a href="projects/sochi.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="sochi" data-art-type="graphic" style="--art-accent:#d5c6b5;--art-ink:#251e18"><img class="art-image " src="assets/sochi.jpg" alt="Закат над Чёрным морем — обложка Хроносферы" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-era pm-move"></div><span class="pm-coast">Сочи</span></div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Командный проект НИУ ВШЭ</p><h2>Хроносфера</h2><p>История Сочи через карты и архив</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-vlados-quiz" data-card="vlados-quiz" data-category="experiments">
-    <a href="projects/vlados-quiz.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="vlados-quiz" data-art-type="diagram" style="--art-accent:#cfc9d3;--art-ink:#1f1b22"><div class="pm-box" role="img" aria-label="Кто знает Владоса?. Раунд 02. Пульт ведущего">
-      <div class="pm-stage" aria-hidden="true"><div class="pm-show"><small>Кто знает Владоса?</small><strong>Раунд 02</strong><small>Пульт ведущего</small></div>
-        <div class="pm-answers"><div style="--n:0"><span class="pm-move">A</span></div><div style="--n:1"><span class="pm-move">B</span></div><div style="--n:2"><span class="pm-move">C</span></div><div style="--n:3"><span class="pm-move">D</span></div></div></div>
-    </div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Мультиплеер / Викторина</p><h2>Кто знает Владоса?</h2><p>Три экрана одной игры</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-focus-plus" data-card="focus-plus" data-category="experiments">
-    <a href="projects/focus-plus.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="focus-plus" data-art-type="diagram" style="--art-accent:#ded7cb;--art-ink:#201f1d"><div class="pm-box" role="img" aria-label="Focus+. Нулевая цена. Гипотетический выбор">
-      <div class="pm-stage" aria-hidden="true"><div class="pm-test"><small>Focus+ &nbsp; / &nbsp; Условие A</small>
-        <div class="pm-test-options"><div><div class="pm-amount">
-          <span class="pm-move">14<i> ₽</i></span>
-          <b class="pm-move"></b></div></div><div><div class="pm-amount">
-          <span class="pm-move">0<i> ₽</i></span>
-          <b class="pm-move"></b></div></div></div>
-        <small>Какую конфету выберете?</small></div></div>
-    </div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Учебное исследование</p><h2>Focus+</h2><p>Один выбор, два ценовых условия</p></div>
-    </a>
-  </article>
-<article class="catalog-card" id="work-b2-sprint" data-card="b2-sprint" data-category="experiments">
-    <a href="projects/b2-sprint.html" class="tile-link">
-      <div class="tile-picture" data-parallax><div class="art" data-art="b2-sprint" data-art-type="diagram" style="--art-accent:#c8d3c8;--art-ink:#19211e"><div class="pm-box" role="img" aria-label="B2 Sprint. День 01. Стартовая проверка">
-      <div class="pm-stage" aria-hidden="true"><svg viewBox="0 0 1000 560" class="pm-drawing " fill="none" stroke="currentColor" aria-hidden="true"><path d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M228 620c106 -239 384 -122 384 -383 S832 -120 1050 44" pathLength="1" stroke-width="12" style="--lag:-0.000s"/><path d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M263 620c106 -239 384 -122 384 -383 S832 -113 1050 77" pathLength="1" stroke-width="3" style="--lag:-0.260s"/><path d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M298 620c106 -239 384 -122 384 -383 S832 -106 1050 110" pathLength="1" stroke-width="3" style="--lag:-0.520s"/><path d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M333 620c106 -239 384 -122 384 -383 S832 -99 1050 143" pathLength="1" stroke-width="3" style="--lag:-0.780s"/><path d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M368 620c106 -239 384 -122 384 -383 S832 -92 1050 176" pathLength="1" stroke-width="3" style="--lag:-1.040s"/><path d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M403 620c106 -239 384 -122 384 -383 S832 -85 1050 209" pathLength="1" stroke-width="3" style="--lag:-1.300s"/><path d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" opacity=".28" stroke-width="2"/><path class="pm-move pm-lane" d="M438 620c106 -239 384 -122 384 -383 S832 -78 1050 242" pathLength="1" stroke-width="3" style="--lag:-1.560s"/></svg>
-      <div class="pm-sprint"><small>Стартовая проверка</small><strong>B2</strong>
-        <div><b style="--n:0" class="pm-on">01</b><b style="--n:1" class="">02</b><b style="--n:2" class="">03</b><b style="--n:3" class="">04</b><b style="--n:4" class="">05</b><b style="--n:5" class="">06</b><b style="--n:6" class="">07</b></div></div></div>
-    </div></div><span class="tile-arrow" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="tile-meta"><p class="meta">Учебный тренажёр</p><h2>B2 Sprint</h2><p>Семь дней практики английского</p></div>
-    </a>
-  </article></div>
-  <div class="shell catalog-end"><a class="pill" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Обсудить проект</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</main><footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg><span>VALORIN</span></a>
-  <a href="credits.html">Материалы и авторство</a>
-  <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
-  <a href="#top">Наверх</a>
-</div></footer></body></html>
+    <div class="pa-layout">
+      <div class="pa-plates" data-catalog><article id="work-porsche-911-gt3-rs" data-card="porsche-911-gt3-rs" data-category="beauty" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/porsche-911-gt3-rs.html" aria-labelledby="pa-title-01" aria-describedby="pa-sub-01">
+        <div class="pa-window" data-parallax><div class="art" data-art="porsche-911-gt3-rs" data-art-type="illustration" style="--art-accent:#dddeda;--art-ink:#161718"><img class="art-image " src="assets/gt3rs-track.webp" alt="Белый Porsche 911 GT3 RS с чёрным антикрылом на трассе" loading="eager" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-rpm"><small>GT3 RS</small></div></div></div></div>
+        <span class="pa-number" aria-hidden="true">01</span>
+        <h2 id="pa-title-01">Porsche 911 GT3 RS</h2>
+        <p class="pa-sub" id="pa-sub-01">Управлять машиной прямо в браузере</p>
+        <p class="pa-kind">3D / WebGL</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-rusjet" data-card="rusjet" data-category="beauty" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/rusjet.html" aria-labelledby="pa-title-02" aria-describedby="pa-sub-02">
+        <div class="pa-window" data-parallax><div class="art" data-art="rusjet" data-art-type="film" style="--art-accent:#c5cdd2;--art-ink:#171d21"><img class="art-image " src="assets/v5/rusjet-dusk-poster.jpg" alt="Самолёт на перроне в сумерках" loading="eager" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-runway pm-move"></div></div></div></div>
+        <span class="pa-number" aria-hidden="true">02</span>
+        <h2 id="pa-title-02">RusJet</h2>
+        <p class="pa-sub" id="pa-sub-02">От перрона до взлёта</p>
+        <p class="pa-kind">Независимый веб-концепт</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-one-zaabeel" data-card="one-zaabeel" data-category="beauty" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/one-zaabeel.html" aria-labelledby="pa-title-03" aria-describedby="pa-sub-03">
+        <div class="pa-window" data-parallax><div class="art" data-art="one-zaabeel" data-art-type="film" style="--art-accent:#c5ced1;--art-ink:#192023"><img class="art-image " src="assets/v5/one-zaabeel-link.jpg" alt="Стеклянная галерея The Link между башнями One Za’abeel" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-lift pm-move"></div></div></div></div>
+        <span class="pa-number" aria-hidden="true">03</span>
+        <h2 id="pa-title-03">One Za’abeel</h2>
+        <p class="pa-sub" id="pa-sub-03">Маршрут через The Link</p>
+        <p class="pa-kind">Архитектура / Веб</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-last-wind" data-card="last-wind" data-category="beauty" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/last-wind.html" aria-labelledby="pa-title-04" aria-describedby="pa-sub-04">
+        <div class="pa-window" data-parallax><div class="art" data-art="last-wind" data-art-type="capture" style="--art-accent:#d3d0c6;--art-ink:#191d21"><img class="art-image " src="assets/v5/last-wind-field.webp" alt="Поле в проекте LAST WIND" loading="lazy" decoding="async" draggable="false"><span class="art-title wind-title" aria-hidden="true">LAST<br>WIND</span><img class="art-image pm-ronin" src="assets/v5/last-wind-ronin.webp" alt="Ронин" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><i class="pm-move pm-dust" style="--y:22%;--t:3s;--lag:-0.00s"></i><i class="pm-move pm-dust" style="--y:53%;--t:4s;--lag:-0.71s"></i><i class="pm-move pm-dust" style="--y:84%;--t:5s;--lag:-1.42s"></i><i class="pm-move pm-dust" style="--y:21%;--t:6s;--lag:-2.13s"></i><i class="pm-move pm-dust" style="--y:52%;--t:7s;--lag:-2.84s"></i><i class="pm-move pm-dust" style="--y:83%;--t:3s;--lag:-3.55s"></i><i class="pm-move pm-dust" style="--y:20%;--t:4s;--lag:-4.26s"></i><i class="pm-move pm-dust" style="--y:51%;--t:5s;--lag:-4.97s"></i><i class="pm-move pm-dust" style="--y:82%;--t:6s;--lag:-5.68s"></i><i class="pm-move pm-dust" style="--y:19%;--t:7s;--lag:-6.39s"></i><i class="pm-move pm-dust" style="--y:50%;--t:3s;--lag:-7.10s"></i><i class="pm-move pm-dust" style="--y:81%;--t:4s;--lag:-7.81s"></i><i class="pm-move pm-dust" style="--y:18%;--t:5s;--lag:-8.52s"></i><i class="pm-move pm-dust" style="--y:49%;--t:6s;--lag:-9.23s"></i></div></div></div>
+        <span class="pa-number" aria-hidden="true">04</span>
+        <h2 id="pa-title-04">LAST WIND</h2>
+        <p class="pa-sub" id="pa-sub-04">Сцена меняется в такт прокрутке</p>
+        <p class="pa-kind">Скролл-фильм</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-okoshko" data-card="okoshko" data-category="business" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/okoshko.html" aria-labelledby="pa-title-05" aria-describedby="pa-sub-05">
+        <div class="pa-window" data-parallax><div class="art" data-art="okoshko" data-art-type="graphic" style="--art-accent:#e3cfca;--art-ink:#242021"><img class="art-image " src="assets/v5/okoshko-og.png" alt="Официальная графическая обложка сервиса Окошко с описанием онлайн-записи" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-rsvp pm-move">Пятница &nbsp;&nbsp; 18:30 <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path class="pm-move" pathLength="1" d="M5 16l7 7L27 8"/></svg></div></div></div></div>
+        <span class="pa-number" aria-hidden="true">05</span>
+        <h2 id="pa-title-05">Окошко</h2>
+        <p class="pa-sub" id="pa-sub-05">От свободного окна до подтверждения</p>
+        <p class="pa-kind">Продукт / Сервис записи</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-lektoriy" data-card="lektoriy" data-category="business" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/lektoriy.html" aria-labelledby="pa-title-06" aria-describedby="pa-sub-06">
+        <div class="pa-window" data-parallax><div class="art pa-print" style="background:#c4d2d3;color:#14262d" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g><rect class="pa-voice" style="--j:0" x="-14" y="244" width="9" height="12"/><rect class="pa-voice" style="--j:1" x="2" y="204" width="9" height="92"/><rect class="pa-voice" style="--j:2" x="18" y="124" width="9" height="252"/><rect class="pa-voice" style="--j:3" x="34" y="82.5" width="9" height="335"/><rect class="pa-voice" style="--j:4" x="50" y="116" width="9" height="268"/><rect class="pa-voice" style="--j:5" x="66" y="190" width="9" height="120"/><rect class="pa-voice" style="--j:6" x="82" y="239.5" width="9" height="21"/><rect class="pa-voice" style="--j:7" x="98" y="236.5" width="9" height="27"/><rect class="pa-voice" style="--j:8" x="114" y="207.5" width="9" height="85"/><rect class="pa-voice" style="--j:9" x="130" y="194" width="9" height="112"/><rect class="pa-voice" style="--j:10" x="146" y="208" width="9" height="84"/><rect class="pa-voice" style="--j:11" x="162" y="230" width="9" height="40"/><rect class="pa-voice" style="--j:12" x="178" y="242.5" width="9" height="15"/><rect class="pa-voice" style="--j:13" x="194" y="244" width="9" height="12"/><rect class="pa-voice" style="--j:14" x="210" y="244" width="9" height="12"/><rect class="pa-voice" style="--j:15" x="226" y="243" width="9" height="14"/><rect class="pa-voice" style="--j:16" x="242" y="237.5" width="9" height="25"/><rect class="pa-voice" style="--j:17" x="258" y="231.5" width="9" height="37"/><rect class="pa-voice" style="--j:18" x="274" y="234.5" width="9" height="31"/><rect class="pa-voice" style="--j:19" x="290" y="243.5" width="9" height="13"/><rect class="pa-voice" style="--j:20" x="306" y="235.5" width="9" height="29"/><rect class="pa-voice" style="--j:21" x="322" y="196" width="9" height="108"/><rect class="pa-voice" style="--j:22" x="338" y="146" width="9" height="208"/><rect class="pa-voice" style="--j:23" x="354" y="130.5" width="9" height="239"/><rect class="pa-voice" style="--j:24" x="370" y="171" width="9" height="158"/><rect class="pa-voice" style="--j:25" x="386" y="229" width="9" height="42"/><rect class="pa-voice" style="--j:26" x="402" y="239" width="9" height="22"/><rect class="pa-voice" style="--j:27" x="418" y="177" width="9" height="146"/><rect class="pa-voice" style="--j:28" x="434" y="92" width="9" height="316"/><rect class="pa-voice" style="--j:29" x="450" y="63" width="9" height="374"/><rect class="pa-voice" style="--j:30" x="466" y="116.5" width="9" height="267"/><rect class="pa-voice" style="--j:31" x="482" y="202.5" width="9" height="95"/><rect class="pa-voice" style="--j:32" x="498" y="244" width="9" height="12"/><rect class="pa-voice" style="--j:33" x="514" y="215.5" width="9" height="69"/><rect class="pa-voice" style="--j:34" x="530" y="161.5" width="9" height="177"/><rect class="pa-voice" style="--j:35" x="546" y="140.5" width="9" height="219"/><rect class="pa-voice" style="--j:36" x="562" y="169.5" width="9" height="161"/><rect class="pa-voice" style="--j:37" x="578" y="215.5" width="9" height="69"/><rect class="pa-voice" style="--j:38" x="594" y="241.5" width="9" height="17"/><rect class="pa-voice" style="--j:39" x="610" y="242" width="9" height="16"/><rect class="pa-voice" style="--j:40" x="626" y="236" width="9" height="28"/><rect class="pa-voice" style="--j:41" x="642" y="237.5" width="9" height="25"/><rect class="pa-voice" style="--j:42" x="658" y="242.5" width="9" height="15"/><rect class="pa-voice" style="--j:43" x="674" y="244" width="9" height="12"/><rect class="pa-voice" style="--j:44" x="690" y="243.5" width="9" height="13"/><rect class="pa-voice" style="--j:45" x="706" y="244" width="9" height="12"/><rect class="pa-voice" style="--j:46" x="722" y="238" width="9" height="24"/><rect class="pa-voice" style="--j:47" x="738" y="217.5" width="9" height="65"/><rect class="pa-voice" style="--j:48" x="754" y="191.5" width="9" height="117"/><rect class="pa-voice" style="--j:49" x="770" y="185.5" width="9" height="129"/><rect class="pa-voice" style="--j:50" x="786" y="212" width="9" height="76"/><rect class="pa-voice" style="--j:51" x="802" y="241.5" width="9" height="17"/><rect class="pa-voice" style="--j:52" x="818" y="229" width="9" height="42"/></g></svg></div></div>
+        <span class="pa-number" aria-hidden="true">06</span>
+        <h2 id="pa-title-06">Лекторий</h2>
+        <p class="pa-sub" id="pa-sub-06">От записи лекции до конспекта</p>
+        <p class="pa-kind">Совместная разработка</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-b2-sprint" data-card="b2-sprint" data-category="experiments" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/b2-sprint.html" aria-labelledby="pa-title-07" aria-describedby="pa-sub-07">
+        <div class="pa-window" data-parallax><div class="art pa-print" style="background:#cfd598;color:#1b281b" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g transform="skewX(-11)" font-family="Helvetica Neue,Arial,sans-serif" font-size="364" font-weight="700" letter-spacing="-30"><text class="pa-type" style="--j:0" stroke="currentColor" stroke-width="2" x="122" y="381" fill="none">B2</text><text class="pa-type" style="--j:1" stroke="currentColor" stroke-width="2" x="150" y="381" fill="none">B2</text><text class="pa-type" style="--j:2" stroke="currentColor" stroke-width="2" x="178" y="381" fill="none">B2</text><text class="pa-type" style="--j:3" stroke="currentColor" stroke-width="2" x="206" y="381" fill="none">B2</text><text class="pa-type" style="--j:4" stroke="currentColor" stroke-width="2" x="234" y="381" fill="currentColor">B2</text></g></svg></div></div>
+        <span class="pa-number" aria-hidden="true">07</span>
+        <h2 id="pa-title-07">B2 Sprint</h2>
+        <p class="pa-sub" id="pa-sub-07">Семь дней практики английского</p>
+        <p class="pa-kind">Учебный тренажёр</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-hse-coffee" data-card="hse-coffee" data-category="business" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/hse-coffee.html" aria-labelledby="pa-title-08" aria-describedby="pa-sub-08">
+        <div class="pa-window" data-parallax><div class="art pa-print" style="background:#292422;color:#e3c9a8" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g transform="translate(446 257)"><g class="pa-turn"><path transform="rotate(0)" d="M-1 -294h9v120H-1z"/><path transform="rotate(6)" d="M-1 -294h2v63H-1z"/><path transform="rotate(12)" d="M-1 -294h2v63H-1z"/><path transform="rotate(18)" d="M-1 -294h2v63H-1z"/><path transform="rotate(24)" d="M-1 -294h2v63H-1z"/><path transform="rotate(30)" d="M-1 -294h9v120H-1z"/><path transform="rotate(36)" d="M-1 -294h2v63H-1z"/><path transform="rotate(42)" d="M-1 -294h2v63H-1z"/><path transform="rotate(48)" d="M-1 -294h2v63H-1z"/><path transform="rotate(54)" d="M-1 -294h2v63H-1z"/><path transform="rotate(60)" d="M-1 -294h9v120H-1z"/><path transform="rotate(66)" d="M-1 -294h2v63H-1z"/><path transform="rotate(72)" d="M-1 -294h2v63H-1z"/><path transform="rotate(78)" d="M-1 -294h2v63H-1z"/><path transform="rotate(84)" d="M-1 -294h2v63H-1z"/><path transform="rotate(90)" d="M-1 -294h9v120H-1z"/><path transform="rotate(96)" d="M-1 -294h2v63H-1z"/><path transform="rotate(102)" d="M-1 -294h2v63H-1z"/><path transform="rotate(108)" d="M-1 -294h2v63H-1z"/><path transform="rotate(114)" d="M-1 -294h2v63H-1z"/><path transform="rotate(120)" d="M-1 -294h9v120H-1z"/><path transform="rotate(126)" d="M-1 -294h2v63H-1z"/><path transform="rotate(132)" d="M-1 -294h2v63H-1z"/><path transform="rotate(138)" d="M-1 -294h2v63H-1z"/><path transform="rotate(144)" d="M-1 -294h2v63H-1z"/><path transform="rotate(150)" d="M-1 -294h9v120H-1z"/><path transform="rotate(156)" d="M-1 -294h2v63H-1z"/><path transform="rotate(162)" d="M-1 -294h2v63H-1z"/><path transform="rotate(168)" d="M-1 -294h2v63H-1z"/><path transform="rotate(174)" d="M-1 -294h2v63H-1z"/><path transform="rotate(180)" d="M-1 -294h9v120H-1z"/><path transform="rotate(186)" d="M-1 -294h2v63H-1z"/><path transform="rotate(192)" d="M-1 -294h2v63H-1z"/><path transform="rotate(198)" d="M-1 -294h2v63H-1z"/><path transform="rotate(204)" d="M-1 -294h2v63H-1z"/><path transform="rotate(210)" d="M-1 -294h9v120H-1z"/><path transform="rotate(216)" d="M-1 -294h2v63H-1z"/><path transform="rotate(222)" d="M-1 -294h2v63H-1z"/><path transform="rotate(228)" d="M-1 -294h2v63H-1z"/><path transform="rotate(234)" d="M-1 -294h2v63H-1z"/><path transform="rotate(240)" d="M-1 -294h9v120H-1z"/><path transform="rotate(246)" d="M-1 -294h2v63H-1z"/><path transform="rotate(252)" d="M-1 -294h2v63H-1z"/><path transform="rotate(258)" d="M-1 -294h2v63H-1z"/><path transform="rotate(264)" d="M-1 -294h2v63H-1z"/><path transform="rotate(270)" d="M-1 -294h9v120H-1z"/><path transform="rotate(276)" d="M-1 -294h2v63H-1z"/><path transform="rotate(282)" d="M-1 -294h2v63H-1z"/><path transform="rotate(288)" d="M-1 -294h2v63H-1z"/><path transform="rotate(294)" d="M-1 -294h2v63H-1z"/><path transform="rotate(300)" d="M-1 -294h9v120H-1z"/><path transform="rotate(306)" d="M-1 -294h2v63H-1z"/><path transform="rotate(312)" d="M-1 -294h2v63H-1z"/><path transform="rotate(318)" d="M-1 -294h2v63H-1z"/><path transform="rotate(324)" d="M-1 -294h2v63H-1z"/><path transform="rotate(330)" d="M-1 -294h9v120H-1z"/><path transform="rotate(336)" d="M-1 -294h2v63H-1z"/><path transform="rotate(342)" d="M-1 -294h2v63H-1z"/><path transform="rotate(348)" d="M-1 -294h2v63H-1z"/><path transform="rotate(354)" d="M-1 -294h2v63H-1z"/></g>
+      <path d="M-10 5V-141H10V-9H202V5Z" transform="rotate(-45)"/>
+      <circle r="12"/><circle r="4" fill="#292422"/></g>
+      <text x="50" y="406" font-family="Helvetica Neue,Arial,sans-serif" font-size="122" font-weight="700" letter-spacing="-8" fill="#fffdf3">10:30</text></svg></div></div>
+        <span class="pa-number" aria-hidden="true">08</span>
+        <h2 id="pa-title-08">HSE Coffee</h2>
+        <p class="pa-sub" id="pa-sub-08">Пары, оценки и дедлайны в Telegram</p>
+        <p class="pa-kind">Совместная разработка</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-faithoverfear" data-card="faithoverfear" data-category="business" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/faithoverfear.html" aria-labelledby="pa-title-09" aria-describedby="pa-sub-09">
+        <div class="pa-window" data-parallax><div class="art" data-art="faithoverfear" data-art-type="capture" style="--art-accent:#d7cdb5;--art-ink:#171b24"><img class="art-image " src="assets/v5/faith-site.jpg" alt="Главная страница опубликованного интернет-магазина Faith over Fear" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-foil pm-move"></div></div></div></div>
+        <span class="pa-number" aria-hidden="true">09</span>
+        <h2 id="pa-title-09">Faith over Fear</h2>
+        <p class="pa-sub" id="pa-sub-09">Витрина бренда одежды</p>
+        <p class="pa-kind">Заказная работа / Магазин</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-latelier" data-card="latelier" data-category="business" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/latelier.html" aria-labelledby="pa-title-10" aria-describedby="pa-sub-10">
+        <div class="pa-window" data-parallax><div class="art pa-print" style="background:#213628;color:#d1dca7" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g transform="translate(476 512) rotate(25)"><path d="M0 0V-560" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <g transform="translate(0 0) scale(-1 1)"><path class="pa-leaf" style="--j:0" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -64) scale(1 1)"><path class="pa-leaf" style="--j:1" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -128) scale(-1 1)"><path class="pa-leaf" style="--j:2" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -192) scale(1 1)"><path class="pa-leaf" style="--j:3" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -256) scale(-1 1)"><path class="pa-leaf" style="--j:4" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -320) scale(1 1)"><path class="pa-leaf" style="--j:5" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -384) scale(-1 1)"><path class="pa-leaf" style="--j:6" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g><g transform="translate(0 -448) scale(1 1)"><path class="pa-leaf" style="--j:7" d="M0 0Q0 -176 175 -242Q162 -46 0 0M3 -6L157 -217" fill="none" stroke="currentColor" stroke-width="1.5"/></g></g>
+      <text x="95" y="397" font-size="428" font-style="italic" font-family="Times New Roman,serif" fill="#f3f2d5" letter-spacing="-20">L’</text></svg></div></div>
+        <span class="pa-number" aria-hidden="true">10</span>
+        <h2 id="pa-title-10">L’atelier / Pocket Chef</h2>
+        <p class="pa-sub" id="pa-sub-10">Рецепт из того, что уже есть дома</p>
+        <p class="pa-kind">Продукт / Мобильное приложение</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-freelance-bot" data-card="freelance-bot" data-category="business" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/freelance-bot.html" aria-labelledby="pa-title-11" aria-describedby="pa-sub-11">
+        <div class="pa-window" data-parallax><div class="art pa-print" style="background:#153fff;color:#f6f5f0" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="13"><path class="pa-route" pathLength="1" style="--j:0" d="M-40 -30H140C320 -30 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:1" d="M-40 40H140C320 40 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:2" d="M-40 110H140C320 110 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:3" d="M-40 180H140C320 180 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:4" d="M-40 250H140C320 250 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:5" d="M-40 320H140C320 320 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:6" d="M-40 390H140C320 390 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:7" d="M-40 460H140C320 460 267 250 490 250H619"/><path class="pa-route" pathLength="1" style="--j:8" d="M-40 530H140C320 530 267 250 490 250H619"/>
+      <path d="M500 130L620 250 500 370"/></g></svg></div></div>
+        <span class="pa-number" aria-hidden="true">11</span>
+        <h2 id="pa-title-11">Freelance Bot</h2>
+        <p class="pa-sub" id="pa-sub-11">Из потока заказов в короткий список</p>
+        <p class="pa-kind">Автоматизация</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-xcelmini" data-card="xcelmini" data-category="business" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/xcelmini.html" aria-labelledby="pa-title-12" aria-describedby="pa-sub-12">
+        <div class="pa-window" data-parallax><div class="art" data-art="xcelmini" data-art-type="capture" style="--art-accent:#bccbc0;--art-ink:#19221e"><img class="art-image " src="assets/v5/xcelmini-site.jpg" alt="Жёлтый главный экран Excel-тренера XcelMini с персонажем и учебной таблицей" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><span class="pm-formula pm-move">=СУММ(A1:A5)</span></div></div></div>
+        <span class="pa-number" aria-hidden="true">12</span>
+        <h2 id="pa-title-12">XcelMini</h2>
+        <p class="pa-sub" id="pa-sub-12">Excel через упражнения в Telegram</p>
+        <p class="pa-kind">Учебный продукт</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-glavny-geroy" data-card="glavny-geroy" data-category="experiments" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/glavny-geroy.html" aria-labelledby="pa-title-13" aria-describedby="pa-sub-13">
+        <div class="pa-window" data-parallax><div class="art" data-art="glavny-geroy" data-art-type="capture" style="--art-accent:#d9cac0;--art-ink:#231e1c"><img class="art-image " src="assets/glavny-geroy-cafe.jpg" alt="Игровая сцена «Главного героя» с персонажами у кафе" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-embers"><i class="pm-move pm-dust" style="--y:22%;--t:3s;--lag:-0.00s"></i><i class="pm-move pm-dust" style="--y:53%;--t:4s;--lag:-0.71s"></i><i class="pm-move pm-dust" style="--y:84%;--t:5s;--lag:-1.42s"></i><i class="pm-move pm-dust" style="--y:21%;--t:6s;--lag:-2.13s"></i><i class="pm-move pm-dust" style="--y:52%;--t:7s;--lag:-2.84s"></i><i class="pm-move pm-dust" style="--y:83%;--t:3s;--lag:-3.55s"></i><i class="pm-move pm-dust" style="--y:20%;--t:4s;--lag:-4.26s"></i><i class="pm-move pm-dust" style="--y:51%;--t:5s;--lag:-4.97s"></i><i class="pm-move pm-dust" style="--y:82%;--t:6s;--lag:-5.68s"></i></div></div></div></div>
+        <span class="pa-number" aria-hidden="true">13</span>
+        <h2 id="pa-title-13">Главный герой</h2>
+        <p class="pa-sub" id="pa-sub-13">История, в которой можно выбирать</p>
+        <p class="pa-kind">Игровой прототип</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-orbit" data-card="orbit" data-category="beauty" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/orbit.html" aria-labelledby="pa-title-14" aria-describedby="pa-sub-14">
+        <div class="pa-window" data-parallax><div class="art" data-art="orbit" data-art-type="capture" style="--art-accent:#cbd2d5;--art-ink:#11171c"><img class="art-image " src="assets/orbit-preview.jpg" alt="Экран ORBIT с процедурной планетой Kepler" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-orbit pm-move"><i></i></div><div class="pm-orbit pm-move"><i></i></div></div></div></div>
+        <span class="pa-number" aria-hidden="true">14</span>
+        <h2 id="pa-title-14">ORBIT</h2>
+        <p class="pa-sub" id="pa-sub-14">Атлас вымышленных планет</p>
+        <p class="pa-kind">Процедурная 3D-графика</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-sochi" data-card="sochi" data-category="beauty" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/sochi.html" aria-labelledby="pa-title-15" aria-describedby="pa-sub-15">
+        <div class="pa-window" data-parallax><div class="art" data-art="sochi" data-art-type="graphic" style="--art-accent:#d5c6b5;--art-ink:#251e18"><img class="art-image " src="assets/sochi.jpg" alt="Закат над Чёрным морем — обложка Хроносферы" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-era pm-move"></div><span class="pm-coast">Сочи</span></div></div></div>
+        <span class="pa-number" aria-hidden="true">15</span>
+        <h2 id="pa-title-15">Хроносфера</h2>
+        <p class="pa-sub" id="pa-sub-15">История Сочи через карты и архив</p>
+        <p class="pa-kind">Командный проект НИУ ВШЭ</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-vlados-quiz" data-card="vlados-quiz" data-category="experiments" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/vlados-quiz.html" aria-labelledby="pa-title-16" aria-describedby="pa-sub-16">
+        <div class="pa-window" data-parallax><div class="art pa-print" style="background:#26212c;color:#ece8df" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g font-family="Times New Roman,serif" font-size="545" font-style="italic" text-anchor="middle" stroke="currentColor" stroke-width="1.5"><text class="pa-type" style="--j:0" x="232" y="425" fill="none">?</text><text class="pa-type" style="--j:1" x="285" y="425" fill="none">?</text><text class="pa-type" style="--j:2" x="338" y="425" fill="none">?</text><text class="pa-type" style="--j:3" x="391" y="425" fill="none">?</text><text class="pa-type" style="--j:4" x="444" y="425" fill="none">?</text><text class="pa-type" style="--j:5" x="497" y="425" fill="currentColor">?</text></g></svg></div></div>
+        <span class="pa-number" aria-hidden="true">16</span>
+        <h2 id="pa-title-16">Кто знает Владоса?</h2>
+        <p class="pa-sub" id="pa-sub-16">Три экрана одной игры</p>
+        <p class="pa-kind">Мультиплеер / Викторина</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article>
+<article id="work-focus-plus" data-card="focus-plus" data-category="experiments" class="pa-entry">
+      <a class="pa-link tile-link" href="projects/focus-plus.html" aria-labelledby="pa-title-17" aria-describedby="pa-sub-17">
+        <div class="pa-window" data-parallax><div class="art pa-print" style="background:#dbd5c7;color:#20201b" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="5"><g class="pa-cross" style="--shift:85px"><circle cx="273" cy="250" r="54"/><circle cx="273" cy="250" r="69"/><circle cx="273" cy="250" r="84"/><circle cx="273" cy="250" r="99"/><circle cx="273" cy="250" r="114"/><circle cx="273" cy="250" r="129"/><circle cx="273" cy="250" r="144"/><circle cx="273" cy="250" r="159"/><circle cx="273" cy="250" r="174"/><circle cx="273" cy="250" r="189"/><circle cx="273" cy="250" r="204"/><circle cx="273" cy="250" r="219"/><circle cx="273" cy="250" r="234"/><circle cx="273" cy="250" r="249"/><circle cx="273" cy="250" r="264"/><circle cx="273" cy="250" r="279"/><circle cx="273" cy="250" r="294"/></g><g class="pa-cross" style="--shift:-85px"><circle cx="527" cy="250" r="54"/><circle cx="527" cy="250" r="69"/><circle cx="527" cy="250" r="84"/><circle cx="527" cy="250" r="99"/><circle cx="527" cy="250" r="114"/><circle cx="527" cy="250" r="129"/><circle cx="527" cy="250" r="144"/><circle cx="527" cy="250" r="159"/><circle cx="527" cy="250" r="174"/><circle cx="527" cy="250" r="189"/><circle cx="527" cy="250" r="204"/><circle cx="527" cy="250" r="219"/><circle cx="527" cy="250" r="234"/><circle cx="527" cy="250" r="249"/><circle cx="527" cy="250" r="264"/><circle cx="527" cy="250" r="279"/><circle cx="527" cy="250" r="294"/></g></g>
+      <path fill="#153fff" d="M380 178h40v52h52v40h-52v52h-40v-52h-52v-40h52Z"/></svg></div></div>
+        <span class="pa-number" aria-hidden="true">17</span>
+        <h2 id="pa-title-17">Focus+</h2>
+        <p class="pa-sub" id="pa-sub-17">Один выбор, два ценовых условия</p>
+        <p class="pa-kind">Учебное исследование</p>
+        <span class="pa-arrow" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </article></div>
+      <aside class="pa-proof" aria-hidden="true" hidden>
+        <div class="pa-projector"></div>
+        <div class="pa-caption"><span></span><p></p></div>
+      </aside>
+    </div>
+    <div class="pa-end"><a class="pill" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Обсудить проект</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</main><footer id="contact" class="site-end">
+ <div class="shell">
+  <div class="press-call">
+   <span>Связаться со мной</span>
+   <a class="press-mail" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
+   <button type="button" hidden class="press-copy" data-copy="https://t.me/valorinin">Скопировать ссылку</button>
+   <span role="status" class="sr"></span>
+  </div>
+  <a class="press-telegram" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Telegram</span><svg width="150" height="150" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="press-bottom">
+   <a class="press-stamp" href="index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg> © VALORIN 2026</a>
+   <a href="credits.html">Материалы и авторство</a>
+   <a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+  </div>
+ </div>
+</footer></body></html>

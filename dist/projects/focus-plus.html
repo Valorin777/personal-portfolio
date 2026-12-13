@@ -1,78 +1,102 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#f6f5f0">
 <title>Focus+ — Валерий Чарыгин</title>
 <meta name="description" content="Учебный эксперимент НИУ ВШЭ по эффекту нулевой цены: два ценовых условия и один выбор между сладостями.">
 <link rel="canonical" href="https://valorininfo.online/projects/focus-plus.html">
 <meta property="og:title" content="Focus+ — Валерий Чарыгин">
 <meta property="og:description" content="Учебный эксперимент НИУ ВШЭ по эффекту нулевой цены: два ценовых условия и один выбор между сладостями.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://valorininfo.online/assets/cover-911.webp">
+<link rel="icon" href="../icon.svg?v=11.0" type="image/svg+xml">
 
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../portfolio.css?v=10.0">
-<link rel="stylesheet" href="../project-motion.css?v=10.0">
-<link rel="stylesheet" href="../orbit.css?v=10.0">
+<link rel="stylesheet" href="../portfolio.css?v=11.0">
+<link rel="stylesheet" href="../project-motion.css?v=11.0">
+<link rel="stylesheet" href="../cuts.css?v=11.0">
+<link rel="stylesheet" href="../press.css?v=11.0">
+<link rel="stylesheet" href="../print-cases.css?v=11.0">
 <script defer src="../gsap.min.js"></script>
-<script defer src="../portfolio.js?v=10.0"></script>
-<link rel="stylesheet" href="../chapter.css?v=10.0">
-<script defer src="../chapter.js?v=10.0"></script>
-<link rel="stylesheet" href="../cuts.css?v=10.0">
-<script defer src="../cuts.js?v=10.0"></script>
+<script defer src="../CustomEase.min.js"></script>
+<script defer src="../ScrollTrigger.min.js"></script>
+<script defer src="../SplitText.min.js"></script>
+<script defer src="../portfolio.js?v=11.0"></script>
+<script defer src="../cuts.js?v=11.0"></script>
+<script defer src="../press.js?v=11.0"></script>
+<script defer src="../print-cases.js?v=11.0"></script>
 </head>
-<body class="case" id="top" style="--case-accent:#ded7cb">
+<body class="case print-case" id="top">
 <a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg></a>
-  <nav class="head-links" aria-label="Главная навигация">
-    <a class="shortlist" href="../index.html#selected">Избранное</a>
-    <a href="../work.html">Проекты<sup>17</sup></a>
-    <a href="../about.html">Обо мне</a>
-  </nav>
-  <div class="head-actions">
-    <button type="button" class="motion-control" data-motion-control hidden aria-pressed="false"></button>
-    <a class="head-contact" href="../index.html#contact">Связаться <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </div>
+ <a class="press-brand brand" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg><span>Валерий Чарыгин</span></a>
+ <div class="city-time" hidden>Москва <time data-city></time></div>
+ <nav class="head-links" aria-label="Главная навигация">
+   <a href="../work.html">Проекты<sup>17</sup></a>
+   <a href="../about.html">Обо мне</a>
+ </nav>
+ <div class="press-actions"><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false" aria-label="Пауза анимации"><i></i><i></i></button>
+ <a class="head-contact" href="#contact">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header>
-<main id="main-content">
-  <section class="shell case-lead">
-    <div class="case-breadcrumb"><a href="../work.html">Все проекты</a><p class="meta">Учебное исследование</p></div>
-    <div class="case-heading"><h1>Focus+</h1><p>Учебный эксперимент НИУ ВШЭ по эффекту нулевой цены: два ценовых условия и один выбор между сладостями.</p></div>
-    <div class="case-actions">
-      <a class="pill primary" href="https://valorin777.github.io/focus-plus/study-v7/" target="_blank" rel="noopener noreferrer"><span>Открыть эксперимент</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="text-arrow" href="#case-story">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+<main class="pc-main" id="main-content">
+  <article aria-labelledby="pc-name">
+    <div class="shell">
+      <div class="pc-topline pc-mono">
+        <a href="../work.html" aria-label="Все проекты"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg> Все проекты</a>
+        <span>Учебное исследование</span>
+        <span class="pc-count"><b>17</b> / 17</span>
+      </div>
+      <div class="pc-mast">
+        <h1 id="pc-name" style="--pc-size:10.1vw">Focus+</h1>
+        <a class="pc-cta" href="https://valorin777.github.io/focus-plus/study-v7/" target="_blank" rel="noopener noreferrer"><span>Открыть эксперимент</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <figure class="pc-photo" data-hero-image>
+        <div class="pc-window"><div class="art pa-print" style="background:#dbd5c7;color:#20201b" aria-hidden="true"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="5"><g class="pa-cross" style="--shift:85px"><circle cx="273" cy="250" r="54"/><circle cx="273" cy="250" r="69"/><circle cx="273" cy="250" r="84"/><circle cx="273" cy="250" r="99"/><circle cx="273" cy="250" r="114"/><circle cx="273" cy="250" r="129"/><circle cx="273" cy="250" r="144"/><circle cx="273" cy="250" r="159"/><circle cx="273" cy="250" r="174"/><circle cx="273" cy="250" r="189"/><circle cx="273" cy="250" r="204"/><circle cx="273" cy="250" r="219"/><circle cx="273" cy="250" r="234"/><circle cx="273" cy="250" r="249"/><circle cx="273" cy="250" r="264"/><circle cx="273" cy="250" r="279"/><circle cx="273" cy="250" r="294"/></g><g class="pa-cross" style="--shift:-85px"><circle cx="527" cy="250" r="54"/><circle cx="527" cy="250" r="69"/><circle cx="527" cy="250" r="84"/><circle cx="527" cy="250" r="99"/><circle cx="527" cy="250" r="114"/><circle cx="527" cy="250" r="129"/><circle cx="527" cy="250" r="144"/><circle cx="527" cy="250" r="159"/><circle cx="527" cy="250" r="174"/><circle cx="527" cy="250" r="189"/><circle cx="527" cy="250" r="204"/><circle cx="527" cy="250" r="219"/><circle cx="527" cy="250" r="234"/><circle cx="527" cy="250" r="249"/><circle cx="527" cy="250" r="264"/><circle cx="527" cy="250" r="279"/><circle cx="527" cy="250" r="294"/></g></g>
+      <path fill="#153fff" d="M380 178h40v52h52v40h-52v52h-40v-52h-52v-40h52Z"/></svg></div></div>
+        <figcaption>
+          <a href="#case-story" class="pc-mono">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+          <span>Графическая иллюстрация сценария проекта.</span>
+        </figcaption>
+      </figure>
     </div>
-    <figure class="case-art" data-hero-image><div class="art" data-art="focus-plus" data-art-type="diagram" style="--art-accent:#ded7cb;--art-ink:#201f1d"><div class="pm-box" role="img" aria-label="Focus+. Нулевая цена. Гипотетический выбор">
-      <div class="pm-stage" aria-hidden="true"><div class="pm-test"><small>Focus+ &nbsp; / &nbsp; Условие A</small>
-        <div class="pm-test-options"><div><div class="pm-amount">
-          <span class="pm-move">14<i> ₽</i></span>
-          <b class="pm-move"></b></div></div><div><div class="pm-amount">
-          <span class="pm-move">0<i> ₽</i></span>
-          <b class="pm-move"></b></div></div></div>
-        <small>Какую конфету выберете?</small></div></div>
-    </div></div><figcaption>Графическая иллюстрация сценария проекта.</figcaption></figure>
-  </section>
-  <div class="paper case-paper" id="case-story">
-    <div class="shell case-information">
-      <section class="case-row" aria-labelledby="task-title">
-        <h2 id="task-title">Задача</h2><div class="case-prose"><p>Перенести учебное исследование эффекта нулевой цены в браузер. Участник видит одно из двух условий и делает гипотетический выбор между конфетами.</p><p>Версия 7 фиксирует протокол до сбора данных: условия эксперимента, вопросы, критерии исключения и план анализа. Это позволяет отделить исследовательскую процедуру от её будущих результатов.</p></div>
-      </section>
-      <section class="case-row" aria-labelledby="build-title">
-        <h2 id="build-title">Как устроено</h2><div class="case-prose"><p>Статическое приложение на HTML, CSS и JavaScript случайно назначает условие: цены 15 и 1 ₽ либо 14 и 0 ₽. Выбор группы сохраняется локально в браузере.</p><p>Вопрос о вкусовом предпочтении задаётся до показа цен. После выбора участник отвечает на вопрос о знакомстве с экспериментом. Сайт формирует код ответов, который участник может добровольно отправить для исследования.</p><ul class="tags" aria-label="Технологии"><li>JavaScript</li><li>HTML / CSS</li><li>A/B-протокол</li><li>localStorage</li></ul></div>
-      </section>
-    </div>
-    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#ded7cb;--art-ink:#201f1d">
-  <div class="shell study-head"><h2 id="scenario-title">Схема исследования</h2><p class="meta">Иллюстрация сценария</p></div>
-  <div class="shell study-layout">
-    <div class="study-controls" data-study-controls hidden>
-      <div class="study-buttons" role="group" aria-label="Выбрать шаг">
-        <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span>1</span>Условие A<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span>2</span>Условие B<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span>3</span>Протокол<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="case-story" class="shell pc-overview">
+      <aside class="pc-guide" aria-label="Разделы проекта">
+        <nav class="pc-nav pc-mono" aria-label="В этом проекте">
+          <a href="#case-story">Задача</a>
+          <a href="#build">Как устроено</a>
+          <a href="#frames">Схема исследования</a>
+          <a href="#features">Возможности</a>
+          <a href="#status">Статус</a>
+        </nav>
+      </aside>
+      <div class="pc-story">
+        <p class="pc-intro">Учебный эксперимент НИУ ВШЭ по эффекту нулевой цены: два ценовых условия и один выбор между сладостями.</p>
+        <section class="pc-essay" aria-labelledby="task-title">
+          <h2 id="task-title">Задача</h2><div class="pc-copy"><p>Перенести учебное исследование эффекта нулевой цены в браузер. Участник видит одно из двух условий и делает гипотетический выбор между конфетами.</p><p>Версия 7 фиксирует протокол до сбора данных: условия эксперимента, вопросы, критерии исключения и план анализа. Это позволяет отделить исследовательскую процедуру от её будущих результатов.</p></div>
+        </section>
+        <section id="build" class="pc-essay" aria-labelledby="build-title">
+          <h2 id="build-title">Как устроено</h2><div class="pc-copy"><p>Статическое приложение на HTML, CSS и JavaScript случайно назначает условие: цены 15 и 1 ₽ либо 14 и 0 ₽. Выбор группы сохраняется локально в браузере.</p><p>Вопрос о вкусовом предпочтении задаётся до показа цен. После выбора участник отвечает на вопрос о знакомстве с экспериментом. Сайт формирует код ответов, который участник может добровольно отправить для исследования.</p><ul class="tags" aria-label="Технологии"><li>JavaScript</li><li>HTML / CSS</li><li>A/B-протокол</li><li>localStorage</li></ul></div>
+        </section>
       </div>
     </div>
-    <div class="study-scenes"><figure id="study-0" class="study-frame" data-frame="0">
-      <div class="study-media art" data-art="focus-plus" data-shot="0"><div class="pm-box" role="img" aria-label="Focus+. Нулевая цена. Гипотетический выбор">
+    <section class="pc-contact-sheet" id="frames" aria-labelledby="scenario-title" data-study style="--art-accent:#ded7cb;--art-ink:#201f1d">
+    <div class="shell pc-spread">
+      <div class="pc-spine">
+        <p class="pc-mono">Иллюстрация сценария</p>
+        <h2 id="scenario-title">Схема исследования</h2>
+        <div class="pc-controls" data-study-controls hidden>
+          <div class="pc-steps" role="group" aria-label="Выбрать кадр">
+          <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span class="pc-mono" aria-hidden="true">01</span><span>Условие A</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span class="pc-mono" aria-hidden="true">02</span><span>Условие B</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span class="pc-mono" aria-hidden="true">03</span><span>Протокол</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+          <div class="pc-pager">
+            <button type="button" data-skip="-1" aria-label="Предыдущий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+            <button type="button" data-skip="1" aria-label="Следующий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="pc-frames" aria-live="polite">
+        <figure id="study-0" class="pc-frame" data-frame="0">
+          <div class="study-media art" data-art="focus-plus" data-shot="0"><div class="pm-box" role="img" aria-label="Focus+. Нулевая цена. Гипотетический выбор">
       <div class="pm-stage" aria-hidden="true"><div class="pm-test"><small>Focus+ &nbsp; / &nbsp; Условие A</small>
         <div class="pm-test-options"><div><div class="pm-amount">
           <span class="pm-move">14<i> ₽</i></span>
@@ -81,9 +105,9 @@
           <b class="pm-move"></b></div></div></div>
         <small>Какую конфету выберете?</small></div></div>
     </div></div>
-      <figcaption><strong>Условие A</strong><span>Первой группе показывается одно условие цены.</span></figcaption>
-    </figure><figure id="study-1" class="study-frame" data-frame="1">
-      <div class="study-media art" data-art="focus-plus" data-shot="1"><div class="pm-box" role="img" aria-label="Focus+. Другая цена. То же задание">
+          <figcaption><span class="pc-mono">01 / 03</span><span><strong class="sr">Условие A. </strong>Первой группе показывается одно условие цены.</span></figcaption>
+        </figure><figure id="study-1" class="pc-frame" data-frame="1">
+          <div class="study-media art" data-art="focus-plus" data-shot="1"><div class="pm-box" role="img" aria-label="Focus+. Другая цена. То же задание">
       <div class="pm-stage" aria-hidden="true"><div class="pm-test"><small>Focus+ &nbsp; / &nbsp; Условие B</small>
         <div class="pm-test-options"><div><div class="pm-amount">
           <span class="pm-move">15<i> ₽</i></span>
@@ -92,9 +116,9 @@
           <b class="pm-move"></b></div></div></div>
         <small>Какую конфету выберете?</small></div></div>
     </div></div>
-      <figcaption><strong>Условие B</strong><span>Второй группе предлагается тот же выбор с другой ценой.</span></figcaption>
-    </figure><figure id="study-2" class="study-frame" data-frame="2">
-      <div class="study-media art" data-art="focus-plus" data-shot="2"><div class="pm-box" role="img" aria-label="Focus+. Протокол. Условия и сбор ответов">
+          <figcaption><span class="pc-mono">02 / 03</span><span><strong class="sr">Условие B. </strong>Второй группе предлагается тот же выбор с другой ценой.</span></figcaption>
+        </figure><figure id="study-2" class="pc-frame" data-frame="2">
+          <div class="study-media art" data-art="focus-plus" data-shot="2"><div class="pm-box" role="img" aria-label="Focus+. Протокол. Условия и сбор ответов">
       <div class="pm-stage" aria-hidden="true"><div class="pm-test"><small>Focus+ &nbsp; / &nbsp; Протокол</small>
         <div class="pm-test-options"><div><div class="pm-amount">
           <span class="pm-move">A</span>
@@ -103,27 +127,57 @@
           <b class="pm-move"></b></div></div></div>
         <small>Условия исследования</small></div></div>
     </div></div>
-      <figcaption><strong>Протокол</strong><span>Интерпретация ограничена гипотетическим выбором и условиями протокола.</span></figcaption>
-    </figure></div>
-  </div>
-</section>
-    <div class="shell case-information">
-      <section class="case-row features" aria-labelledby="features-title">
+          <figcaption><span class="pc-mono">03 / 03</span><span><strong class="sr">Протокол. </strong>Интерпретация ограничена гипотетическим выбором и условиями протокола.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+    <div class="shell">
+      <section id="features" class="pc-features" aria-labelledby="features-title">
         <h2 id="features-title">Возможности</h2>
-        <div class="feature-notes"><article data-reveal><h3>Два условия</h3><p>В обеих группах разница цен одинакова, но в одной из них один вариант становится бесплатным.</p></article><article data-reveal><h3>Контроль контекста</h3><p>Дополнительные вопросы помогают учитывать предпочтения и знакомство с исходным экспериментом.</p></article><article data-reveal><h3>Заранее заданный протокол</h3><p>Правила включения ответов и план анализа сформулированы до сбора данных.</p></article><article data-reveal><h3>Прозрачный сбор</h3><p>Участник видит код своих ответов и сам решает, отправлять ли его.</p></article></div>
+        <div class="pc-list">
+        <div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">01</span>
+          <h3>Два условия</h3><p>В обеих группах разница цен одинакова, но в одной из них один вариант становится бесплатным.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">02</span>
+          <h3>Контроль контекста</h3><p>Дополнительные вопросы помогают учитывать предпочтения и знакомство с исходным экспериментом.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">03</span>
+          <h3>Заранее заданный протокол</h3><p>Правила включения ответов и план анализа сформулированы до сбора данных.</p>
+        </div><div class="pc-detail">
+          <span class="pc-mono" aria-hidden="true">04</span>
+          <h3>Прозрачный сбор</h3><p>Участник видит код своих ответов и сам решает, отправлять ли его.</p>
+        </div>
+        </div>
       </section>
-      <section class="case-row status" aria-labelledby="status-title">
-        <h2 id="status-title">Статус</h2><div class="case-prose"><p>Мой учебный проект в НИУ ВШЭ по мотивам исследований Дэна Ариели. Опубликовал седьмую версию с зафиксированным протоколом эксперимента.</p></div>
+      <section id="status" class="pc-status" aria-labelledby="status-title">
+        <h2 id="status-title">Статус</h2>
+        <div class="pc-copy"><p>Мой учебный проект в НИУ ВШЭ по мотивам исследований Дэна Ариели. Опубликовал седьмую версию с зафиксированным протоколом эксперимента.</p><a class="pc-cta" href="https://valorin777.github.io/focus-plus/study-v7/" target="_blank" rel="noopener noreferrer"><span>Открыть эксперимент</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
       </section>
     </div>
-  </div>
-  <a class="next-work shell" href="b2-sprint.html" aria-label="Следующий проект: B2 Sprint">
-    <div><p class="meta">Следующий проект</p><strong>B2 Sprint</strong></div><span class="next-arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </article>
+  <a class="pc-next shell" href="porsche-911-gt3-rs.html" aria-label="Следующий проект: Porsche 911 GT3 RS">
+    <div class="pc-mono"><span>Следующий проект</span><span>01 / 17</span></div>
+    <div class="pc-next-line">
+      <div class="pc-next-art" aria-hidden="true"><div class="art" data-art="porsche-911-gt3-rs" data-art-type="illustration" style="--art-accent:#dddeda;--art-ink:#161718"><img class="art-image " src="../assets/gt3rs-track.webp" alt="Белый Porsche 911 GT3 RS с чёрным антикрылом на трассе" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-rpm"><small>GT3 RS</small></div></div></div></div>
+      <strong>Porsche 911 GT3 RS</strong><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg>
+    </div>
   </a>
 </main>
-<footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#b7bac1"/></svg><span>VALORIN</span></a>
-  <a href="../credits.html">Материалы и авторство</a>
-  <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
-  <a href="#top">Наверх</a>
-</div></footer></body></html>
+<footer id="contact" class="site-end">
+ <div class="shell">
+  <div class="press-call">
+   <span>Связаться со мной</span>
+   <a class="press-mail" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
+   <button type="button" hidden class="press-copy" data-copy="https://t.me/valorinin">Скопировать ссылку</button>
+   <span role="status" class="sr"></span>
+  </div>
+  <a class="press-telegram" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Telegram</span><svg width="150" height="150" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="press-bottom">
+   <a class="press-stamp" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg> © VALORIN 2026</a>
+   <a href="../credits.html">Материалы и авторство</a>
+   <a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+  </div>
+ </div>
+</footer></body></html>
