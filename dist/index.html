@@ -13,13 +13,13 @@
 <link rel="preload" href="assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="portfolio.css?v=10.0">
 <link rel="stylesheet" href="project-motion.css?v=10.0">
-<link rel="stylesheet" href="orbit.css?v=10.0">
+<link rel="stylesheet" href="orbit.css?v=10.1">
 <script defer src="gsap.min.js"></script>
 <script defer src="portfolio.js?v=10.0"></script>
 <link rel="preload" as="image" href="assets/deep-space.jpg">
 <script defer src="CustomEase.min.js"></script>
 <script defer src="ScrollTrigger.min.js"></script>
-<script defer src="journey.js?v=10.0"></script>
+<script defer src="journey.js?v=10.1"></script>
 <script defer src="orbit-world.js?v=10.0"></script>
 <script defer src="space-sound.js?v=10.0"></script>
 <script type="module" src="portfolio-object.js?v=10.0"></script>
@@ -42,6 +42,7 @@
   </div>
 </header>
 <main id="main-content">
+  <button type="button" class="silence" hidden aria-label="Выключить звук"><span class="spectrum" aria-hidden="true"><i style="--h:4px;--beat:-0ms"></i><i style="--h:10px;--beat:-91ms"></i><i style="--h:16px;--beat:-182ms"></i><i style="--h:8px;--beat:-273ms"></i><i style="--h:13px;--beat:-364ms"></i><i style="--h:6px;--beat:-455ms"></i></span></button>
   <div class="travel">
     <section class="cosmos" aria-labelledby="name">
       <div class="sky" aria-hidden="true"><div class="shadow-star"></div><canvas id="horizon"></canvas></div>
@@ -139,7 +140,7 @@
   </section>
   <section class="archive shell" aria-label="Архив проектов">
     <div class="archive-strip">
-      <a href="projects/last-wind.html" class="archive-cell" aria-label="LAST WIND" style="--slot:-4"><div><img class="" src="assets/v5/last-wind-field.webp" alt="" loading="lazy" decoding="async" draggable="false"><span>LAST WIND</span></div></a><a href="projects/sochi.html" class="archive-cell" aria-label="Хроносфера" style="--slot:-3"><div><img class="" src="assets/sochi.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>Хроносфера</span></div></a><a href="projects/rusjet.html" class="archive-cell" aria-label="RusJet" style="--slot:-2"><div><img class="" src="assets/v5/rusjet-dusk-poster.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>RusJet</span></div></a><a href="projects/one-zaabeel.html" class="archive-cell" aria-label="One Za’abeel" style="--slot:-1"><div><img class="" src="assets/zaabeel-gallery.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>One Za’abeel</span></div></a><a href="projects/porsche-911-gt3-rs.html" class="archive-cell" aria-label="Porsche 911 GT3 RS" style="--slot:0"><div><img class="" src="assets/gt3rs-track.webp" alt="" loading="lazy" decoding="async" draggable="false"><span>Porsche 911 GT3 RS</span></div></a><a href="projects/glavny-geroy.html" class="archive-cell" aria-label="Главный герой" style="--slot:1"><div><img class="" src="assets/glavny-geroy-cafe.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>Главный герой</span></div></a><a href="projects/faithoverfear.html" class="archive-cell" aria-label="Faith over Fear" style="--slot:2"><div><img class="" src="assets/v5/faith-site.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>Faith over Fear</span></div></a><a href="projects/okoshko.html" class="archive-cell" aria-label="Окошко" style="--slot:3"><div><img class="" src="assets/v5/okoshko-og.png" alt="" loading="lazy" decoding="async" draggable="false"><span>Окошко</span></div></a><a href="projects/xcelmini.html" class="archive-cell" aria-label="XcelMini" style="--slot:4"><div><img class="" src="assets/v5/xcelmini-site.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>XcelMini</span></div></a>
+      <a href="projects/sochi.html" class="archive-cell" aria-label="Хроносфера" data-work="sochi"><div><img class="" src="assets/sochi.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>Хроносфера</span></div></a><a href="projects/last-wind.html" class="archive-cell" aria-label="LAST WIND" data-work="last-wind"><div><img class="" src="assets/v5/last-wind-field.webp" alt="" loading="lazy" decoding="async" draggable="false"><span>LAST WIND</span></div></a><a href="projects/rusjet.html" class="archive-cell" aria-label="RusJet" data-work="rusjet"><div><img class="" src="assets/v5/rusjet-dusk-poster.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>RusJet</span></div></a><a href="projects/porsche-911-gt3-rs.html" class="archive-cell" aria-label="Porsche 911 GT3 RS" data-work="porsche-911-gt3-rs"><div><img class="" src="assets/gt3rs-track.webp" alt="" loading="lazy" decoding="async" draggable="false"><span>Porsche 911 GT3 RS</span></div></a><a href="projects/one-zaabeel.html" class="archive-cell" aria-label="One Za’abeel" data-work="one-zaabeel"><div><img class="" src="assets/zaabeel-gallery.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>One Za’abeel</span></div></a><a href="projects/glavny-geroy.html" class="archive-cell" aria-label="Главный герой" data-work="glavny-geroy"><div><img class="" src="assets/glavny-geroy-cafe.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>Главный герой</span></div></a><a href="projects/orbit.html" class="archive-cell" aria-label="ORBIT" data-work="orbit"><div><img class="" src="assets/orbit-preview.jpg" alt="" loading="lazy" decoding="async" draggable="false"><span>ORBIT</span></div></a>
     </div>
     <a class="archive-open" href="work.html"><span>Все проекты<sup>17</sup></span><svg width="83" height="83" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>

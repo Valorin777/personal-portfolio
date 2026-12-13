@@ -48,6 +48,7 @@ export function flight({head,header,footer,selected,bySlug,kit,esc,see,arrow,dow
  return `${head('Портфолио','VALORIN. Валерий Чарыгин. Дизайн и разработка интерактивных сайтов, 3D-графики и приложений.','','','deep-space.jpg',true)}
 <body class="home" id="top">${header()}
 <main id="main-content">
+  <button type="button" class="silence" hidden aria-label="Выключить звук"><span class="spectrum" aria-hidden="true">${[4,10,16,8,13,6].map((h,i)=>`<i style="--h:${h}px;--beat:-${i*91}ms"></i>`).join('')}</span></button>
   <div class="travel">
     <section class="cosmos" aria-labelledby="name">
       <div class="sky" aria-hidden="true"><div class="shadow-star"></div><canvas id="horizon"></canvas></div>
@@ -86,10 +87,10 @@ export function flight({head,header,footer,selected,bySlug,kit,esc,see,arrow,dow
   </section>
   <section class="archive shell" aria-label="Архив проектов">
     <div class="archive-strip">
-      ${['last-wind','sochi','rusjet','one-zaabeel','porsche-911-gt3-rs','glavny-geroy','faithoverfear','okoshko','xcelmini'].map((slug,i)=>{
+      ${['sochi','last-wind','rusjet','porsche-911-gt3-rs','one-zaabeel','glavny-geroy','orbit'].map((slug,i)=>{
         const p=bySlug.get(slug);
         const src=slug==='last-wind'?'v5/last-wind-field.webp':slug==='one-zaabeel'?'zaabeel-gallery.jpg':slug==='rusjet'?'v5/rusjet-dusk-poster.jpg':p.image;
-        return `<a href="${see(p)}" class="archive-cell" aria-label="${esc(p.name)}" style="--slot:${i-4}"><div>${preload(src,'')}<span>${esc(p.name)}</span></div></a>`;
+        return `<a href="${see(p)}" class="archive-cell" aria-label="${esc(p.name)}" data-work="${slug}"><div>${preload(src,'')}<span>${esc(p.name)}</span></div></a>`;
       }).join('')}
     </div>
     <a class="archive-open" href="work.html"><span>Все проекты<sup>${n}</sup></span>${arrow(83)}</a>

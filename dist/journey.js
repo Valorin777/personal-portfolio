@@ -7,6 +7,13 @@
  const smooth=n=>clip(n)**2*(3-2*clip(n));
  const between=(a,b,t)=>smooth((t-a)/(b-a));
  const lens=$('.gravity'),intro=$('.intro'),deck=$('.deck'),theatre=$('.theatre'),stage=$('.showcase');
+ const mute=$('.silence'),audio=$('[data-sound]');
+ const syncSound=()=>{
+   mute.hidden=audio.getAttribute('aria-pressed')!=='true'||scrollY<innerHeight*.25;
+   mute.classList.toggle('over-film',scrollY<stage.offsetTop+stage.clientHeight-85);
+ };
+ mute.addEventListener('click',()=>audio.click());
+ new MutationObserver(syncSound).observe(audio,{attributes:true,attributeFilter:['aria-pressed']});
  const controls=$('.timeline'), sections=all('[data-film]'), pickers=all('[data-index]');
  const panels=sections.map(item=>({item,info:item.querySelector('.seq-info'),visual:item.querySelector('.seq-image')}));
  const title=$('.signature'),ticks=$('[data-clock]'), chips=all('.reel-chip');
@@ -178,6 +185,8 @@
      theatre.style.opacity=detached?String(clip(entry*4)):'1';
      theatre.style.pointerEvents=detached&&entry<.62?'none':'auto';
      theatre.inert=detached&&entry<.4;
+     intro.toggleAttribute('inert',part>.51);
+     deck.toggleAttribute('inert',part>.25);
      renderReel(y);
      if(y+height>labTop-50&&y<labTop+height||needsUpdate){
        const pct=clip((y+height*.91-labTop)/(height*.37));
@@ -199,6 +208,7 @@
  }
  function track(){
    target=Math.max(0,scrollY);needsUpdate=true;wake();
+   if(audio.getAttribute('aria-pressed')==='true')syncSound();
  }
  function seek(index){
    const i=(index+panels.length)%panels.length;

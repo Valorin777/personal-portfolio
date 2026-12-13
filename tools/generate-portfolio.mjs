@@ -40,13 +40,13 @@ ${poster ? `<meta property="og:image" content="${site}assets/${esc(poster)}">` :
 <link rel="preload" href="${base}assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="${base}portfolio.css?v=10.0">
 <link rel="stylesheet" href="${base}project-motion.css?v=10.0">
-<link rel="stylesheet" href="${base}orbit.css?v=10.0">
+<link rel="stylesheet" href="${base}orbit.css?v=${home?'10.1':'10.0'}">
 <script defer src="${base}gsap.min.js"></script>
 <script defer src="${base}portfolio.js?v=10.0"></script>
 ${home ? `<link rel="preload" as="image" href="assets/deep-space.jpg">
 <script defer src="CustomEase.min.js"></script>
 <script defer src="ScrollTrigger.min.js"></script>
-<script defer src="journey.js?v=10.0"></script>
+<script defer src="journey.js?v=10.1"></script>
 <script defer src="orbit-world.js?v=10.0"></script>
 <script defer src="space-sound.js?v=10.0"></script>
 <script type="module" src="portfolio-object.js?v=10.0"></script>
