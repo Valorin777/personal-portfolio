@@ -7,16 +7,28 @@
  const enabled=()=>!!gs && !root.classList.contains('motion-paused')&&!reduced.matches;
  const status=$('[data-proof-name]'), count=$('.proof-num b'), cursor=$('.proof-cursor');
  const cycle=i=>(i+views.length)%views.length;
- let active=0, motion, ready, swap, intro, words, drag, hidden=false, suppress=0;
+ let active=0, motion, ready, swap, intro, words, drag, hidden=true, barsVisible=false, suppress=0;
  const video=cover.querySelector('video');
+ const waveform=$('.plate-1');
+ const loops=new Map();
  function playFilm(){
-    if(!hidden && !document.hidden && views[active].contains(video) && enabled() && !document.querySelector('dialog[open]')){
+    const visible=!document.hidden && enabled() && !document.querySelector('dialog[open]');
+    waveform.classList.toggle('is-playing',visible && barsVisible);
+    loops.forEach((animation,index)=>animation.paused(!visible || hidden || active!==index));
+    if(visible && !hidden && views[active].contains(video)){
       video.muted=true;
       video.play().catch(()=>{});
     }else video.pause();
  }
- const screen=new IntersectionObserver(([entry])=>{hidden=!entry.isIntersecting;playFilm()});
+ const screen=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+     if(entry.target===cover)hidden=!entry.isIntersecting;
+     else barsVisible=entry.isIntersecting;
+   }
+   playFilm();
+ });
  screen.observe(cover);
+ screen.observe(waveform);
  new MutationObserver(playFilm).observe(document.body,{attributes:true,attributeFilter:['open'],subtree:true});
  document.addEventListener('visibilitychange',playFilm);
 
@@ -26,7 +38,7 @@
     swap=null;
     run.progress(1);
  }
- function change(step,travel=0){
+ function change(step){
     intro?.progress(1);
     turnAllTheWay();
     const out=views[active], input=cycle(active+step), next=views[input];
@@ -44,18 +56,17 @@
     const finish=()=>{
        out.hidden=true;
        next.style.zIndex='';
-       [outgoing,incoming,next,words,count].forEach(el=>{
-         el.style.removeProperty('transform');el.style.removeProperty('clip-path');el.style.removeProperty('opacity');
-       });
+       gs?.set([outgoing,incoming,next,words,count],{clearProps:'transform,clipPath,opacity'});
        swap=null;
     };
     if(!enabled()){finish();return}
     const start=step>0?'inset(0% 0% 0% 100%)':'inset(0% 100% 0% 0%)';
     const end='inset(0% 0% 0% 0%)';
+    gs.killTweensOf(outgoing);
     const track=gs.timeline({defaults:{duration:.9,ease:'power4.inOut'},onComplete:finish});
     track.fromTo(next,{clipPath:start},{clipPath:end},0)
       .fromTo(incoming,{xPercent:step*26,scale:1.28},{xPercent:0,scale:1,duration:1.17,ease:'power3.out'},.09)
-      .fromTo(outgoing,{xPercent:travel,scale:1.08},{xPercent:-14*step,scale:1.14},0)
+      .to(outgoing,{xPercent:-14*step,scale:1.14},0)
       .fromTo(words,{clipPath:'inset(110% -10% -10% -10%)',yPercent:80},{clipPath:'inset(-10% -10% -10% -10%)',yPercent:0,duration:.72,ease:'power4.out'},step>0?.49:.31)
       .fromTo(count,{yPercent:step*90,opacity:.08},{yPercent:0,opacity:1,duration:.44,ease:'power3.out'},.17);
     swap=track;
@@ -65,8 +76,10 @@
  controls.querySelector('[data-next]').onclick=()=>change(1);
  cover.addEventListener('keydown',e=>{
    if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();
+   if(e.repeat)return;
    const refocus=!!e.target.closest('.proof-link');
-   e.preventDefault();change(e.key==='ArrowRight'?1:-1);
+   change(e.key==='ArrowRight'?1:-1);
    if(refocus)views[active].querySelector('a').focus({preventScroll:true});
  });
  const surface=$('.proofs');
@@ -75,21 +88,25 @@
     if(!drag)return;
     const item=drag;drag=null;
     if(item.dx && enabled())gs.to(item.photo,{xPercent:0,scale:1,duration:.48,clearProps:'transform',ease:'power3.out',overwrite:true});
-    else item.photo.style.removeProperty('transform');
+    else gs?.set(item.photo,{clearProps:'transform'});
  }
  surface.addEventListener('pointerdown',e=>{
     if(!e.isPrimary || e.button!==0)return;
     turnAllTheWay();intro?.progress(1);
-    drag={from:e.clientX,top:e.clientY,id:e.pointerId,target:e.target.closest('a'),dx:0,photo:views[active].querySelector('.proof-window')};
+    drag={from:e.clientX,top:e.clientY,id:e.pointerId,target:e.target.closest('a'),dx:0,width:cover.clientWidth,photo:views[active].querySelector('.proof-window')};
  });
  surface.addEventListener('pointermove',e=>{
     if(drag && e.pointerId===drag.id){
        const dx=e.clientX-drag.from;
        if(!drag.dx && Math.abs(e.clientY-drag.top)>Math.abs(dx)+5){resetGrip();return}
-       if(Math.abs(dx)>7 && !drag.dx){drag.target?.setPointerCapture(e.pointerId)}
+       if(Math.abs(dx)>7 && !drag.dx){
+          drag.target?.setPointerCapture(e.pointerId);
+          gs?.killTweensOf(drag.photo);
+       }
        if(Math.abs(dx)>7 || drag.dx){
           drag.dx=dx;
-          if(enabled())gs.set(drag.photo,{xPercent:Math.max(-3.5,Math.min(3.5,dx/cover.clientWidth*13)),scale:1.08});
+          const shift=Math.max(-3.5,Math.min(3.5,dx/drag.width*13));
+          if(enabled())gs.set(drag.photo,{xPercent:shift,scale:1+Math.abs(shift)*.023});
        }
     }
     if(!fine.matches || !enabled() || e.pointerType==='touch')return;
@@ -108,8 +125,8 @@
    if(!drag || drag.id!==e.pointerId)return;
    const {dx}=drag;
    if(Math.abs(dx)>10)suppress=performance.now()+360;
-   if(Math.abs(dx)>Math.min(67,cover.clientWidth*.11)){
-      drag=null;change(dx<0?1:-1,Math.max(-3.5,Math.min(3.5,dx/cover.clientWidth*13)));
+   if(Math.abs(dx)>Math.min(67,drag.width*.11)){
+      drag=null;change(dx<0?1:-1);
    } else resetGrip();
  });
 
@@ -159,8 +176,9 @@
    if(ready===on)return;
    const first=ready===undefined;ready=on;
    turnAllTheWay();intro?.progress(1);motion?.revert();words?.revert();
-   playFilm();
+   loops.clear();
    if(!on || !window.ScrollTrigger){
+     playFilm();
      clearWidth();cursor.style.opacity=0;
      surface.classList.remove('has-cursor');
      return;
@@ -179,8 +197,8 @@
    motion=gs.context(()=>{
      gs.to(shapes,{yPercent:105,stagger:{each:.068,from:'end'},duration:1,ease:'power2.in',scrollTrigger:{trigger:'.cover-page h1',start:'top 7%',end:'bottom top',scrub:.26}});
      gs.to('.proof-window picture,.proof-window video',{scale:1.15,yPercent:5,ease:'none',scrollTrigger:{trigger:cover,start:'top 25%',end:'bottom top',scrub:.46}});
-     gs.to('.proof[data-proof="0"] picture img',{scale:1.055,xPercent:-.45,duration:7.8,yoyo:true,repeat:-1,ease:'sine.inOut',scrollTrigger:{trigger:cover,start:'top bottom',end:'bottom top',toggleActions:'play pause resume pause'}});
-     gs.to('.proof[data-proof="2"] picture img',{scale:1.15,duration:10,yoyo:true,repeat:-1,ease:'sine.inOut',scrollTrigger:{trigger:cover,start:'top bottom',end:'bottom top',toggleActions:'play pause resume pause'}});
+     loops.set(0,gs.to('.proof[data-proof="0"] picture img',{scale:1.055,xPercent:-.45,duration:7.8,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true}));
+     loops.set(2,gs.to('.proof[data-proof="2"] picture img',{scale:1.15,duration:10,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true}));
      gs.to('.wind-actor',{xPercent:-14,yPercent:7,ease:'none',scrollTrigger:{trigger:cover,start:'top 45%',end:'bottom top',scrub:.44}});
      if(window.SplitText){
         words=SplitText.create($('.ink-sentence'),{type:'words'});
@@ -193,11 +211,12 @@
      function pass(trigger){return {trigger,start:'top bottom',end:'bottom top',scrub:.48}}
      gs.fromTo('.hours-object',{rotation:-24,yPercent:14},{rotation:7,yPercent:-8,ease:'none',scrollTrigger:pass('.plate-0')});
      gs.fromTo('.hours-stack span',{yPercent:160},{yPercent:-115,ease:'power1.inOut',scrollTrigger:pass('.plate-0')});
-     gs.to('.sound-needle',{left:'93%',ease:'none',scrollTrigger:pass('.plate-1')});
+     gs.to('.sound-needle',{x:()=>waveform.clientWidth*.73,ease:'none',scrollTrigger:{...pass(waveform),invalidateOnRefresh:true}});
      gs.fromTo('.sprint-print span',{xPercent:i=>-i*9},{xPercent:i=>i*4.5,ease:'none',scrollTrigger:pass('.plate-2')});
      gs.from('.print-strip a',{yPercent:22,opacity:.05,stagger:.08,ease:'power3.out',duration:1,clearProps:'transform,opacity',scrollTrigger:{trigger:'.print-strip',start:'top 96%',once:true}});
      gs.from('.bind-link > svg',{rotation:90,ease:'power3.out',scrollTrigger:{trigger:'.bind-link',start:'top 96%',end:'top 52%',scrub:.36}});
    });
+   playFilm();
  }
  bindMotion();
  new MutationObserver(bindMotion).observe(root,{attributes:true,attributeFilter:['class']});

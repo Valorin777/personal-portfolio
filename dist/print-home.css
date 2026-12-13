@@ -96,7 +96,8 @@
 .plate-1{color:#fff;background:var(--accent)}
 .sound-caption,.sprint-tag{position:absolute;left:6cqw;right:6cqw;top:5cqw;display:flex;justify-content:space-between;font:400 2.8cqw/1 var(--mono);text-transform:uppercase}
 .soundbars{position:absolute;top:17%;left:0;display:flex;width:100%;height:50%;gap:.43cqw;align-items:center}
-.soundbars i{height:var(--h);flex:1;background:#e6eeff;animation:record 2.1s var(--d) ease-in-out infinite alternate}
+.soundbars i{height:var(--h);flex:1;background:#e6eeff;animation:record 2.1s var(--d) ease-in-out infinite alternate paused}
+.plate-1.is-playing .soundbars i{animation-play-state:running}
 @keyframes record{from{transform:scaleY(.5)}to{transform:scaleY(1.08)}}
 .plate-1 strong{position:absolute;bottom:5cqw;left:5cqw;font-size:19.75cqw;letter-spacing:-.049em;line-height:1;font-weight:600}
 .sound-needle{position:absolute;left:20%;top:14%;height:55%;width:.25cqw;background:#cdff78;box-shadow:0 0 0 .15cqw var(--accent)}

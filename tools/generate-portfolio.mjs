@@ -25,7 +25,7 @@ for (const project of order) {
 }
 
 
-const version='11.1';
+const version='11.2';
 const sign = `<svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg>`;
 function head(title, description, base='', url='', poster='', home=false) {
   const fullTitle = title === 'Портфолио' ? 'VALORIN — Валерий Чарыгин' : title + ' — Валерий Чарыгин';

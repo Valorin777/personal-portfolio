@@ -103,22 +103,28 @@
     const shots = [...all('.pr-shot')];
     const visible = [[0,1.57],[1.05,2.2],[1.84,3.65],[3.31,5.51],[4.85,9.15],[8.4,11.18],[10.48,12.8],[12.26,16.88],[16.3,19]];
     let playing = false, resume = false, rolling = false;
+    let seekFrame = 0, pendingTime = 0, resync = false;
     media.muted = true;
 
     function sync(force=false) {
       const t = reel.time();
-      const inShot = t >= 4.85 && t < 9.15;
-      const run = inShot && playing && dialog.open;
+      const inShot = dialog.open && t >= 4.85 && t < 9.15;
+      const run = inShot && playing;
+      if (!inShot) resync = false;
       if (inShot && media.readyState > 0) {
         const local = t - 4.85;
-        if (force || (run && !media.seeking && Math.abs(local-media.currentTime)>.38)) media.currentTime = local;
+        // Avoid restarting a pending decoder seek on every movement of the thumb.
+        if (media.seeking) resync ||= force;
+        else if ((force || run) && Math.abs(local-media.currentTime) > (force ? .02 : .38)) {
+          media.currentTime = local;
+        }
       }
       if (run === rolling) return;
       rolling = run;
       if (run) media.play().catch(()=>{ /* The poster still carries the cut. */ });
       else media.pause();
     }
-    function draw() {
+    function draw(force=false) {
       const t = reel.time();
       for (const [i,elem] of shots.entries()) {
         const hide = t < visible[i][0] || t >= visible[i][1];
@@ -130,7 +136,7 @@
       if (clock.value !== stamp) clock.value = stamp;
       range.value = String(t);
       range.style.setProperty('--played',(100*t/seconds)+'%');
-      sync();
+      sync(force);
     }
     function state(on) {
       if (on && reel.time() >= seconds) seek(0);
@@ -144,16 +150,30 @@
       reel.time(Math.max(0,Math.min(seconds,value)),true);
       if (reel.time() >= seconds) state(false);
       else if (!playing) play.setAttribute('aria-label','Смотреть шоурил');
-      draw();
-      sync(true);
+      draw(true);
     }
     const toggle=()=>state(!playing);
     reel.eventCallback('onUpdate',draw);
     reel.eventCallback('onComplete',()=>state(false));
     media.addEventListener('loadedmetadata',()=>sync(true));
+    media.addEventListener('seeked',()=>{
+      if (!resync) return;
+      resync = false;
+      sync(true);
+    });
     range.addEventListener('pointerdown',()=>{ resume=playing; state(false); });
-    range.addEventListener('input',()=>seek(Number(range.value)));
+    function flushSeek() {
+      if (!seekFrame) return;
+      cancelAnimationFrame(seekFrame);
+      seekFrame = 0;
+      if (dialog.open) seek(pendingTime);
+    }
+    range.addEventListener('input',()=>{
+      pendingTime = Number(range.value);
+      if (!seekFrame) seekFrame = requestAnimationFrame(flushSeek);
+    });
     function finishDrag() {
+      flushSeek();
       if (resume && dialog.open && reel.time()<seconds) state(true);
       resume=false;
     }
@@ -163,7 +183,7 @@
     find('.pr-stage').addEventListener('click',toggle);
     find('.pr-reset').addEventListener('click',()=>{ seek(0);state(true); });
     find('.pr-close').addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('close',()=>{ resume=false; state(false); });
+    dialog.addEventListener('close',()=>{ resume=false; flushSeek(); state(false); });
     dialog.addEventListener('keydown',e=>{
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       e.stopPropagation();

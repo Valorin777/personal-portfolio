@@ -27,6 +27,7 @@ updateMotion();
 
 // A single scroll observer owns the small set of onscreen transforms.
 
+const readProgress = document.querySelector('.read-progress');
 const visibleArt = new Set();
 const viewportMotion = new IntersectionObserver(items => {
   for (const item of items) {
@@ -42,12 +43,22 @@ function updateScroll() {
   frame = undefined;
   const height = innerHeight;
   const range = document.documentElement.scrollHeight - height;
-  root.style.setProperty('--read', range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0);
+  const progress = range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
+  const still = gentle();
+  // Measure every visible plate before changing any style in this frame.
+  const shifts = [];
   for (const node of visibleArt) {
-    const rect = node.getBoundingClientRect();
-    const relative = (rect.top + rect.height / 2 - height / 2) / Math.max(1, height);
-    const shift = gentle() ? 0 : Math.min(15, rect.height * .033) * Math.max(-1, Math.min(1, relative));
-    node.style.setProperty('--drift', shift.toFixed(2) + 'px');
+    let shift = 0;
+    if (!still) {
+      const rect = node.getBoundingClientRect();
+      const relative = (rect.top + rect.height / 2 - height / 2) / Math.max(1, height);
+      shift = Math.min(15, rect.height * .033) * Math.max(-1, Math.min(1, relative));
+    }
+    shifts.push([node, shift.toFixed(2) + 'px']);
+  }
+  if (readProgress) readProgress.style.transform = 'scaleX(' + progress + ')';
+  for (const [node, shift] of shifts) {
+    if (node.style.getPropertyValue('--drift') !== shift) node.style.setProperty('--drift', shift);
   }
 }
 function requestUpdate() {
@@ -89,21 +100,36 @@ if (catalog && filters) {
   const buttons = [...filters.querySelectorAll('[data-filter]')];
   const status = document.querySelector('[data-filter-status]');
   let running = [];
-  function filter(category, animate) {
+  function cancelMoves() {
     running.forEach(animation=>animation.cancel());
     running = [];
-    const old = new Map(animate && !gentle() ? cards.filter(card=>!card.hidden)
+  }
+  document.querySelector('.pa-modes')?.addEventListener('click', event => {
+    if (event.target.closest('[data-layout][aria-pressed="false"]')) cancelMoves();
+  });
+  new MutationObserver(() => {
+    if (gentle()) cancelMoves();
+  }).observe(root,{attributes:true,attributeFilter:['class']});
+  function filter(category, animate) {
+    if (animate && buttons.some(b=>b.dataset.filter===category && b.getAttribute('aria-pressed')==='true')) return;
+    const moving = animate && !gentle() && !!Element.prototype.animate;
+    // Sample the current visual positions before cancelling an interrupted move.
+    const old = new Map(moving ? cards.filter(card=>!card.hidden)
       .map(card=>[card, card.getBoundingClientRect()]) : []);
+    cancelMoves();
     const showing = [];
     cards.forEach(card => {
-      card.hidden = category !== 'all' && card.dataset.category !== category;
+      const hidden = category !== 'all' && card.dataset.category !== category;
+      if (card.hidden !== hidden) card.hidden = hidden;
       if (!card.hidden) showing.push(card);
     });
-    for (const [i,card] of showing.entries()) {
-      if (!animate || gentle()) break;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+    status.textContent = `Показано ${showing.length} из ${cards.length}`;
+    const destinations = moving ? showing.map(card=>card.getBoundingClientRect()) : [];
+    for (const [i,now] of destinations.entries()) {
+      const card = showing[i];
       const previous = old.get(card);
       if (previous) {
-        const now = card.getBoundingClientRect();
         const dx = previous.left-now.left, dy = previous.top-now.top;
         if (dx || dy) running.push(card.animate([
           { transform:`translate(${dx}px,${dy}px)` },{ transform:'translate(0)' }
@@ -114,8 +140,6 @@ if (catalog && filters) {
         }));
       }
     }
-    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === category));
-    status.textContent = `Показано ${showing.length} из ${cards.length}`;
     requestUpdate();
   }
   filters.hidden = false;

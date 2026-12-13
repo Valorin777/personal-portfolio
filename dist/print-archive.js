@@ -32,9 +32,13 @@
   }).observe(root,{attributes:true,attributeFilter:['class']});
 
   let index = false, focus = null;
+  let printMotion, captionMotion, railMotion, totalMotion;
   const visible = () => items.filter(item=>!item.hidden);
   function project(item) {
     if (!index || !wide.matches || !item || item.hidden || item===focus) return;
+    // A rapid hover must leave a complete plate beneath the next wipe.
+    if (printMotion?.playState==='running') printMotion.finish();
+    captionMotion?.cancel();
     const direction = items.indexOf(item) < items.indexOf(focus) ? -1 : 1;
     focus?.classList.remove('pa-current');
     item.classList.add('pa-current');
@@ -46,21 +50,24 @@
     while (screen.childElementCount>1) screen.firstElementChild.remove();
     const previous = screen.lastElementChild;
     screen.append(picture);
-    const run = previous && play(picture, [
+    printMotion = previous && play(picture, [
       { clipPath:direction>0?'inset(100% 0 0)':'inset(0 0 100%)', transform:'scale(1.11)' },
       { clipPath:'inset(0 0 0)', transform:'scale(1)' }
     ], 510,0,'cubic-bezier(.5,0,.12,1)');
     if (previous) {
       // finish and cancel both release the covered node
-      if (run) run.finished.then(()=>previous.remove(),()=>previous.remove());
+      if (printMotion) printMotion.finished.then(()=>previous.remove(),()=>previous.remove());
       else previous.remove();
     }
     get('.pa-caption span').textContent = get('.pa-number',item).textContent;
     const line = get('.pa-caption p');
     line.textContent = get('.pa-sub',item).textContent;
-    play(line,[{opacity:0,transform:'translateY('+direction*14+'px)'},{opacity:1,transform:'none'}],430,40);
+    captionMotion = play(line,[{opacity:0,transform:'translateY('+direction*14+'px)'},{opacity:1,transform:'none'}],430,40);
   }
   function resetProof() {
+    printMotion?.cancel();
+    captionMotion?.cancel();
+    printMotion = captionMotion = null;
     focus?.classList.remove('pa-current');
     focus = null;
     screen.replaceChildren();
@@ -127,22 +134,24 @@
   function mark(animate=false) {
     const button = get('button[aria-pressed="true"]', filters);
     if (!button) return;
-    const from = glider.offsetLeft;
-    const width = glider.offsetWidth;
+    const from = glider.getBoundingClientRect();
+    const target = button.getBoundingClientRect();
     const to = button.offsetLeft;
     const next = button.offsetWidth;
+    railMotion?.cancel();
     glider.style.left = to+'px';
     glider.style.width = next+'px';
-    if (animate && next>0) play(glider,[
-      {transform:'translateX('+(from-to)+'px) scaleX('+width/next+')'},
+    if (animate && next>0) railMotion = play(glider,[
+      {transform:'translateX('+(from.left-target.left)+'px) scaleX('+from.width/next+')'},
       {transform:'none'}
     ],520);
   }
   function recount(animate=false) {
     const value = '('+visible().length+')';
     if (value !== total.textContent) {
+      totalMotion?.cancel();
       total.textContent = value;
-      if (animate) play(total,[{transform:'translateY(.42em)',opacity:0},{transform:'none',opacity:1}],500);
+      if (animate) totalMotion = play(total,[{transform:'translateY(.42em)',opacity:0},{transform:'none',opacity:1}],500);
     }
     mark(animate);
     if(index && (!focus || focus.hidden)) resetProof();

@@ -10,15 +10,20 @@
   const captions = [...page.querySelectorAll('.bio-caption a')];
   const entries = [...page.querySelectorAll('.bio-project')];
   const counter = page.querySelector('.bio-count');
-  let current = 0, folio = -1, intro, changes, scrollContext;
+  let current = 0, pending = 0, intro, changes, scrollContext;
   const animate = () => !!gsap && !paused();
 
-  function select(index) {
-    const next = (index + photos.length) % photos.length;
+  function select(step) {
+    // Keep rapid clicks responsive without snapping through unfinished wipes.
+    if (changes) {
+      pending = (pending + step) % photos.length;
+      changes.timeScale(2.4);
+      return;
+    }
+    const next = (current + step + photos.length) % photos.length;
     if (next === current) return;
     intro?.progress(1);
-    changes?.progress(1);
-    const previous = photos[current], target = photos[next], forward = index > current;
+    const previous = photos[current], target = photos[next], forward = step > 0;
     captions[current].hidden = true;
     captions[next].hidden = target.hidden = false;
     current = next;
@@ -31,6 +36,12 @@
       previous.hidden = true;
       previous.removeAttribute('inert');
       gsap.set([previous,target,captions[next]], {clearProps: 'transform,clipPath,zIndex,opacity'});
+      changes = null;
+      if (pending) {
+        const skip = pending;
+        pending = 0;
+        select(skip);
+      }
     }});
     changes.to(previous, {xPercent: forward ? -16 : 16, duration:.84}, 0)
       .fromTo(target,{clipPath:forward?'inset(0 0 0 100%)':'inset(0 100% 0 0)', scale:1.16},
@@ -44,12 +55,12 @@
     film.parentElement.addEventListener('pointerenter', warm, {once:true});
     film.parentElement.addEventListener('focusin', warm, {once:true});
     const [back,next] = controls.querySelectorAll('button');
-    back.addEventListener('click',()=>select(current-1));
-    next.addEventListener('click',()=>select(current+1));
+    back.addEventListener('click',()=>select(-1));
+    next.addEventListener('click',()=>select(1));
     controls.addEventListener('keydown',e=>{
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      select(current + (e.key === 'ArrowLeft' ? -1 : 1));
+      if (!e.repeat) select(e.key === 'ArrowLeft' ? -1 : 1);
     });
     let start = null, swiped = false;
     film.addEventListener('pointerdown', e => {
@@ -63,7 +74,7 @@
       start = null;
       if (Math.abs(delta) < Math.max(42,1.3*vertical)) return;
       swiped = true;
-      select(current + (delta<0 ? 1 : -1));
+      select(delta<0 ? 1 : -1);
     });
     film.addEventListener('click',e=>{ if (swiped && e.detail) e.preventDefault(); swiped = false; },true);
     if (animate() && scrollY < 60 && !location.hash) {
@@ -73,23 +84,45 @@
         .from(photos[0],{scale:1.24,duration:1.45,clearProps:'transform'},0)
         .from(page.querySelectorAll('.bio-statement, .bio-links, .bio-caption'),{opacity:0,y:18,duration:.67,stagger:.07,clearProps:'transform,opacity'},.22);
     }
-    // A folio turns only when the reader reaches the next entry.
-    let queued = false;
+  }
+
+  if (counter && entries.length) {
+    const digits = counter.querySelector('.bio-digits');
+    const desktop = matchMedia('(min-width: 761px) and (min-height: 530px)');
+    let thresholds = [], folio = -1;
     function setFolio() {
-      queued = false;
-      let nearest = 0;
-      for (let i=1;i<entries.length;i++) if (entries[i].getBoundingClientRect().top < innerHeight*.42) nearest = i;
+      const position = scrollY;
+      let nearest = thresholds.length;
+      while (nearest && position <= thresholds[nearest - 1]) nearest--;
       if (nearest === folio) return;
       folio = nearest;
-      counter.style.setProperty('--folio',(-100*folio)+'%');
+      digits.style.transform = 'translateY('+(-100*folio)+'%)';
     }
-    function renderFolio() {
-      if (!queued) { queued = true; requestAnimationFrame(setFolio); }
+    // Read the article layout on resize only. Scrolling just compares offsets.
+    function measure() {
+      if (!desktop.matches) return;
+      const offset = scrollY - innerHeight * .42;
+      thresholds = entries.slice(1).map(entry => entry.getBoundingClientRect().top + offset);
+      setFolio();
     }
-    counter.classList.add('ready');
-    renderFolio();
-    addEventListener('scroll',renderFolio,{passive:true});
-    addEventListener('resize',renderFolio);
+    const observer = new ResizeObserver(measure);
+    function mountCounter() {
+      if (!desktop.matches) {
+        removeEventListener('scroll',setFolio);
+        observer.disconnect();
+        counter.classList.remove('ready');
+        return;
+      }
+      measure();
+      counter.classList.add('ready');
+      observer.observe(page);
+      entries.forEach(entry => observer.observe(entry));
+      addEventListener('scroll',setFolio,{passive:true});
+    }
+    desktop.addEventListener('change',mountCounter);
+    addEventListener('resize',measure);
+    addEventListener('pageshow',measure);
+    mountCounter();
   }
 
   let running;

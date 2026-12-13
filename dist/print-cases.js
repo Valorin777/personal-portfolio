@@ -28,6 +28,7 @@
   // Keep the outgoing image in the foreground while the new frame slides underneath.
   let previous, cut;
   function clearPrevious() {
+    if (cut) cut.onfinish = null;
     cut?.cancel();
     previous?.remove();
     cut = previous = null;
@@ -55,6 +56,9 @@
     ], {duration:595, easing:'cubic-bezier(.72,0,.2,1)', fill:'both'});
     cut.onfinish = clearPrevious;
   }, true);
+  one('.pc-controls').addEventListener('keydown', event => {
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)) clearPrevious();
+  });
 
   const anchor = () => {
     const match = /^#study-([0-2])$/.exec(location.hash);
@@ -67,23 +71,28 @@
 
   const links = all('.pc-nav a');
   const sections = links.map(link => one(link.hash));
-  let scheduled = false;
+  let scheduled = false, currentSection = -1;
   function updateIndex() {
     scheduled = false;
     const line = innerHeight*.38;
     let active = 0;
-    sections.forEach((section,i) => { if (section.getBoundingClientRect().top <= line) active = i; });
-    links.forEach((link,i) => {
-      if (i===active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+    for (let i=1;i<sections.length;i++) {
+      if (sections[i].getBoundingClientRect().top > line) break;
+      active=i;
+    }
+    if (currentSection===active) return;
+    links[currentSection]?.removeAttribute('aria-current');
+    links[active].setAttribute('aria-current','location');
+    currentSection=active;
   }
-  addEventListener('scroll', () => {
+  function scheduleIndex() {
     if (scheduled || innerWidth <= 760) return;
     scheduled = true;
     requestAnimationFrame(updateIndex);
-  }, {passive:true});
-  updateIndex();
+  }
+  addEventListener('scroll', scheduleIndex, {passive:true});
+  addEventListener('resize', scheduleIndex);
+  scheduleIndex();
 
   const gs = window.gsap, scroll = window.ScrollTrigger;
   if (!gs || !scroll) return;

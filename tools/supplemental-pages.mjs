@@ -47,7 +47,7 @@ export function supplementalPages({head,header,footer,n,contact,escapeHtml,exter
   <section id="practice" class="bio-practice" aria-labelledby="practice-title">
     <div class="bio-spine">
       <h2 id="practice-title">Практика</h2>
-      <div class="bio-count" aria-hidden="true"><span>0</span><div>${practices.map((_,i)=>`<span>${i+1}</span>`).join('')}</div></div>
+      <div class="bio-count" aria-hidden="true"><span>0</span><div class="bio-viewport"><div class="bio-digits">${practices.map((_,i)=>`<span>${i+1}</span>`).join('')}</div></div></div>
     </div>
     <div class="bio-projects">${practices.map(([topic,copy,stack,slug,project,role], i)=>`
       <article class="bio-project">

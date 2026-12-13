@@ -88,8 +88,9 @@
   display: none; color: var(--accent); margin: .15em 0 0 -.03em;
   letter-spacing: -.07em; font-variant-numeric: lining-nums tabular-nums;
 }
-.bio-count div { height: .93em; overflow: hidden; padding-right: .11em }
-.bio-count span { display: block; transition: transform .75s var(--ease); transform: translateY(var(--folio,0)) }
+.bio-viewport { height: .93em; overflow: hidden; padding-right: .11em }
+.bio-count span { display: block; height: .93em }
+.bio-digits { height: .93em; transition: transform .4s var(--ease) }
 .bio-project { display: grid; justify-items: start; padding-bottom: clamp(38px,5vw,90px) }
 .bio-project+.bio-project { padding-top: clamp(25px,2.5vw,60px); border-top: 1px solid var(--hair) }
 .bio-project:last-child { padding-bottom: 0 }
