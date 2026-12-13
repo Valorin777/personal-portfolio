@@ -19,7 +19,7 @@
   display:inline-block; transform-origin:30% 82%;
 }
 :is(.work,.case,.about-page,.credits-page) main .ch-word + .ch-word { margin-left:.03em }
-:is(.work,.case,.about-page,.credits-page) main h1 { font-weight:800; letter-spacing:-.072em }
+:is(.work,.case,.about-page,.credits-page) main h1 { font-weight:800; letter-spacing:-.052em }
 :is(.work,.case,.about-page,.credits-page) main .ch-line { position:relative }
 :is(.work,.case,.about-page,.credits-page) main .ch-line::after {
   content:""; position:absolute; inset:-1px 0 auto; height:1px;
@@ -141,7 +141,7 @@
   .work .ch-index .tile-link::after { width:13px; height:13px }
   .work .ch-index .tile-meta .meta { font-size:.58rem }
   .work .tile-meta { padding:15px 0 19px }
-  .work .work-lead h1 { font-size:clamp(34px,12.4vw,78px) }
+  .work .work-lead h1 { font-size:clamp(33px,11.9vw,78px) }
   .work .ch-orbit { opacity:.63 }
 }
 
@@ -308,3 +308,6 @@
     animation-timing-function:cubic-bezier(.68,.08,.2,.99);
   }
 }
+
+.about-page .section .large-copy{letter-spacing:-.038em}
+:is(.about-page,.credits-page,.case,.work) :is(.case-row h2,.tile-meta h2,.section h2,.study-head h2){letter-spacing:-.05em}

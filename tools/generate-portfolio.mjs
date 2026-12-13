@@ -40,14 +40,15 @@ ${poster ? `<meta property="og:image" content="${site}assets/${esc(poster)}">` :
 <link rel="preload" href="${base}assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="${base}portfolio.css?v=9.0">
 <link rel="stylesheet" href="${base}project-motion.css?v=9.0">
-<link rel="stylesheet" href="${base}orbit.css?v=9.1">
+<link rel="stylesheet" href="${base}orbit.css?v=9.2">
 <script defer src="${base}portfolio.js?v=9.0"></script>
 ${home ? `<link rel="preload" as="image" href="assets/deep-space.jpg">
 <script defer src="gsap.min.js"></script>
 <script defer src="journey.js?v=9.1"></script>
+<script defer src="orbit-world.js?v=9.2"></script>
 <script defer src="space-sound.js?v=9.0"></script>
 <script type="module" src="portfolio-object.js?v=9.0"></script>
-<script type="module" src="particle-lab.js?v=9.0"></script>` : `<link rel="stylesheet" href="${base}chapter.css?v=9.0">
+<script type="module" src="particle-lab.js?v=9.0"></script>` : `<link rel="stylesheet" href="${base}chapter.css?v=9.2">
 <script defer src="${base}chapter.js?v=9.0"></script>`}
 </head>`;
 }

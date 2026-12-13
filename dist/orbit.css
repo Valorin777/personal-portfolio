@@ -137,7 +137,7 @@
 .seq-info{position:absolute;z-index:2;bottom:23%;left:max(var(--space),(100% - 1720px)/2);width:min(70vw,1200px)}
 .seq-info .meta{gap:20px;letter-spacing:.105em;color:#e5e9f1;text-shadow:0 2px 8px #0006}
 .seq-info .meta span{color:var(--project)}
-.seq-info h3{margin:clamp(15px,3svh,42px) 0 clamp(20px,3.8svh,54px) -.05em;letter-spacing:-.077em;font-size:min(9vw,15svh,194px);font-weight:700;line-height:.98;text-shadow:0 6px 70px #0003}
+.seq-info h3{margin:clamp(15px,3svh,42px) 0 clamp(20px,3.8svh,54px) -.05em;letter-spacing:-.055em;font-size:min(9vw,15svh,194px);font-weight:700;line-height:.98;text-shadow:0 6px 70px #0003}
 .seq-info em{display:block;color:#e4ebf6;font-weight:400;font-size:.81em;line-height:1;font-style:normal;letter-spacing:-.065em}
 .seq-info p{max-width:min(410px,36vw);font-size:clamp(16px,1.35vw,25px);line-height:1.43;letter-spacing:-.02em;text-wrap:pretty;color:#e1e6ee}
 .sequence-cta{margin-top:clamp(20px,4.2svh,66px);border-bottom:1px solid #fff9;padding-bottom:7px;gap:28px}
@@ -164,11 +164,14 @@
 [data-film=okoshko] .art .art-image{object-fit:contain;width:90%;height:auto;inset:6% 5% auto}
 [data-film=one-zaabeel] .over-shot{clip-path:inset(0 0 0 calc(100% - var(--phase,0)*91%));object-position:66% 45%}
 [data-film=orbit] .seq-image{background:url(assets/deep-space.jpg) center/cover}
-[data-film=orbit] .main-shot{inset:50% auto auto 70%;width:min(49vw,78svh);height:auto;transform:translate(-50%,-52.5%) rotate(calc(var(--phase,0)*25deg));clip-path:circle(38% at 50% 52.5%)}
+#kepler,.seq-image .orb-backup{position:absolute;inset:50% auto auto 70%;width:min(52vw,82svh);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;transition:opacity .6s var(--ease)}
+#kepler.ready{opacity:1}
+.seq-image .orb-backup{opacity:1;width:min(34vw,58svh);height:min(40vw,70svh);object-fit:cover;border-radius:10px}
+#kepler.ready+.orb-backup{opacity:0}
 [data-film=last-wind] .over-shot{inset:auto 5% -5% auto;height:92%;width:45%;object-fit:contain;object-position:center bottom;transform:translateX(calc(var(--tilt,0px) - var(--phase,0)*8vw)) scale(calc(1 + .1*var(--phase,0)))}
 [data-film=last-wind] h3{text-transform:uppercase;max-width:5ch;letter-spacing:-.067em}
 .ribbon-cut{position:relative;overflow:hidden;border-block:1px solid #dfeeff44;color:#eaf1fa;isolation:isolate}
-.ticker{display:flex;width:max-content;will-change:transform;animation:sailing 35s linear infinite;padding:2vw 0 2.8vw;font-size:clamp(58px,7vw,166px);line-height:1;font-weight:700;letter-spacing:-.075em;transition:color .4s}
+.ticker{display:flex;width:max-content;will-change:transform;animation:sailing 35s linear infinite;padding:2vw 0 2.8vw;font-size:clamp(58px,7vw,166px);line-height:1;font-weight:700;letter-spacing:-.058em;transition:color .4s}
 .ticker:hover{animation-play-state:paused;color:var(--accent)}
 .ticker span{display:inline-flex;align-items:baseline;gap:.22em;padding-inline:.35em}
 .ticker em{font-weight:400;font-style:normal;color:var(--accent)}
@@ -176,7 +179,7 @@
 .ticker:hover svg{transform:rotate(45deg)}
 @keyframes sailing{to{transform:translateX(-50%)}}
 .lab{display:grid;grid-template-columns:45% 55%;align-items:center;padding:clamp(100px,12vw,250px) 0;isolation:isolate}
-.lab-copy h2{font-size:clamp(69px,7.2vw,165px);font-weight:700;letter-spacing:-.08em;line-height:.95;margin:3vw 0 3vw -.065em}
+.lab-copy h2{font-size:clamp(69px,7.2vw,165px);font-weight:700;letter-spacing:-.056em;line-height:.95;margin:3vw 0 3vw -.065em}
 .lab-copy p:not(.pilot){max-width:465px;color:#a6b0c2;font-size:clamp(16px,1.26vw,25px);line-height:1.45;letter-spacing:-.017em}
 .lab-copy p.lab-story{font-size:clamp(23px,2.1vw,42px);line-height:1.23;color:#f5f8ff;letter-spacing:-.046em;max-width:min(35vw,730px);margin-bottom:25px}
 .lab-copy .text-arrow{margin-top:35px;font-size:16px}
@@ -188,7 +191,7 @@
 .transmission{position:relative;min-height:84svh;background:linear-gradient(#04060b,transparent 46%),url(assets/deep-space.jpg) center/cover;display:grid;align-items:center;isolation:isolate;overflow:clip;text-align:center;padding:120px 0 215px}
 .transmission>.shell{width:100%}
 .transmission .pilot,.signal-line,.transmission h2 a{display:flex;justify-content:center;align-items:center}
-.transmission h2{font-size:clamp(72px,12vw,305px);letter-spacing:-.085em;line-height:1.12;margin:24px 0 40px}
+.transmission h2{font-size:clamp(72px,12vw,305px);letter-spacing:-.052em;word-spacing:.028em;line-height:1.12;margin:24px 0 40px}
 .transmission h2 svg{width:.81em;height:.81em;margin-left:.16em;transition:transform .62s var(--ease)}
 .transmission h2 a:hover svg{transform:rotate(45deg);color:var(--accent)}
 .signal-line{gap:14px;font-size:clamp(20px,2vw,44px);letter-spacing:-.035em;color:#b9daef}
@@ -221,7 +224,7 @@
  [data-film=okoshko] .art{width:92%;right:4%;top:32%}
  [data-film=last-wind] .over-shot{height:73%;width:74%;bottom:12%}
  [data-film=last-wind] h3{max-width:none}
- [data-film=orbit] .main-shot{width:min(80vw,47svh);left:50%;top:34%}
+ #kepler{width:min(87vw,49svh);left:50%;top:34%}.seq-image .orb-backup{width:min(61vw,38svh);height:min(71vw,44svh);left:50%;top:32%}
  .ticker{padding-block:28px 34px}.lab{grid-template-columns:100%;padding:98px 0}
  .lab-copy h2{margin:25px 0 35px;font-size:clamp(59px,14vw,100px)}
  .lab-copy p.lab-story{max-width:480px}

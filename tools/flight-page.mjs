@@ -25,6 +25,7 @@ export function flight({head,header,footer,selected,bySlug,kit,esc,see,arrow,dow
  const preload=(file,alt,pre=false,cl='')=>`<img class="${cl}" src="assets/${file}" alt="${esc(alt)}" loading="${pre?'eager':'lazy'}" decoding="async" draggable="false">`;
  function cover(p,i){
    const [file,second]=visual[p.slug];
+   if(p.slug==='orbit')return '<canvas id="kepler" aria-hidden="true"></canvas>'+preload(file,'Экран проекта ORBIT',false,'orb-backup');
    if(p.slug==='okoshko') return kit(p,esc,'').surface();
    const main=preload(i===0?'gt3rs-floor.webp':file,p.name,i===0,'main-shot');
    if(p.slug==='rusjet')return `${main}<video muted loop playsinline preload="none" poster="assets/${second}" src="assets/v5/rusjet-taxi.mp4" aria-hidden="true"></video>`;
