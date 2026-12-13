@@ -18,7 +18,8 @@ const preview=read('dist/previews/faithoverfear/index.html');
 assert(preview.includes('заказчик не продлил сервер'));
 assert(preview.includes('Частичный') || preview.includes('частичная'));
 assert(!/<script|<form|<input|fetch\(/i.test(preview));
-assert(read('dist/work.html').includes('href="previews/faithoverfear/index.html"'));
+assert(read('dist/work.html').includes('href="projects/faithoverfear.html"'));
+assert(read('dist/projects/faithoverfear.html').includes('href="../previews/faithoverfear/index.html"'));
 console.log('Faith archive privacy, disclosure and catalog-link checks passed.');
 
 const hse=JSON.parse(read('project-data.json')).find(p=>p.slug==='hse-coffee');

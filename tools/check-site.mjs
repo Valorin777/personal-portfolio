@@ -28,23 +28,22 @@ for(const file of files){
 }
 const data=JSON.parse(readFileSync('project-data.json','utf8'));const catalog=readFileSync(resolve(root,'work.html'),'utf8');
 const homepage=readFileSync(resolve(root,'index.html'),'utf8');
-const stageFrames=[...homepage.matchAll(/data-theater-frame="([^"]+)"/g)].map(match=>match[1]);
-const stageCases=[...homepage.matchAll(/data-theater-case="([^"]+)"[^>]*>[\s\S]*?data-theater-link href="projects\/([^"]+)\.html"/g)];
-const stageSlugs=new Set(stageFrames);
-if(stageFrames.length!==data.length||stageSlugs.size!==data.length||data.some(project=>!stageSlugs.has(project.slug)))errors.push('Homepage carousel must include every project once');
-if(stageCases.length!==stageFrames.length||stageCases.some((match,i)=>match[1]!==stageFrames[i]||match[2]!==stageFrames[i]))errors.push('Homepage carousel captions and case links must match the frame order');
-// The horizontal navigator does not count as a vertical scene.
-const reelScenes=[...homepage.matchAll(/<article class="flight-beat[^"]*" data-flight="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-if(reelScenes.length!==stageFrames.length||reelScenes.some((match,i)=>match[1]!==stageFrames[i]))errors.push('Vertical reel must include all projects once in carousel order');
-const reelMotion=readFileSync(resolve(root,'flight.js'),'utf8');
-for(const [,slug,scene] of reelScenes){
- const layers=[...scene.matchAll(/data-flight-layer="(main|near|far|detail)"/g)].map(match=>match[1]);
- if(layers.length<2||!layers.includes('main')||new Set(layers).size!==layers.length)errors.push(`Vertical reel case ${slug}: requires unique motion layers`);
- if(!scene.includes(`data-flight-link href="projects/${slug}.html"`)||!scene.includes('class="flight-provenance"'))errors.push(`Vertical reel case ${slug}: missing case link or art provenance`);
- if(!reelMotion.includes(`'${slug}':`))errors.push(`Vertical reel case ${slug}: missing authored motion path`);
+const catalogSlugs = [...catalog.matchAll(/data-card="([^"]+)"/g)].map(match=>match[1]);
+if (catalogSlugs.length!==data.length || new Set(catalogSlugs).size!==data.length || data.some(p=>!catalogSlugs.includes(p.slug))) {
+ errors.push('Catalog must link to every case exactly once');
 }
-const cards=[...catalog.matchAll(/<article\b[^>]*class="catalog-card(?: reveal)?"[^>]*data-category="([^"]+)"/g)];
-if(cards.length!==data.length)errors.push(`Expected ${data.length} project cards; found ${cards.length}`);
+for (const project of data) {
+ const file = resolve(root, `projects/${project.slug}.html`);
+ if (!existsSync(file)) continue;
+ const page = readFileSync(file, 'utf8');
+ const stepTargets = [...page.matchAll(/data-step="\d+"[^>]+aria-controls="([^"]+)"/g)].map(match=>match[1]);
+ const figures = [...page.matchAll(/id="(study-\d+)"[^>]+data-frame="\d+"/g)].map(match=>match[1]);
+ if (stepTargets.length!==3 || figures.length!==3 || stepTargets.some((target,i)=>target!==figures[i])) errors.push(`Case ${project.slug}: unmatched scenario step controls`);
+ if (project.demo && !page.includes(`href="${project.demo}"`)) errors.push(`Case ${project.slug}: demo link missing`);
+}
+if (!homepage.includes('href="projects/porsche-911-gt3-rs.html"') || !catalog.includes('href="projects/porsche-911-gt3-rs.html"')) {
+ errors.push('The Porsche case must be reachable from the homepage and catalog');
+}
 const previewCount=files.filter(file=>relative(root,file).startsWith('previews/')).length;
 if(files.length!==data.length+5+previewCount)errors.push(`Expected ${data.length+5+previewCount} HTML pages; found ${files.length}`);
 for(const project of data)if(!existsSync(resolve(root,`projects/${project.slug}.html`)))errors.push(`Missing case ${project.slug}`);

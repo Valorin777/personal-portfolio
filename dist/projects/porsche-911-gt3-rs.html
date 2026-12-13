@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111310">
+<title>Porsche 911 GT3 RS — Валерий Чарыгин</title>
+<meta name="description" content="Интерактивная презентация Porsche 911 GT3 RS. Камера проходит от студии к антикрылу, тормозам и кузову. Машину можно повернуть, разобрать и раскрутить двигатель.">
+<link rel="canonical" href="https://valorininfo.online/projects/porsche-911-gt3-rs.html">
+<meta property="og:title" content="Porsche 911 GT3 RS — Валерий Чарыгин">
+<meta property="og:description" content="Интерактивная презентация Porsche 911 GT3 RS. Камера проходит от студии к антикрылу, тормозам и кузову. Машину можно повернуть, разобрать и раскрутить двигатель.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://valorininfo.online/assets/gt3rs-track.webp">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../portfolio.css?v=8">
+<script defer src="../portfolio.js?v=8"></script>
+
+</head>
+<body class="case" id="top" style="--case-accent:#c7d4cb">
+<a class="skip" href="#main-content">К содержанию</a>
+<div class="read-progress" aria-hidden="true"></div>
+<header class="site-head shell">
+  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 26 26" width="26" height="26" fill="none" aria-hidden="true"><path d="M2 5h4l7 16h-4L2 5Zm17 0h5l-8 16-2-5 5-11Z" fill="currentColor"/><circle cx="13" cy="7" r="2" fill="currentColor"/></svg><span>VALORIN</span></a>
+  <nav class="head-links" aria-label="Главная навигация">
+    <a href="../work.html">Проекты</a>
+    <a href="../about.html">Обо мне</a>
+    <a class="head-contact" href="../index.html#contact">Контакт <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+</header>
+<main id="main-content">
+  <section class="shell case-lead">
+    <div class="case-breadcrumb"><a href="../work.html">Все проекты</a><p class="meta">3D / WebGL</p></div>
+    <div class="case-heading"><h1>Porsche 911 GT3 RS</h1><p>Интерактивная презентация Porsche 911 GT3 RS. Камера проходит от студии к антикрылу, тормозам и кузову. Машину можно повернуть, разобрать и раскрутить двигатель.</p></div>
+    <div class="case-actions">
+      <a class="pill primary" href="https://valorin777.github.io/gt3rs/?v=7" target="_blank" rel="noopener noreferrer"><span>Запустить 3D-студию</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="text-arrow" href="#case-story">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
+    </div>
+    <figure class="case-art" data-hero-image><div class="art" data-art="porsche-911-gt3-rs" data-art-type="illustration" style="--art-accent:#c7d4cb;--art-ink:#131918"><img class="art-image " src="../assets/gt3rs-track.webp" alt="Белый Porsche 911 GT3 RS с чёрным антикрылом на трассе" loading="eager" decoding="async" draggable="false"><span class="art-title porsche-title" aria-hidden="true">GT3 RS</span></div><figcaption>Иллюстрация для гоночной главы сайта.</figcaption></figure>
+  </section>
+  <div class="paper case-paper" id="case-story">
+    <div class="shell case-information">
+      <section class="case-row" aria-labelledby="task-title">
+        <h2 id="task-title">Задача</h2><div class="case-prose"><p>Показать, как устроена машина, в одной непрерывной 3D-сцене. Соединить свободное вращение, пролёты между деталями и управление отдельными узлами.</p></div>
+      </section>
+      <section class="case-row" aria-labelledby="build-title">
+        <h2 id="build-title">Как устроено</h2><div class="case-prose"><p>Разбитая на детали модель от Black Snow загружается из сжатого GLB. Three.js ведёт камеру вдоль кузова при прокрутке. Раздельные материалы задают отражения краски, стекла, карбона и металла.</p><p>Локальные тени просчитаны по геометрии. Разрешение канваса подстраивается под нагрузку при движении камеры. Для тахометра Web Audio API смешивает записи двигателя GT3 RS предыдущего поколения 991 по оборотам.</p><ul class="tags" aria-label="Технологии"><li>Three.js</li><li>GLSL</li><li>GSAP</li><li>Web Audio API</li><li>WebGL</li></ul></div>
+      </section>
+    </div>
+    <section class="study-block" aria-labelledby="scenario-title" data-study style="--art-accent:#c7d4cb;--art-ink:#131918">
+  <div class="shell study-head"><h2 id="scenario-title">Три ракурса</h2><p class="meta">Просмотр кадров</p></div>
+  <div class="shell study-layout">
+    <div class="study-controls" data-study-controls hidden>
+      <div class="study-buttons" role="group" aria-label="Выбрать шаг">
+        <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span>1</span>Студия<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span>2</span>Профиль<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span>3</span>Корма<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="study-scenes"><figure id="study-0" class="study-frame" data-frame="0">
+      <div class="study-media art" data-art="porsche-911-gt3-rs" data-shot="0"><img class="art-image study-image" src="../assets/gt3rs-studio.webp" alt="Белый Porsche в тёмной студии" loading="eager" decoding="async" draggable="false"></div>
+      <figcaption><strong>Студия</strong><span>Открывающий ракурс задаёт масштаб модели.</span></figcaption>
+    </figure><figure id="study-1" class="study-frame" data-frame="1">
+      <div class="study-media art" data-art="porsche-911-gt3-rs" data-shot="1"><img class="art-image study-image" src="../assets/gt3rs-profile.webp" alt="Профиль белого Porsche" loading="lazy" decoding="async" draggable="false"></div>
+      <figcaption><strong>Профиль</strong><span>Сбоку хорошо видны воздухозаборники, арки и положение колёс.</span></figcaption>
+    </figure><figure id="study-2" class="study-frame" data-frame="2">
+      <div class="study-media art" data-art="porsche-911-gt3-rs" data-shot="2"><img class="art-image study-image" src="../assets/gt3rs-rear.webp" alt="Антикрыло и задняя часть Porsche" loading="lazy" decoding="async" draggable="false"></div>
+      <figcaption><strong>Корма</strong><span>Сзади над кузовом вынесено антикрыло с подвижной створкой.</span></figcaption>
+    </figure></div>
+  </div>
+</section>
+    <div class="shell case-information">
+      <section class="case-row features" aria-labelledby="features-title">
+        <h2 id="features-title">Возможности</h2>
+        <div class="feature-notes"><article data-reveal><h3>Вращение на 360°</h3><p>Четыре готовых ракурса и свободное вращение перетаскиванием.</p></article><article data-reveal><h3>Воздух и антикрыло</h3><p>Скорость потока меняется ползунком. В режиме DRS поворачивается створка антикрыла.</p></article><article data-reveal><h3>Разборка кузова</h3><p>Колесо снимается, открывая ступицу и тормозной диск. На следующем экране кузов можно разложить по панелям.</p></article><article data-reveal><h3>Двигатель и старт</h3><p>Педаль управляет оборотами и звуком. Стартовый светофор измеряет реакцию, а карта показывает проход по Нюрбургрингу.</p></article></div>
+      </section>
+      <section class="case-row status" aria-labelledby="status-title">
+        <h2 id="status-title">Статус</h2><div class="case-prose"><p>Опубликован на GitHub Pages как независимый демонстрационный проект о Porsche 911 GT3 RS (992). Модель и аудиозаписи атрибутированы в самой демонстрации.</p></div>
+      </section>
+    </div>
+  </div>
+  <a class="next-work shell" href="okoshko.html" aria-label="Следующий проект: Окошко">
+    <div><p class="meta">Следующий проект</p><strong>Окошко</strong></div><span class="next-arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+</main>
+<footer class="site-end paper"><div class="shell footer-row">
+  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 26 26" width="26" height="26" fill="none" aria-hidden="true"><path d="M2 5h4l7 16h-4L2 5Zm17 0h5l-8 16-2-5 5-11Z" fill="currentColor"/><circle cx="13" cy="7" r="2" fill="currentColor"/></svg><span>VALORIN</span></a>
+  <a href="../credits.html">Материалы и авторство</a>
+  <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
+  <a href="#top">Наверх</a>
+</div></footer></body></html>
