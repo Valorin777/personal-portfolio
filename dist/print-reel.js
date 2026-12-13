@@ -15,8 +15,8 @@
   const shot = (name, body) => '<div class="pr-shot pr-'+name+'">'+body+'</div>';
   const title = type('VALORIN');
   const chapters = [
-    [0, 'Valorin'], [1.05, 'Porsche 911 GT3 RS'], [4.85, 'RusJet'],
-    [8.40, 'One Za’abeel'], [12.26, 'Last Wind'], [16.3, 'Valorin']
+    [0, 'Valorin'], [1.21, 'Porsche 911 GT3 RS'], [5.17, 'RusJet'],
+    [8.77, 'One Za’abeel'], [12.52, 'Last Wind'], [16.59, 'Valorin']
   ];
   const markup = () => `
     <div class="pr-stage" aria-hidden="true">

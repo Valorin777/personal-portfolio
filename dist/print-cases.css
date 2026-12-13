@@ -13,7 +13,7 @@
 .pc-main :is(section,.pc-overview) {scroll-margin-top:clamp(22px,6vh,80px)}
 .pc-main :is(h1,h2,h3) {
   font:700 clamp(38px,5.6vw,112px)/.93 "Helvetica Neue",Helvetica,Arial,sans-serif;
-  letter-spacing:-.071em;
+  letter-spacing:-.045em;
   overflow-wrap:anywhere;
   text-wrap:balance;
 }
@@ -84,7 +84,7 @@
 .pc-nav a:is(:hover,[aria-current])::before {transform:scaleX(1)}
 .pc-story {grid-column:4/-1}
 .pc-intro {
-  font-size:clamp(29px,3.8vw,77px);line-height:1.05;letter-spacing:-.055em;font-weight:500;
+  font-size:clamp(29px,3.8vw,77px);line-height:1.05;letter-spacing:-.036em;font-weight:500;
   margin-bottom:clamp(44px,6vw,110px);text-wrap:pretty;
 }
 .pc-essay,.pc-detail,.pc-status,.pc-next {position:relative;--pc-width:1}
@@ -95,7 +95,7 @@
 .pc-essay {padding-top:clamp(16px,2vw,40px);display:grid;grid-template-columns:1fr 1.94fr;gap:var(--pc-gutter)}
 .pc-essay+.pc-essay {margin-top:clamp(32px,4vw,74px)}
 .pc-essay h2,.pc-detail h3 {
-  font-size:clamp(24px,2.55vw,52px);line-height:1;letter-spacing:-.055em;
+  font-size:clamp(24px,2.55vw,52px);line-height:1;letter-spacing:-.036em;
 }
 .pc-copy p,.pc-detail p {font-size:clamp(17px,1.45vw,27px);line-height:1.37;letter-spacing:-.024em;text-wrap:pretty;overflow-wrap:anywhere}
 .pc-copy p+p {margin-top:.85em}
@@ -170,7 +170,7 @@
   display:grid; align-items:center;grid-template-columns:1fr 2.4fr .32fr;
   gap:3vw;padding-block:clamp(16px,2vw,50px) clamp(36px,6vw,125px);
 }
-.pc-next-line strong {font-size:clamp(35px,6vw,124px);letter-spacing:-.07em;line-height:.98;overflow-wrap:anywhere;text-wrap:balance}
+.pc-next-line strong {font-size:clamp(35px,6vw,124px);letter-spacing:-.043em;line-height:.98;overflow-wrap:anywhere;text-wrap:balance}
 .pc-next-line>svg {width:100%;height:auto;transition:transform .6s var(--pc-ease)}
 .pc-next-art {aspect-ratio:1.78}
 .pc-next-art .art {transition:transform .95s var(--pc-ease)}

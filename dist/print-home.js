@@ -113,6 +113,46 @@
    } else resetGrip();
  });
 
+ // Letter pairs with overlapping bounds share an axis. Normalising the new
+ // widths keeps both outside edges locked to the grid throughout the gesture.
+ const logo=$('.mast-logo'), groups=all('.mast-band');
+ const edges=[0,172.5,344,440.5,473,569];
+ const pen={x:280,strength:0};
+ function setWidth(){
+   const factors=groups.map((_,i)=>{
+     const mid=(edges[i+1]+edges[i])*.5;
+     return 1+pen.strength*Math.exp(-(((pen.x-mid)/78)**2));
+   });
+   const span=factors.reduce((total,k,i)=>total+(edges[i+1]-edges[i])*k,0);
+   let pos=0;
+   groups.forEach((g,i)=>{
+     const s=factors[i]*569/span;
+     g.setAttribute('transform','matrix('+s+' 0 0 1 '+(pos-edges[i]*s)+' 0)');
+     pos+=s*(edges[i+1]-edges[i]);
+   });
+ }
+ function clearWidth(){
+   gs?.killTweensOf(pen);
+   pen.strength=0;
+   groups.forEach(group=>group.removeAttribute('transform'));
+ }
+ logo.addEventListener('pointermove',e=>{
+   if(!enabled() || !fine.matches || e.pointerType==='touch')return;
+   const box=logo.getBoundingClientRect();
+   const x=(e.clientX-box.x)/box.width*569;
+   if(pen.strength<.001)pen.x=x;
+   gs.to(pen,{x,strength:.3,onUpdate:setWidth,overwrite:true,duration:.48,ease:'power3.out'});
+ });
+ logo.addEventListener('pointerleave',()=>{
+   if(enabled())gs.to(pen,{strength:0,onUpdate:setWidth,onComplete:clearWidth,overwrite:true,duration:.7,ease:'power3.out'});
+ });
+ // Warm concealed plates on intent, without delaying the first paint.
+ function warm(){
+   cover.querySelectorAll('img[loading="lazy"]').forEach(im=>{im.loading='eager'});
+ }
+ for(const evt of ['pointerenter','focusin','touchstart'])cover.addEventListener(evt,warm,{once:true,passive:true});
+
+
  // The logotype and negative space are part of the scroll, without trapping the wheel.
  function bindMotion(){
    const on=enabled();
@@ -121,24 +161,26 @@
    turnAllTheWay();intro?.progress(1);motion?.revert();words?.revert();
    playFilm();
    if(!on || !window.ScrollTrigger){
-     cursor.style.opacity=0;
+     clearWidth();cursor.style.opacity=0;
      surface.classList.remove('has-cursor');
      return;
    }
    gs.registerPlugin(ScrollTrigger);
-   const shapes=all('.mast-logo g');
+   const shapes=all('.mast-lift');
    if(first && window.scrollY<5 && !location.hash){
      intro=gs.timeline({defaults:{ease:'expo.out'}})
       .from('.mast-logo path',{yPercent:108,scaleY:.8,stagger:.046,duration:1.04,clearProps:'transform'},0)
       .from('.site-head > *',{y:-12,opacity:0,stagger:.055,duration:.7,clearProps:'opacity,transform'},.12)
       .from('.mast-row > *',{y:15,opacity:0,stagger:.09,duration:.77,clearProps:'opacity,transform'},.33)
-      .from('.proofs',{clipPath:'inset(0% 0% 96% 0%)',duration:1.03,ease:'power4.inOut',clearProps:'clipPath'},.02)
+      .from('.proofs',{clipPath:'inset(0% 0% 96% 0%)',duration:1.03,ease:'imprint',clearProps:'clipPath'},.02)
       .from('.proof[data-proof="0"] .proof-window',{scale:1.2,duration:1.6,clearProps:'transform'},.12)
       .from('.proof[data-proof="0"] .proof-caption,.proof-tools',{y:28,opacity:0,stagger:.07,duration:.72,clearProps:'transform,opacity'},.67);
    }
    motion=gs.context(()=>{
      gs.to(shapes,{yPercent:105,stagger:{each:.068,from:'end'},duration:1,ease:'power2.in',scrollTrigger:{trigger:'.cover-page h1',start:'top 7%',end:'bottom top',scrub:.26}});
      gs.to('.proof-window picture,.proof-window video',{scale:1.15,yPercent:5,ease:'none',scrollTrigger:{trigger:cover,start:'top 25%',end:'bottom top',scrub:.46}});
+     gs.to('.proof[data-proof="0"] picture img',{scale:1.055,xPercent:-.45,duration:7.8,yoyo:true,repeat:-1,ease:'sine.inOut',scrollTrigger:{trigger:cover,start:'top bottom',end:'bottom top',toggleActions:'play pause resume pause'}});
+     gs.to('.proof[data-proof="2"] picture img',{scale:1.15,duration:10,yoyo:true,repeat:-1,ease:'sine.inOut',scrollTrigger:{trigger:cover,start:'top bottom',end:'bottom top',toggleActions:'play pause resume pause'}});
      gs.to('.wind-actor',{xPercent:-14,yPercent:7,ease:'none',scrollTrigger:{trigger:cover,start:'top 45%',end:'bottom top',scrub:.44}});
      if(window.SplitText){
         words=SplitText.create($('.ink-sentence'),{type:'words'});

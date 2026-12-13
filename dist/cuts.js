@@ -98,10 +98,8 @@
     const url=event.activation?.entry?.url;
     if (!url || !document.body.classList.contains('home')) return;
     const path=new URL(url).pathname;
-    const current=[...document.querySelectorAll('.sequence:not([inert]) a.seq-link')].find(a=>a.pathname===path);
-    const frame=current?.closest('.theatre');
-    if (!frame || getComputedStyle(frame).visibility!=='visible' || frame.getBoundingClientRect().top>12) return;
-    share(transition,current.querySelector('.seq-image'),'project-cover');
+    const current=document.querySelector('.proof:not([hidden]):not([inert]) a.proof-link');
+    if(current?.pathname===path)share(transition,current.querySelector('.proof-window'),'project-cover');
   });
   addEventListener('pagereveal',event=>{
     const transition=event.viewTransition;

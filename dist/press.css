@@ -15,7 +15,7 @@ body {overflow-x:clip; color:var(--ink); background:var(--paper)}
 .shell,.site-head.shell {width:calc(100% - var(--gutter)*2);max-width:2300px;margin-inline:auto}
 .read-progress {height:2px;z-index:90}
 .print-sign{width:clamp(40px,3.8vw,82px);height:auto;color:var(--accent);flex-shrink:0;display:block}
-.site-head.shell{display:grid;grid-template-columns:30fr 26fr auto 23fr;align-items:center;gap:12px;border-bottom:1px solid var(--light-line);min-height:clamp(78px,6.65vw,132px);font-size:clamp(15px,1.22vw,26px);font-weight:500;letter-spacing:-.043em;z-index:6}
+.site-head.shell{display:grid;grid-template-columns:30fr 26fr auto 23fr;align-items:center;gap:12px;border-bottom:1px solid var(--light-line);min-height:clamp(78px,6.65vw,132px);font-size:clamp(15px,1.22vw,26px);font-weight:500;letter-spacing:-.03em;z-index:6}
 .home .site-head.shell {border:0}
 .press-brand.brand{font:inherit;letter-spacing:inherit;gap:clamp(10px,1.1vw,20px)}
 .press-brand span{font-weight:600}
@@ -43,10 +43,10 @@ body {overflow-x:clip; color:var(--ink); background:var(--paper)}
 .press-call{padding:clamp(32px,3.5vw,110px) 0 1.4em;border-bottom:1px solid #fff9}
 .press-call button{letter-spacing:inherit;padding:0;border:0;background:none}
 .press-call button:hover,.press-mail:hover,.press-bottom a:hover{text-decoration:underline;text-underline-offset:.2em}
-.press-telegram{display:flex;align-items:center;justify-content:space-between;font-size:min(19.3vw,470px);letter-spacing:-.095em;font-weight:600;line-height:1.13;padding:.11em 0 .28em;margin-left:-.04em}
-.press-telegram>span{display:inline-block}
+.press-telegram{display:flex;align-items:center;justify-content:space-between;font-size:min(18.65vw,448px);letter-spacing:-.042em;font-weight:600;line-height:1.13;padding:.11em 0 .28em;margin-left:-.04em}
+.press-telegram>span{display:inline-block;white-space:nowrap}
 .press-telegram>svg{width:1em;height:1em;flex:none;margin-right:-.1em;margin-top:.14em}
-.press-telegram svg path{stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+.press-telegram svg path{stroke-width:2.25;stroke-linecap:butt;stroke-linejoin:miter}
 .press-bottom{padding:1.7em 0;border-top:1px solid #fff9;font-size:clamp(13px,1.08vw,24px)}
 .press-bottom a{display:flex;align-items:center;gap:1em}
 .press-bottom .print-sign{width:2.55em;color:inherit}
@@ -71,7 +71,7 @@ body {overflow-x:clip; color:var(--ink); background:var(--paper)}
  .press-bottom a{gap:6px}
  .press-call span:first-child{display:none}
  .press-call{padding-bottom:18px}
- .press-telegram{font-size:18.5vw;padding-block:.28em .55em}
+ .press-telegram{font-size:17.65vw;padding-block:.28em .55em}
 }
 @media(max-width:375px){
  :root{--gutter:14px}

@@ -57,7 +57,7 @@ dialog.pr-film {
 .pr-film .pr-stage { cursor:pointer; user-select:none; -webkit-user-select:none; touch-action:manipulation }
 .pr-film .pr-shot {
   display:grid; place-items:center; contain:paint; background:var(--ink); color:var(--paper);
-  font-size:18.3vw; letter-spacing:-.088em; line-height:.9; white-space:nowrap;
+  font-size:18.3vw; letter-spacing:-.049em; line-height:.9; white-space:nowrap;
 }
 .pr-film .pr-shot * { pointer-events:none }
 .pr-film .pr-shot img,.pr-film .pr-shot video {
@@ -71,7 +71,7 @@ dialog.pr-film {
 }
 .pr-film .pr-wheel img { object-position:50% 50% }
 .pr-film .pr-side { background:var(--paper); color:var(--ink) }
-.pr-film .pr-number { font-size:min(54vw,83vh); padding-right:.10em; letter-spacing:-.12em; align-self:center; line-height:.82; margin-top:-12vh }
+.pr-film .pr-number { font-size:min(54vw,83vh); padding-right:.10em; letter-spacing:-.075em; align-self:center; line-height:.82; margin-top:-12vh }
 .pr-film .pr-side img { position:absolute; width:min(73vw,146vh); height:auto; top:47%; filter:drop-shadow(0 1.2vh .8vh #0004) }
 .pr-film .pr-side strong,.pr-film .pr-track strong {
   position:absolute; left:var(--side); bottom:max(15vh,70px); letter-spacing:-.06em;
@@ -86,7 +86,7 @@ dialog.pr-film {
 .pr-film .pr-jet { background:#111928 }
 .pr-film .pr-jet video { object-position:29% 50%; filter:saturate(.67) contrast(1.05) }
 .pr-film .pr-jet .pr-logo {
-  color:white; position:absolute; top:max(14vh,68px); font-size:min(23vw,22vh); letter-spacing:-.08em;
+  color:white; position:absolute; top:max(14vh,68px); font-size:min(23vw,22vh); letter-spacing:-.038em;
   mix-blend-mode:difference; font-weight:500;
 }
 .pr-film .pr-gallery img { object-position:62% 50%; transform-origin:62% 50% }
@@ -94,14 +94,14 @@ dialog.pr-film {
   content:''; position:absolute; inset:0; background:#09091333;
 }
 .pr-film .pr-arch-title {
-  color:white; position:relative; font:400 15vw/.9 'Times New Roman',serif; letter-spacing:-.072em;
+  color:white; position:relative; font:400 15vw/.9 'Times New Roman',serif; letter-spacing:-.047em;
 }
 .pr-film .pr-arch-title em { font-style:italic }
 .pr-film .pr-wind .pr-full { filter:grayscale(.52) brightness(.77) }
 .pr-film .pr-wind .pr-actor { position:absolute; height:115%; width:auto; left:48%; top:8%; }
 .pr-film .pr-wind .pr-logo {
-  position:absolute; top:29%; width:92%; justify-content:space-between; letter-spacing:-.085em;
-  font-size:17.65vw; color:#f1eddd;
+  position:absolute; top:29%; width:92%; justify-content:space-between; letter-spacing:-.055em;
+  font-size:16.5vw; color:#f1eddd;
 }
 .pr-film .pr-exit { color:var(--ink); background:var(--paper) }
 .pr-film .pr-exit::after {
@@ -118,7 +118,8 @@ dialog.pr-film {
   .pr-film .pr-arch-title em { display:block }
   .pr-film .pr-wind .pr-actor { left:23%; height:86%; top:23% }
   .pr-film .pr-wind .pr-logo { flex-direction:column; top:19%; font-size:32vw; line-height:.8 }
-  .pr-film .pr-jet .pr-logo { top:22%; font-size:27vw }
+  .pr-film .pr-jet .pr-logo { top:19%; font-size:25vw }
+  .pr-film .pr-jet video{object-position:18% center}
   .pr-film .pr-mast { padding-bottom:10vh }
   .pr-film .pr-control { padding-top:10vh }
 }

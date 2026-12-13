@@ -11,7 +11,7 @@ const selected = ['porsche-911-gt3-rs', 'rusjet', 'one-zaabeel', 'last-wind', 'o
 const categories = { beauty: 'Веб и графика', business: 'Продукты', experiments: 'Эксперименты' };
 const esc = value => String(value).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
 const external = 'target="_blank" rel="noopener noreferrer"';
-const arrow = (size = 19) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const arrow = (size = 19) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const down = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg>`;
 
 const bySlug = new Map(projects.map(project => [project.slug, project]));
@@ -25,7 +25,7 @@ for (const project of order) {
 }
 
 
-const version='11.0';
+const version='11.1';
 const sign = `<svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg>`;
 function head(title, description, base='', url='', poster='', home=false) {
   const fullTitle = title === 'Портфолио' ? 'VALORIN — Валерий Чарыгин' : title + ' — Валерий Чарыгин';

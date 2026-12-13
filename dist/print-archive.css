@@ -6,7 +6,7 @@
   font-family: "Helvetica Neue",Arial,sans-serif;
 }
 .pa-lead { display:flex; align-items:end; justify-content:space-between; padding:clamp(35px,4.4vw,86px) 0 clamp(30px,3.8vw,76px) }
-.pa-lead h1 { font-size:clamp(72px,12.6vw,235px); font-weight:700; line-height:.86; letter-spacing:-.088em; margin-left:-.055em }
+.pa-lead h1 { font-size:clamp(72px,12.6vw,235px); font-weight:700; line-height:.86; letter-spacing:-.049em; margin-left:-.055em }
 .pa-lead h1 sup { display:inline-block; vertical-align:top; color:var(--accent); margin:.18em 0 0 .28em; font:italic 400 .31em/1 "Times New Roman",serif; letter-spacing:-.061em }
 .pa-main button { display:flex; align-items:center; background:none; border:none; padding:0; letter-spacing:-.035em; font-size:clamp(15px,1.22vw,22px); font-weight:500; transition:color .25s }
 .pa-main button:hover,.pa-main button[aria-pressed=true] { color:var(--accent) }
@@ -26,7 +26,7 @@
   grid-template-areas:"photo photo photo" "num title arrow" ". sub sub" ". tag tag"; transition:color .25s; position:relative }
 .pa-number,.pa-kind { font:var(--pa-mono); text-transform:uppercase; letter-spacing:.025em }
 .pa-number { grid-area:num; padding-top:.35em; font-variant-numeric:tabular-nums }
-.pa-link h2 { grid-area:title; font-size:clamp(21px,2.32vw,48px); line-height:1; letter-spacing:-.064em; font-weight:600; text-wrap:balance }
+.pa-link h2 { grid-area:title; font-size:clamp(21px,2.32vw,48px); line-height:1; letter-spacing:-.038em; font-weight:600; text-wrap:balance }
 .pa-arrow { grid-area:arrow; display:grid; place-items:center; transition:transform .55s var(--pa-snap) }
 .pa-arrow svg { width:clamp(22px,2vw,40px); height:auto }
 .pa-sub { grid-area:sub; font-size:clamp(14px,1.16vw,21px); letter-spacing:-.022em; margin-top:.4em; line-height:1.32; color:#4f4e4b }
@@ -84,7 +84,7 @@
 .pa-caption span { color:var(--accent); font:var(--pa-mono) }
 .pa-caption p { font:italic 400 clamp(21px,2vw,42px)/1.03 "Times New Roman",serif; letter-spacing:-.03em }
 .pa-end { display:flex; justify-content:end; padding:clamp(60px,8vw,160px) 0 }
-.pa-end a.pill { color:var(--ink); font-size:clamp(25px,4.8vw,100px); min-height:0; padding:0 0 .06em; line-height:1.1; justify-content:start; letter-spacing:-.065em; border:none; border-bottom:2px solid currentColor; border-radius:0 }
+.pa-end a.pill { color:var(--ink); font-size:clamp(25px,4.8vw,100px); min-height:0; padding:0 0 .06em; line-height:1.1; justify-content:start; letter-spacing:-.044em; border:none; border-bottom:2px solid currentColor; border-radius:0 }
 .pa-end a.pill svg { width:1em; height:auto }
 .pa-end a.pill:hover { color:var(--accent); background:none; border-color:currentColor }
 @media(max-width:949px),(hover:none),(pointer:coarse) {
@@ -104,7 +104,7 @@
 }
 @media(max-width:700px) {
   .pa-lead { flex-wrap:wrap; gap:22px; padding:32px 0 10px }
-  .pa-lead h1 { font-size:18.3vw; width:100% }
+  .pa-lead h1 { font-size:17.65vw; width:100% }
   .pa-modes { justify-content:flex-start; gap:23px }
   .pa-modes button { gap:7px; font-size:15px }
   .pa-tools { gap:0; justify-content:space-between }
@@ -114,7 +114,7 @@
   .pa-link h2 { font-size:clamp(24px,6.7vw,35px) }
   .pa-link { column-gap:12px }
   .pa-kind { margin-top:.7em }
-  .pa-index .pa-link h2 { font-size:clamp(18px,4.7vw,26px); letter-spacing:-.05em }
+  .pa-index .pa-link h2 { font-size:clamp(18px,4.7vw,26px); letter-spacing:-.035em }
   .pa-index .pa-kind { font-size:9px; margin-top:.36em }
   .pa-index .pa-window { aspect-ratio:1.29 }
   .pa-index .pa-arrow svg { width:18px }

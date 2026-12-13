@@ -22,15 +22,15 @@
 .bio-intro { display: flex; flex-direction: column; min-width: 0 }
 .bio h1, .bio h2, .bio h3 {
   font-weight: 700;
-  letter-spacing: -.072em;
+  letter-spacing: -.048em;
   line-height: .96;
   margin: 0;
   text-wrap: initial;
 }
 .bio-intro h1 {
-  font-size: 11vw; font-size: 11.85cqw;
+  font-size: 11vw; font-size: 11.55cqw;
   line-height: .88;
-  letter-spacing: -.082em;
+  letter-spacing: -.048em;
   margin: -.045em 0 .36em -.055em;
 }
 .bio-intro h1 > span { display: block; overflow: clip; padding: 0 0 .26em; margin-bottom: -.26em }
@@ -38,7 +38,7 @@
 .bio-statement {
   max-width: 22em; padding-inline-end: 4%;
   font-size: clamp(22px,2.4vw,60px); line-height: 1.075;
-  letter-spacing: -.049em; text-wrap: pretty; margin-block: auto;
+  letter-spacing: -.034em; text-wrap: pretty; margin-block: auto;
 }
 .bio-statement p+p { color: #595952; margin-top: .55em; font-size: .73em; letter-spacing: -.035em; line-height: 1.25 }
 .bio-links {
@@ -103,7 +103,7 @@
 .bio-stack { margin: 1.25em 0 1.6em; color: #585851; font-size: clamp(14px,1.08vw,24px); letter-spacing: -.018em; line-height: 1.42 }
 .bio-case { border-bottom: 1px solid; font-size: clamp(17px,1.6vw,34px); gap: .5em; padding-block: .35em; line-height: 1.2 }
 .bio-case sup { font: 500 .6em/1 monospace; color: var(--accent); align-self: flex-start; margin: .18em 0 0 -.45em }
-.bio-method p:first-child { font-size: clamp(28px,3vw,72px); letter-spacing: -.046em; line-height: 1.06 }
+.bio-method p:first-child { font-size: clamp(28px,3vw,72px); letter-spacing: -.035em; line-height: 1.06 }
 .bio-method p+p, .bio-source p+p { margin-top: 1em }
 .bio-method .bio-case { margin-top: 1.5em }
 .bio h1.bio-credits-title {
@@ -115,14 +115,14 @@
   border-top: 1px solid; padding-block: clamp(20px,2.15vw,50px) clamp(46px,5vw,130px);
 }
 .bio-source .bio-mono { color: var(--accent) }
-.bio .bio-source h2 { font-size: clamp(28px,3vw,72px); line-height: 1.05; letter-spacing: -.06em; text-wrap: balance }
+.bio .bio-source h2 { font-size: clamp(28px,3vw,72px); line-height: 1.05; letter-spacing: -.043em; text-wrap: balance }
 .bio-source a { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px }
 @media (min-width: 761px) and (min-height: 530px) {
   .bio-count.ready { display: flex }
 }
 @media (max-width: 760px) {
   .bio-cover, .bio-practice, .bio-method { grid-template-columns: 1fr; gap: 30px }
-  .bio-intro h1 { font-size: 20.25vw; font-size: 22.9cqw; margin-bottom: .35em; line-height: .91 }
+  .bio-intro h1 { font-size: 20.25vw; font-size: 22.6cqw; margin-bottom: .35em; line-height: .91 }
   .bio-intro h1 > span { padding-bottom: .22em; margin-bottom: -.22em }
   .bio-statement { font-size: clamp(23px,5.3vw,34px); padding: 0 }
   .bio-links { padding-top: 14px; justify-content: space-between; gap: .1em 8px }

@@ -8,7 +8,7 @@ const type = [
 'M442 0H470V100H442Z',
 'M476 0H504L542 55V0H569V100H542L503 44V100H476Z'
 ];
-const signature=`<svg class="mast-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 569 104" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${type.map(shape=>`<g><path d="${shape}"/></g>`).join('')}</svg>`;
+const signature=`<svg class="mast-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 569 104" preserveAspectRatio="none" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${[type.slice(0,2),type.slice(2,4),...type.slice(4).map(p=>[p])].map(pair=>`<g class="mast-band">${pair.map(shape=>`<g class="mast-lift"><path d="${shape}"/></g>`).join('')}</g>`).join('')}</svg>`;
 const axis=`<svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 16H28M17 5l11 11-11 11"/></svg>`;
 const pictures=[
  ['cover-911.webp','Белый Porsche на гоночной трассе','3D и разработка'],

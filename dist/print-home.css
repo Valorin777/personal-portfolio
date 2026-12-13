@@ -4,9 +4,9 @@
 .cover-page {container-type:inline-size}
 .cover-page h1{height:min(410px,var(--logo-h));margin:0;overflow:hidden}
 .mast-logo{width:100%;height:100%;display:block}
-.mast-logo g,.mast-logo path {transform-box:fill-box;transform-origin:50% 100%}
-.mast-logo path {transition:fill .34s;fill:var(--ink)}
-@media(hover:hover) { .mast-logo path:hover{fill:var(--accent)} }
+.mast-lift,.mast-logo path {transform-box:fill-box;transform-origin:50% 100%}
+ .mast-logo path{fill:var(--ink)}
+.mast-band{transform-box:view-box;transform-origin:0 0}
 .cover-page button{border:0;background:none;color:inherit;padding:0}
 .mast-row,.below-photo{display:flex;align-items:center;justify-content:space-between;font-size:clamp(17px,1.56vw,34px);line-height:1.04;font-weight:500;letter-spacing:-.043em;height:var(--deck)}
 .watch-reel{display:flex;align-items:center;gap:.45em;min-height:44px;font:inherit;letter-spacing:inherit;transition:color .26s}
@@ -24,13 +24,15 @@
 .proof[data-proof="1"] img,.proof[data-proof="1"] video{object-position:55% 52%}
 .proof[data-proof="2"] img{object-position:40% 58%}
 .proof-window img.wind-actor{height:110%;width:auto;object-fit:contain;inset:10% auto auto 54%}
-.proof-window {transform-origin:54% 46%}
+.proof-window{transform-origin:54% 46%}
+.proof[data-proof="0"] .proof-window picture,.proof[data-proof="2"] .proof-window picture{transform-origin:70% 50%}
+.proof[data-proof="0"] picture img{transform-origin:68% 47%}
 .proof-link::after{content:"";background:linear-gradient(0deg,#0007 0%,transparent 34%),radial-gradient(ellipse 42% 60% at 0% 100%,#0009,transparent),radial-gradient(ellipse 22% 55% at 100% 100%,#0005,transparent);pointer-events:none}
 .proof-caption,.proof-tools{position:absolute;z-index:2;bottom:var(--capbottom)}
 .proof-caption {left:var(--bleed)}
 .proof-caption>span,.imprint,.proof-num{font:400 clamp(11px,.88vw,20px)/1.2 var(--mono);text-transform:uppercase;letter-spacing:.025em}
 .proof-caption>span{display:block;margin-bottom:.75em}
-.proof-caption h2 {display:flex;align-items:center;gap:.35em;font-size:clamp(26px,3vw,72px);line-height:1;font-weight:500;letter-spacing:-.057em}
+.proof-caption h2 {display:flex;align-items:center;gap:.35em;font-size:clamp(26px,3vw,72px);line-height:1;font-weight:500;letter-spacing:-.044em}
 .proof-caption svg {width:.77em;height:.77em;transition:transform .5s var(--ease)}
 .proof-link:hover .proof-caption svg {transform:translate(12%,-12%)}
 .proof-tools {right:var(--bleed);display:flex;align-items:center;gap:10px;z-index:6}
@@ -54,10 +56,10 @@
 .lead-print>div:first-child{display:flex;gap:1.4rem;flex-direction:column;align-items:flex-start;padding-top:.45vw}
 .lead-print .imprint{color:#62625d}
 .lead-print a{font-size:clamp(16px,1.4vw,32px);letter-spacing:-.04em;border-bottom:1px solid;padding-bottom:.25em}
-.ink-sentence{font-size:clamp(34px,4.25vw,104px);font-weight:500;letter-spacing:-.06em;line-height:1.03;text-wrap:pretty;max-width:18em}
+.ink-sentence{font-size:clamp(34px,4.25vw,104px);font-weight:500;letter-spacing:-.042em;line-height:1.03;text-wrap:pretty;max-width:18em}
 .bio-note{font-size:clamp(17px,1.48vw,36px);line-height:1.25;color:#61615d;letter-spacing:-.03em;max-width:30em;margin-top:1.8em}
 .products-print,.last-spread{border-top:1px solid var(--ink);container-type:inline-size}
-.products-print h2,.bind-link h2{font-size:8.1cqw;font-weight:600;letter-spacing:-.085em;line-height:.98;margin-left:-.043em}
+.products-print h2,.bind-link h2{font-size:8.1cqw;font-weight:600;letter-spacing:-.05em;line-height:.98;margin-left:-.043em}
 .products-print h2{margin-block:.36em .74em}
 .products-print h2 em{font-family:"Times New Roman",serif;font-weight:400;font-size:1.15em;color:var(--accent)}
 .product-list{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7cqw 2cqw;align-items:start;padding-bottom:10cqw}
@@ -71,7 +73,7 @@
 .product-edition,.product-blurb{display:flex;align-items:center;justify-content:space-between}
 .product-edition{margin:1.1em 0 .96em;color:#4f4e4b;padding-bottom:.98em;border-bottom:1px solid var(--light-line)}
 .product-blurb{display:block}
-.product-blurb h3{line-height:.98;font-size:clamp(38px,4.1vw,94px);letter-spacing:-.067em;font-weight:500;margin-left:-.045em}
+.product-blurb h3{line-height:.98;font-size:clamp(38px,4.1vw,94px);letter-spacing:-.038em;font-weight:500;margin-left:-.045em}
 .product-blurb h3 a{display:inline-flex;gap:.24em;align-items:center}
 .product-blurb h3 svg{width:.68em;height:.68em;transition:transform .47s var(--ease)}
 .product-print:has(a:hover) .product-blurb h3{color:var(--accent)}
@@ -96,7 +98,7 @@
 .soundbars{position:absolute;top:17%;left:0;display:flex;width:100%;height:50%;gap:.43cqw;align-items:center}
 .soundbars i{height:var(--h);flex:1;background:#e6eeff;animation:record 2.1s var(--d) ease-in-out infinite alternate}
 @keyframes record{from{transform:scaleY(.5)}to{transform:scaleY(1.08)}}
-.plate-1 strong{position:absolute;bottom:5cqw;left:5cqw;font-size:20.9cqw;letter-spacing:-.089em;line-height:1;font-weight:600}
+.plate-1 strong{position:absolute;bottom:5cqw;left:5cqw;font-size:19.75cqw;letter-spacing:-.049em;line-height:1;font-weight:600}
 .sound-needle{position:absolute;left:20%;top:14%;height:55%;width:.25cqw;background:#cdff78;box-shadow:0 0 0 .15cqw var(--accent)}
 .sound-needle:before{content:"";width:2cqw;height:2cqw;background:inherit;display:block;margin-left:-.88cqw;clip-path:polygon(0 0,100% 0,50% 100%)}
 .plate-2{background:#20261b;color:#d9ec96}
@@ -104,11 +106,11 @@
 .sprint-print span{font-weight:700;letter-spacing:-.105em;font-size:103cqh;line-height:.83;position:absolute;left:calc(6% + var(--j)*5.5%);top:50%;translate:0 -51%;-webkit-text-stroke:.31cqh #d9ec96;color:transparent}
 .sprint-print span:last-child{color:#d9ec96}
 .sprint-tag{inset:3.7cqw 4.7cqw 3.7cqw auto;text-transform:none;font-size:1.9cqw;flex-direction:column;align-items:end}
-.sprint-tag b{font:500 6.9cqw/.92 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.088em}
+.sprint-tag b{font:500 6.9cqw/.92 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.046em}
 /* Expanding contact sheet */
 .last-spread{margin-bottom:8vw}
 .bind-link{display:flex;align-items:center;justify-content:space-between;padding:2.7cqw 0 4cqw}
-.bind-link sup{color:var(--accent);font:500 .26em/1 var(--mono);vertical-align:top;display:inline-block;margin:.52em 0 0 .45em;letter-spacing:-.06em}
+.bind-link sup{color:var(--accent);font:500 .26em/1 var(--mono);vertical-align:top;display:inline-block;margin:.52em 0 0 .45em;letter-spacing:-.042em}
 .bind-link>svg{width:8cqw;height:8cqw;transition:transform .48s var(--ease)}
 .bind-link:hover{color:var(--accent)}
 .bind-link:hover>svg{transform:translateX(-14%)}
@@ -137,8 +139,8 @@
  .watch-reel span{margin-left:0}
  .below-photo{font-size:13px;padding:14px 0}
  .proof-caption{left:18px;bottom:22px}
- .proof-caption h2{font-size:clamp(20px,5.55vw,34px);letter-spacing:-.05em;gap:.22em}
- .proof-caption h2 svg {width:.85em}
+ .proof-caption h2{font-size:clamp(18px,5.15vw,34px);letter-spacing:-.035em;gap:.18em}
+ .proof-caption h2 svg{display:none}
  .proof-tools{right:15px;bottom:22px;gap:7px}
  .proof-tools button{width:clamp(40px,11vw,56px)}
  .proof-num{display:none}
@@ -149,7 +151,7 @@
  .lead-print a{font-size:15px}
  .ink-sentence{font-size:clamp(27px,7vw,48px)}
  .bio-note{max-width:22em;text-wrap:pretty;margin-top:1.55em}
- .products-print h2{font-size:15.5cqw;margin:.36em 0 .58em -.04em;line-height:.91}
+ .products-print h2{font-size:14.6cqw;margin:.36em 0 .58em -.04em;line-height:.91}
  .product-list{display:flex;flex-direction:column;gap:54px;padding-bottom:74px}
  .product-print,.product-print:nth-child(2){width:100%;margin:0}
  .product-blurb h3{font-size:10.1cqw}
@@ -173,7 +175,7 @@
  .contact-print {height:clamp(103cqw,calc(100svh - var(--rail) - var(--logo-h) - var(--deck) - 65px),148cqw)}
  .proof[data-proof="0"] img{object-position:10% 47%}
  .proof-link::after{background:linear-gradient(transparent 62%,#000b)}
- .proof-num{display:flex;position:absolute;bottom:calc(100% + 24px);right:0;margin:0;font-size:11px;opacity:0}
+ .proof-num{display:none}
  .proof-caption>span:before{content:counter(slide,decimal-leading-zero) ' / 04   ';white-space:pre}
  .proof:nth-child(1){counter-reset:slide 1}
  .proof:nth-child(2){counter-reset:slide 2}
@@ -182,11 +184,12 @@
 }
 @media(max-width:355px){
  .proof-caption{left:11px}
- .proof-caption h2{font-size:18px}
+ .proof-caption h2{font-size:5.25vw}
  .proof-tools{right:11px;gap:4px}
  .proof-tools button{width:37px}
  .mast-row{font-size:14px}
 }
+@media(max-width:680px) and (orientation:landscape){.contact-print{height:42cqw}}
 @media(min-width:1900px){
  .contact-print{height:36cqw}
 }
