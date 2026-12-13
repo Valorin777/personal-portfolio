@@ -90,7 +90,9 @@
   }
   const header=document.querySelector('.site-head');
   let revealed=false;
+  let release;
   addEventListener('pageswap',event=>{
+    release?.();
     const transition=event.viewTransition;
     if (!transition) return;
     if (still()) { transition.skipTransition(); return; }
@@ -106,13 +108,26 @@
     if (!transition) return;
     revealed=true;
     if (still()) { transition.skipTransition(); return; }
-    share(transition,header,'cut-nav');
+    // Only the departing document is a bitmap. Leave the new links in the
+    // normal hit-test tree even while the old snapshot peels away.
+    root.classList.add('cut-live');
     const active=window.navigation?.activation;
     if (active && active.from?.index>active.entry?.index && active.navigationType==='traverse') {
       root.classList.add('cut-back');
-      const clear=()=>root.classList.remove('cut-back');
-      transition.finished.then(clear,clear);
     }
+    const input=new AbortController();
+    const dismiss=()=>transition.skipTransition();
+    for (const name of ['pointerdown','wheel','keydown']) {
+      addEventListener(name,dismiss,{capture:true,passive:true,signal:input.signal});
+    }
+    const clear=()=>{
+      input.abort();
+      if (release!==clear) return;
+      root.classList.remove('cut-live','cut-back');
+      release=null;
+    };
+    release=clear;
+    transition.finished.then(clear,clear);
   });
 
   // This fallback is a transparent moving accent over already-visible content.

@@ -1,18 +1,15 @@
-/* Each aperture is a segment of the same captured frame. The outgoing page
-   remains behind the entire cut, so opening the next one never exposes a void. */
+/* The old print lifts off the live page. No full-size snapshot of the
+   incoming document should intercept links, controls or scrolling. */
 @media (prefers-reduced-motion:no-preference) {
+  html.cut-live { view-transition-name:none }
   html:not(.motion-paused)::view-transition { pointer-events:none }
   html:not(.motion-paused)::view-transition-image-pair(root) { isolation:isolate; overflow:clip }
   html:not(.motion-paused)::view-transition-old(root) {
     mix-blend-mode:normal;
-    animation:cut-recede .58s cubic-bezier(.36,.03,.15,1) both;
+    animation:cut-blades .54s linear both,cut-recede .54s cubic-bezier(.36,.03,.15,1) both;
   }
-  html:not(.motion-paused)::view-transition-new(root) {
-    mix-blend-mode:normal;
-    animation:cut-blades .61s linear both,cut-focus .66s cubic-bezier(.16,.76,.14,1) both;
-  }
-  html.cut-back:not(.motion-paused)::view-transition-new(root) {
-    animation-name:cut-return,cut-return-focus;
+  html.cut-back:not(.motion-paused)::view-transition-old(root) {
+    animation-name:cut-return,cut-recede;
   }
   html:not(.motion-paused)::view-transition-group(project-cover) {
     z-index:1; animation-duration:.64s; animation-timing-function:cubic-bezier(.65,.02,.17,1);
@@ -22,7 +19,7 @@
   html:not(.motion-paused)::view-transition-new(project-cover) { height:100%; object-fit:cover; animation-duration:.48s }
   html:not(.motion-paused)::view-transition-group(chapter-name) { z-index:2 }
   html:not(.motion-paused)::view-transition-group(cut-nav) {
-    z-index:3; animation-duration:.46s; animation-timing-function:cubic-bezier(.24,.76,.21,1);
+    z-index:3; animation-duration:.14s;
   }
   html.motion-paused::view-transition-group(*),
   html.motion-paused::view-transition-old(*),
@@ -32,29 +29,21 @@
   0% { transform:none; opacity:1 }
   to { transform:translateY(-3%) scale(1.075); opacity:.58 }
 }
-@keyframes cut-focus {
-  from { transform:translateY(4%) scale(1.05) }
-  to { transform:none }
-}
-@keyframes cut-return-focus {
-  from { transform:translateY(-4%) scale(1.05) }
-  to { transform:none }
-}
 @keyframes cut-blades {
-  0% { clip-path:polygon(0 100%,25% 100%,25% 100%,50% 100%,50% 100%,75% 100%,75% 100%,100% 100%,100% 100%,0 100%) }
-  20% { clip-path:polygon(0 78%,25% 78%,25% 92%,50% 92%,50% 99%,75% 99%,75% 100%,100% 100%,100% 100%,0 100%) }
-  42% { clip-path:polygon(0 26%,25% 26%,25% 44%,50% 44%,50% 65%,75% 65%,75% 84%,100% 84%,100% 100%,0 100%) }
-  62% { clip-path:polygon(0 4%,25% 4%,25% 11%,50% 11%,50% 23%,75% 23%,75% 41%,100% 41%,100% 100%,0 100%) }
-  81% { clip-path:polygon(0 0,25% 0,25% 1%,50% 1%,50% 4%,75% 4%,75% 10%,100% 10%,100% 100%,0 100%) }
-  100% { clip-path:polygon(0 0,25% 0,25% 0,50% 0,50% 0,75% 0,75% 0,100% 0,100% 100%,0 100%) }
+  0% { clip-path:polygon(0 100%,25% 100%,25% 100%,50% 100%,50% 100%,75% 100%,75% 100%,100% 100%,100% 0,0 0) }
+  20% { clip-path:polygon(0 78%,25% 78%,25% 92%,50% 92%,50% 99%,75% 99%,75% 100%,100% 100%,100% 0,0 0) }
+  42% { clip-path:polygon(0 26%,25% 26%,25% 44%,50% 44%,50% 65%,75% 65%,75% 84%,100% 84%,100% 0,0 0) }
+  62% { clip-path:polygon(0 4%,25% 4%,25% 11%,50% 11%,50% 23%,75% 23%,75% 41%,100% 41%,100% 0,0 0) }
+  81% { clip-path:polygon(0 0,25% 0,25% 1%,50% 1%,50% 4%,75% 4%,75% 10%,100% 10%,100% 0,0 0) }
+  100% { clip-path:polygon(0 0,25% 0,25% 0,50% 0,50% 0,75% 0,75% 0,100% 0,100% 0,0 0) }
 }
 @keyframes cut-return {
-  0% { clip-path:polygon(0 0,25% 0,25% 0,50% 0,50% 0,75% 0,75% 0,100% 0,100% 0,0 0) }
-  20% { clip-path:polygon(0 0,25% 0,25% 1%,50% 1%,50% 8%,75% 8%,75% 22%,100% 22%,100% 0,0 0) }
-  42% { clip-path:polygon(0 16%,25% 16%,25% 35%,50% 35%,50% 56%,75% 56%,75% 74%,100% 74%,100% 0,0 0) }
-  62% { clip-path:polygon(0 59%,25% 59%,25% 77%,50% 77%,50% 89%,75% 89%,75% 96%,100% 96%,100% 0,0 0) }
-  81% { clip-path:polygon(0 90%,25% 90%,25% 96%,50% 96%,50% 99%,75% 99%,75% 100%,100% 100%,100% 0,0 0) }
-  100% { clip-path:polygon(0 100%,25% 100%,25% 100%,50% 100%,50% 100%,75% 100%,75% 100%,100% 100%,100% 0,0 0) }
+  0% { clip-path:polygon(0 0,25% 0,25% 0,50% 0,50% 0,75% 0,75% 0,100% 0,100% 100%,0 100%) }
+  20% { clip-path:polygon(0 0,25% 0,25% 1%,50% 1%,50% 8%,75% 8%,75% 22%,100% 22%,100% 100%,0 100%) }
+  42% { clip-path:polygon(0 16%,25% 16%,25% 35%,50% 35%,50% 56%,75% 56%,75% 74%,100% 74%,100% 100%,0 100%) }
+  62% { clip-path:polygon(0 59%,25% 59%,25% 77%,50% 77%,50% 89%,75% 89%,75% 96%,100% 96%,100% 100%,0 100%) }
+  81% { clip-path:polygon(0 90%,25% 90%,25% 96%,50% 96%,50% 99%,75% 99%,75% 100%,100% 100%,100% 100%,0 100%) }
+  100% { clip-path:polygon(0 100%,25% 100%,25% 100%,50% 100%,50% 100%,75% 100%,75% 100%,100% 100%,100% 100%,0 100%) }
 }
 
 /* On direct entry or older browsers, let the page show through four translucent blades. */
