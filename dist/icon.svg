@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#282131"/><text x="32" y="43" font-family="Arial,sans-serif" font-weight="bold" font-size="30" text-anchor="middle" fill="#b9a2fa">ВЧ</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#06080e" rx="14"/><g transform="translate(4 12)"><path fill="white" d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path fill="#91dfff" d="M21 2H35L28 14Z"/></g></svg>

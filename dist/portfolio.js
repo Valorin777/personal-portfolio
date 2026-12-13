@@ -12,7 +12,8 @@ function updateMotion() {
   if (!motionControl) return;
   motionControl.hidden = reduced.matches;
   motionControl.setAttribute('aria-pressed', String(paused));
-  motionControl.textContent = paused ? 'Включить анимацию' : 'Пауза анимации';
+  motionControl.title = paused ? 'Включить анимацию' : 'Пауза анимации';
+  motionControl.setAttribute('aria-label',motionControl.title);
 }
 const gentle = () => paused || reduced.matches;
 motionControl?.addEventListener('click', () => {
@@ -25,7 +26,7 @@ reduced.addEventListener('change', () => { updateMotion(); requestUpdate(); });
 updateMotion();
 
 // A single scroll observer owns the small set of onscreen transforms.
-const hero = document.querySelector('.hero');
+
 const visibleArt = new Set();
 const viewportMotion = new IntersectionObserver(items => {
   for (const item of items) {
@@ -42,9 +43,6 @@ function updateScroll() {
   const height = innerHeight;
   const range = document.documentElement.scrollHeight - height;
   root.style.setProperty('--read', range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0);
-  if (hero) {
-    hero.style.setProperty('--hero-pull', gentle() ? 0 : Math.min(1.6, Math.max(0, scrollY / height)));
-  }
   for (const node of visibleArt) {
     const rect = node.getBoundingClientRect();
     const relative = (rect.top + rect.height / 2 - height / 2) / Math.max(1, height);
@@ -59,17 +57,10 @@ addEventListener('scroll', requestUpdate, { passive:true });
 addEventListener('resize', requestUpdate, { passive:true });
 requestUpdate();
 
-if (hero && !gentle()) {
-  const title = [...hero.querySelectorAll('h1 > span > span')];
-  title.forEach((line, i) => line.animate([
-    { transform:'translateY(112%) skewY(4deg)' },
-    { transform:'translateY(0)' }
-  ], { duration:820, delay:45+i*92, easing:ease, fill:'backwards' }));
-  hero.querySelectorAll('.hero-intro, .hero-label, .pill').forEach((el,i) => el.animate([
-    { opacity:0, transform:'translateY(13px)' },
-    { opacity:1, transform:'translateY(0)' }
-  ], { duration:540, delay:130+i*48, easing:ease, fill:'backwards' }));
-}
+const visibleStudies = new IntersectionObserver(items => {
+  for (const {target, isIntersecting} of items) target.classList.toggle('is-live',isIntersecting);
+});
+document.querySelectorAll('.art').forEach(el => visibleStudies.observe(el));
 const appear = new IntersectionObserver(entries => {
   let i = 0;
   for (const entry of entries) {
@@ -90,18 +81,6 @@ const appear = new IntersectionObserver(entries => {
   }
 }, { threshold:.10 });
 document.querySelectorAll('[data-reveal]').forEach(node=>appear.observe(node));
-
-const featureLinks = [...document.querySelectorAll('[data-feature-link]')];
-const selected = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    for (const link of featureLinks) {
-      if (link.dataset.featureLink === entry.target.dataset.feature) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-}, {rootMargin:'-25% 0px -45% 0px'});
-document.querySelectorAll('[data-feature]').forEach(node=>selected.observe(node));
 
 const catalog = document.querySelector('[data-catalog]');
 const filters = document.querySelector('[data-filters]');

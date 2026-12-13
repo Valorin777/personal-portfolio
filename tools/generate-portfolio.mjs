@@ -1,16 +1,17 @@
+import { flight } from './flight-page.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { kit, directions } from './portfolio-art.mjs';
 import { supplementalPages } from './supplemental-pages.mjs';
 
 const projects = JSON.parse(readFileSync('project-data.json', 'utf8'));
 const contact = JSON.parse(readFileSync('contact-data.json', 'utf8'));
-const selected = ['porsche-911-gt3-rs', 'okoshko', 'rusjet', 'hse-coffee', 'one-zaabeel', 'last-wind'];
+const selected = ['porsche-911-gt3-rs', 'rusjet', 'okoshko', 'one-zaabeel', 'orbit', 'last-wind'];
 const categories = { beauty: 'Веб и графика', business: 'Продукты', experiments: 'Эксперименты' };
 const esc = value => String(value).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
 const external = 'target="_blank" rel="noopener noreferrer"';
 const arrow = (size = 19) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const down = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg>`;
-const ring = `<svg class="brand-mark" viewBox="0 0 26 26" width="26" height="26" fill="none" aria-hidden="true"><path d="M2 5h4l7 16h-4L2 5Zm17 0h5l-8 16-2-5 5-11Z" fill="currentColor"/><circle cx="13" cy="7" r="2" fill="currentColor"/></svg>`;
+const ring = `<svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#91dfff"/></svg>`;
 const bySlug = new Map(projects.map(project => [project.slug, project]));
 const order = [...new Set([...selected.map(slug => bySlug.get(slug)), ...projects])];
 const see = (project, base = '') => base + 'projects/' + project.slug + '.html';
@@ -22,12 +23,12 @@ for (const project of order) {
 }
 
 function head(title, description, base = '', url = '', poster = '', home = false) {
-  const fullTitle = title === 'Портфолио' ? 'Валерий Чарыгин — дизайн и разработка' : title + ' — Валерий Чарыгин';
+  const fullTitle = title === 'Портфолио' ? 'VALORIN — Валерий Чарыгин' : title + ' — Валерий Чарыгин';
   const site = 'https://valorininfo.online/';
   return `<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111310">
+<meta name="theme-color" content="#06080e">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${site}${esc(url)}">
@@ -37,9 +38,17 @@ function head(title, description, base = '', url = '', poster = '', home = false
 ${poster ? `<meta property="og:image" content="${site}assets/${esc(poster)}">` : ''}
 <link rel="icon" href="${base}icon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="${base}portfolio.css?v=8.1">
-<script defer src="${base}portfolio.js?v=8.1"></script>
-${home ? '<script type="module" src="portfolio-object.js?v=8.1"></script>' : ''}
+<link rel="stylesheet" href="${base}portfolio.css?v=9.0">
+<link rel="stylesheet" href="${base}project-motion.css?v=9.0">
+<link rel="stylesheet" href="${base}orbit.css?v=9.0">
+<script defer src="${base}portfolio.js?v=9.0"></script>
+${home ? `<link rel="preload" as="image" href="assets/deep-space.jpg">
+<script defer src="gsap.min.js"></script>
+<script defer src="journey.js?v=9.0"></script>
+<script defer src="space-sound.js?v=9.0"></script>
+<script type="module" src="portfolio-object.js?v=9.0"></script>
+<script type="module" src="particle-lab.js?v=9.0"></script>` : `<link rel="stylesheet" href="${base}chapter.css?v=9.0">
+<script defer src="${base}chapter.js?v=9.0"></script>`}
 </head>`;
 }
 
@@ -48,12 +57,16 @@ function header(base = '', active = 'home') {
   return `<a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="${base}index.html" aria-label="Valorin, главная">${ring}<span>VALORIN</span></a>
+  <a class="brand" href="${home?'#top':base+'index.html'}" aria-label="Valorin, главная">${ring}</a>
   <nav class="head-links" aria-label="Главная навигация">
-    <a href="${work?'#catalog':base+'work.html'}"${work?' aria-current="page"':''}>Проекты</a>
+    <a class="shortlist" href="${home?'#selected':base+'index.html#selected'}">Избранное</a>
+    <a href="${work?'#catalog':base+'work.html'}"${work?' aria-current="page"':''}>Проекты<sup>${n}</sup></a>
     <a href="${base}about.html"${active==='about'?' aria-current="page"':''}>Обо мне</a>
-    <a class="head-contact" href="${home?'#contact':base+'index.html#contact'}">Контакт ${arrow(13)}</a>
   </nav>
+  <div class="head-actions">
+    <button type="button" class="motion-control" data-motion-control hidden aria-pressed="false"></button>
+    <a class="head-contact" href="${home?'#contact':base+'index.html#contact'}">Связаться ${arrow(16)}</a>
+  </div>
 </header>`;
 }
 
@@ -68,19 +81,6 @@ function footer(base = '') {
 const telegram = label => `<a class="pill" href="${contactHref}" ${external}><span>${esc(label)}</span>${arrow()}</a>`;
 const tags = project => `<ul class="tags" aria-label="Технологии">${project.stack.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 
-function feature(project, i) {
-  const { d, surface } = kit(project, esc, '');
-  return `<article id="cine-${project.slug}" class="feature-item" data-feature="${project.slug}">
-  <a class="feature-link" href="${see(project)}" style="--art-accent:${d.color};--art-ink:${d.ink}">
-    <div class="feature-view" data-reveal data-curtain data-parallax>${surface(i===0)}<span class="feature-arrow" aria-hidden="true">${arrow(27)}</span></div>
-    <div class="feature-caption">
-      <div><p class="meta">${esc(d.label)}</p><h3>${esc(project.name)}</h3></div>
-      <p>${esc(d.hook)}</p>
-    </div>
-  </a>
-</article>`;
-}
-
 function projectTile(project, i) {
   const { d, surface } = kit(project, esc, '');
   return `<article class="catalog-card" id="work-${project.slug}" data-card="${project.slug}" data-category="${project.category}">
@@ -91,45 +91,7 @@ function projectTile(project, i) {
   </article>`;
 }
 
-const home = `${head('Портфолио', 'Валерий Чарыгин. Дизайн и разработка интерактивных сайтов, веб-сервисов и приложений.', '', '', 'gt3rs-track.webp', true)}
-<body class="home" id="top">${header()}
-<main id="main-content">
-  <section class="hero shell" aria-labelledby="hero-title">
-    <div class="hero-stage" aria-hidden="true">
-      <div class="hero-glow"></div><div class="fallback-loop"><i></i><i></i><i></i></div>
-      <canvas id="portfolio-object"></canvas>
-      <span class="art-corner top-left"></span><span class="art-corner bottom-right"></span>
-    </div>
-    <div class="hero-copy">
-      <p class="meta hero-label"><span></span> Дизайн и разработка</p>
-      <h1 id="hero-title" aria-label="Валерий Чарыгин"><span><span>Валерий</span></span><span><span>Чарыгин<span class="hero-dot">.</span></span></span></h1>
-      <p class="hero-intro">Интерактивные сайты, веб-сервисы<br class="desk-break"> и приложения для Telegram.</p>
-      <a class="pill primary" href="#selected"><span>Смотреть работы</span>${down}</a>
-    </div>
-    <div class="hero-base"><span>Портфолио</span><a href="work.html">${n} проектов ${arrow(13)}</a><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false">Пауза анимации</button></div>
-  </section>
-  <section class="selected paper" id="selected" aria-labelledby="selected-title">
-    <div class="shell selected-main">
-      <div class="feature-index">
-        
-        <h2 id="selected-title">Избранные<br>работы<span class="accent-period">.</span></h2>
-        <nav class="feature-nav" aria-label="Избранные работы">${selected.map(slug=>{
-          const p=bySlug.get(slug);
-          return `<a href="#cine-${slug}" data-feature-link="${slug}"><span>${esc(p.name)}</span><i></i></a>`;
-        }).join('')}</nav>
-        <a class="text-arrow" href="work.html">Все ${n} проектов ${arrow(16)}</a>
-      </div>
-      <div class="feature-list">${selected.map((slug,i)=>feature(bySlug.get(slug),i)).join('')}</div>
-    </div>
-  </section>
-  <section class="about-strip shell" id="profile" aria-labelledby="profile-title">
-    <p class="meta">Обо мне</p>
-    <div><h2 id="profile-title" data-reveal>От интерфейса<br>до запуска.</h2><p>Учусь на бизнес-информатике в НИУ ВШЭ. Собираю сервисы целиком, от интерфейса и анимации до API и публикации. В команде развиваю <a class="prose-link" href="projects/lektoriy.html">Лекторий</a> — приложение для учебных материалов и конспектов.</p><a class="text-arrow" href="about.html">Опыт и технологии ${arrow(16)}</a></div>
-  </section>
-  <section class="contact-strip" id="contact"><div class="shell contact-content">
-    <h2 data-reveal>Обсудим<br>проект?</h2>${telegram('@'+contact.telegramUsername)}
-  </div></section>
-</main>${footer()}</body></html>`;
+const home = flight({head,header,footer,selected,bySlug,kit,esc,see,arrow,down,n,contactHref,contact});
 
 const catalog = `${head('Все проекты','Мои интерактивные сайты, сервисы, приложения и эксперименты.','','work.html','gt3rs-track.webp')}
 <body id="top" class="work">${header('', 'work')}

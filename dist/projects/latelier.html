@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111310">
+<meta name="theme-color" content="#06080e">
 <title>L’atelier / Pocket Chef — Валерий Чарыгин</title>
 <meta name="description" content="Кулинарный проект в двух версиях: облачный AI-шеф L’atelier и офлайн-приложение Pocket Chef, которое собирает рецепты из домашних продуктов.">
 <link rel="canonical" href="https://valorininfo.online/projects/latelier.html">
@@ -11,20 +11,27 @@
 
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/manrope-regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="../portfolio.css?v=8.1">
-<script defer src="../portfolio.js?v=8.1"></script>
-
+<link rel="stylesheet" href="../portfolio.css?v=9.0">
+<link rel="stylesheet" href="../project-motion.css?v=9.0">
+<link rel="stylesheet" href="../orbit.css?v=9.0">
+<script defer src="../portfolio.js?v=9.0"></script>
+<link rel="stylesheet" href="../chapter.css?v=9.0">
+<script defer src="../chapter.js?v=9.0"></script>
 </head>
 <body class="case" id="top" style="--case-accent:#dbe4a2">
 <a class="skip" href="#main-content">К содержанию</a>
 <div class="read-progress" aria-hidden="true"></div>
 <header class="site-head shell">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 26 26" width="26" height="26" fill="none" aria-hidden="true"><path d="M2 5h4l7 16h-4L2 5Zm17 0h5l-8 16-2-5 5-11Z" fill="currentColor"/><circle cx="13" cy="7" r="2" fill="currentColor"/></svg><span>VALORIN</span></a>
+  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#91dfff"/></svg></a>
   <nav class="head-links" aria-label="Главная навигация">
-    <a href="../work.html">Проекты</a>
+    <a class="shortlist" href="../index.html#selected">Избранное</a>
+    <a href="../work.html">Проекты<sup>17</sup></a>
     <a href="../about.html">Обо мне</a>
-    <a class="head-contact" href="../index.html#contact">Контакт <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </nav>
+  <div class="head-actions">
+    <button type="button" class="motion-control" data-motion-control hidden aria-pressed="false"></button>
+    <a class="head-contact" href="../index.html#contact">Связаться <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
 </header>
 <main id="main-content">
   <section class="shell case-lead">
@@ -34,13 +41,12 @@
       
       <a class="text-arrow" href="#case-story">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
     </div>
-    <figure class="case-art" data-hero-image><div class="art" data-art="latelier" data-art-type="diagram" style="--art-accent:#dbe4a2;--art-ink:#272a19"><div class="art-ui" aria-hidden="true">
-      <div class="art-device">
-        <div class="device-top"><span>L’atelier</span><i></i><i></i></div>
-        <div class="device-body"><div class="device-mark"><i></i><i></i><i></i><i></i></div>
-        <div class="device-caption"><span>Из списка запасов</span><strong>Рис · яйцо · лук</strong></div></div>
-        <div class="device-rail"><span class="current">Продукты</span><span class="">Подбор</span><span class="">Рецепт</span></div>
-      </div>
+    <figure class="case-art" data-hero-image><div class="art" data-art="latelier" data-art-type="diagram" style="--art-accent:#dbe4a2;--art-ink:#272a19"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Рис · яйцо · лук. Из списка запасов">
+      <div class="pm-stage" aria-hidden="true"><div class="pm-plate pm-move"><div class="pm-bowl">
+          <div class="pm-rice"></div><div class="pm-egg pm-move"><i></i></div>
+          <div class="pm-leaf pm-move" style="--leaf:0deg;--lag:-0.000s"></div><div class="pm-leaf pm-move" style="--leaf:61deg;--lag:-0.580s"></div><div class="pm-leaf pm-move" style="--leaf:122deg;--lag:-1.160s"></div><div class="pm-leaf pm-move" style="--leaf:183deg;--lag:-1.740s"></div><div class="pm-leaf pm-move" style="--leaf:244deg;--lag:-2.320s"></div><div class="pm-leaf pm-move" style="--leaf:305deg;--lag:-2.900s"></div>
+        </div></div><div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 01</small>
+        <strong>Рис<br>яйцо<br>лук</strong><small>Из списка запасов</small></div></div>
     </div></div><figcaption>Графическая иллюстрация сценария проекта.</figcaption></figure>
   </section>
   <div class="paper case-paper" id="case-story">
@@ -61,33 +67,30 @@
       </div>
     </div>
     <div class="study-scenes"><figure id="study-0" class="study-frame" data-frame="0">
-      <div class="study-media art" data-art="latelier" data-shot="0"><div class="art-ui" aria-hidden="true">
-      <div class="art-device">
-        <div class="device-top"><span>L’atelier</span><i></i><i></i></div>
-        <div class="device-body"><div class="device-mark"><i></i><i></i><i></i><i></i></div>
-        <div class="device-caption"><span>Из списка запасов</span><strong>Рис · яйцо · лук</strong></div></div>
-        <div class="device-rail"><span class="current">Продукты</span><span class="">Подбор</span><span class="">Рецепт</span></div>
-      </div>
+      <div class="study-media art" data-art="latelier" data-shot="0"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Рис · яйцо · лук. Из списка запасов">
+      <div class="pm-stage" aria-hidden="true"><div class="pm-plate pm-move"><div class="pm-bowl">
+          <div class="pm-rice"></div><div class="pm-egg pm-move"><i></i></div>
+          <div class="pm-leaf pm-move" style="--leaf:0deg;--lag:-0.000s"></div><div class="pm-leaf pm-move" style="--leaf:61deg;--lag:-0.580s"></div><div class="pm-leaf pm-move" style="--leaf:122deg;--lag:-1.160s"></div><div class="pm-leaf pm-move" style="--leaf:183deg;--lag:-1.740s"></div><div class="pm-leaf pm-move" style="--leaf:244deg;--lag:-2.320s"></div><div class="pm-leaf pm-move" style="--leaf:305deg;--lag:-2.900s"></div>
+        </div></div><div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 01</small>
+        <strong>Рис<br>яйцо<br>лук</strong><small>Из списка запасов</small></div></div>
     </div></div>
       <figcaption><strong>Продукты</strong><span>Пользователь выбирает продукты, которые уже есть.</span></figcaption>
     </figure><figure id="study-1" class="study-frame" data-frame="1">
-      <div class="study-media art" data-art="latelier" data-shot="1"><div class="art-ui" aria-hidden="true">
-      <div class="art-device">
-        <div class="device-top"><span>L’atelier</span><i></i><i></i></div>
-        <div class="device-body"><div class="device-mark"><i></i><i></i><i></i><i></i></div>
-        <div class="device-caption"><span>Подходит к продуктам</span><strong>Жареный рис</strong></div></div>
-        <div class="device-rail"><span class="">Продукты</span><span class="current">Подбор</span><span class="">Рецепт</span></div>
-      </div>
+      <div class="study-media art" data-art="latelier" data-shot="1"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. Жареный рис. Подходит к продуктам">
+      <div class="pm-stage" aria-hidden="true"><div class="pm-plate pm-move"><div class="pm-bowl">
+          <div class="pm-rice"></div><div class="pm-egg pm-move"><i></i></div>
+          <div class="pm-leaf pm-move" style="--leaf:0deg;--lag:-0.000s"></div><div class="pm-leaf pm-move" style="--leaf:61deg;--lag:-0.580s"></div><div class="pm-leaf pm-move" style="--leaf:122deg;--lag:-1.160s"></div><div class="pm-leaf pm-move" style="--leaf:183deg;--lag:-1.740s"></div><div class="pm-leaf pm-move" style="--leaf:244deg;--lag:-2.320s"></div><div class="pm-leaf pm-move" style="--leaf:305deg;--lag:-2.900s"></div>
+        </div></div><div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 02</small>
+        <strong>Жареный<br>рис</strong><small>Подходит к продуктам</small></div></div>
     </div></div>
       <figcaption><strong>Подбор</strong><span>Система сопоставляет ингредиенты с возможными блюдами.</span></figcaption>
     </figure><figure id="study-2" class="study-frame" data-frame="2">
-      <div class="study-media art" data-art="latelier" data-shot="2"><div class="art-ui" aria-hidden="true">
-      <div class="art-device">
-        <div class="device-top"><span>L’atelier</span><i></i><i></i></div>
-        <div class="device-body"><div class="device-mark"><i></i><i></i><i></i><i></i></div>
-        <div class="device-caption"><span>Шаги приготовления</span><strong>15 минут</strong></div></div>
-        <div class="device-rail"><span class="">Продукты</span><span class="">Подбор</span><span class="current">Рецепт</span></div>
-      </div>
+      <div class="study-media art" data-art="latelier" data-shot="2"><div class="pm-box" role="img" aria-label="L’atelier / Pocket Chef. 15 минут. Шаги приготовления">
+      <div class="pm-stage" aria-hidden="true"><div class="pm-plate pm-move"><div class="pm-bowl">
+          <div class="pm-rice"></div><div class="pm-egg pm-move"><i></i></div>
+          <div class="pm-leaf pm-move" style="--leaf:0deg;--lag:-0.000s"></div><div class="pm-leaf pm-move" style="--leaf:61deg;--lag:-0.580s"></div><div class="pm-leaf pm-move" style="--leaf:122deg;--lag:-1.160s"></div><div class="pm-leaf pm-move" style="--leaf:183deg;--lag:-1.740s"></div><div class="pm-leaf pm-move" style="--leaf:244deg;--lag:-2.320s"></div><div class="pm-leaf pm-move" style="--leaf:305deg;--lag:-2.900s"></div>
+        </div></div><div class="pm-chef"><small>Pocket Chef &nbsp; / &nbsp; 03</small>
+        <strong>15 мин</strong><small>Шаги приготовления</small></div></div>
     </div></div>
       <figcaption><strong>Рецепт</strong><span>Pocket Chef умеет делать подбор офлайн.</span></figcaption>
     </figure></div>
@@ -108,7 +111,7 @@
   </a>
 </main>
 <footer class="site-end paper"><div class="shell footer-row">
-  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 26 26" width="26" height="26" fill="none" aria-hidden="true"><path d="M2 5h4l7 16h-4L2 5Zm17 0h5l-8 16-2-5 5-11Z" fill="currentColor"/><circle cx="13" cy="7" r="2" fill="currentColor"/></svg><span>VALORIN</span></a>
+  <a class="brand" href="../index.html" aria-label="Valorin, главная"><svg class="brand-mark" viewBox="0 0 56 40" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M0 2H13L28 28L43 2H56L34 40H22Z"/><path d="M21 2H35L28 14Z" fill="#91dfff"/></svg><span>VALORIN</span></a>
   <a href="../credits.html">Материалы и авторство</a>
   <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram</a>
   <a href="#top">Наверх</a>
