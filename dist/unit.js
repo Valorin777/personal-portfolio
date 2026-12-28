@@ -93,7 +93,7 @@ void main(){
     vec2 grid=fract(pos*vec2(57.,57.))-.5;
     float dotLed=1.-smoothstep(.32,.53,length(grid));
     dotLed=mix(dotLed,.77,smoothstep(.004,.012,fwidth(pos.x)));
-    vec3 blue=mix(vec3(.002,.145,1.),vec3(1.,.015,.15),float(mood==2.)*joy);
+    vec3 blue=mix(vec3(1.,.165,.008),vec3(1.,.015,.15),float(mood==2.)*joy);
     float density=1.-smoothstep(-.005,.009,d);
     rgb+=blue*(1.9*exp(-abs(d)*19.)+.47*exp(-abs(d)*6.5));
     rgb+=(blue*1.9+vec3(.66,1.02,1.2))*(.25+.9*dotLed)*density;
@@ -126,7 +126,7 @@ function decal() {
   ctx.font = 'bold 30px monospace';
   ctx.textAlign = 'center';
   ctx.fillText('V A L O R I N', 0, 165);
-  ctx.fillStyle = '#1046ff';
+  ctx.fillStyle = '#ff5a14';
   ctx.fillRect(-44, -202, 88, 21);
   const t = new T.CanvasTexture(c);
   t.colorSpace = T.SRGBColorSpace;
@@ -187,11 +187,11 @@ function build() {
     rubber = mat(0x171b23, 0.08, 0.28),
     black = mat(0x080a11, 0.38, 0.07);
   const chrome = mat(0xfefeff, 0.98, 0.015),
-    blue = mat(0x0b45ff, 0.24, 0.046),
+    blue = mat(0xfd4312, 0.24, 0.046),
     wire = mat(0x12131a, 0, 0.09);
   const glass = mat(0x000000, 0, 0.032, 1),
     brand = mat(0xf3f4f4, 0.14, 0.08, 2),
-    led = mat(0x1678ff, 0, 0, 3);
+    led = mat(0xff6419, 0, 0, 3);
   function part(parent, x = 0, y = 0, z = 0) {
     const g = new T.Group();
     g.position.set(x, y, z);

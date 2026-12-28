@@ -368,17 +368,6 @@ a:hover .sign {
 .unit button:active {
   cursor: grabbing;
 }
-.shadow {
-  position: absolute;
-  width: min(34vw, 52svh);
-  height: 6%;
-  top: 85%;
-  left: 50%;
-  translate: -50% -50%;
-  background: radial-gradient(ellipse closest-side, #17295552, #39589f14 65%, transparent);
-  filter: blur(0.72vw);
-  border-radius: 50%;
-}
 .intro,
 .scroll,
 .reel-btn {
@@ -1923,14 +1912,6 @@ details:first-child summary {
     top: 16%;
     height: 24vw;
   }
-  .opening .unit {
-    width: min(99vw, 87svh);
-    top: 55%;
-  }
-  .shadow {
-    top: min(80%, calc(55% + 33vw));
-    width: 54vw;
-  }
   .credit,
   .open-case {
     bottom: 7%;
@@ -2079,16 +2060,6 @@ details:first-child summary {
   .opening h1 {
     top: max(14%, 81px);
     height: min(28vw, 15svh);
-  }
-  .opening .unit {
-    width: min(123vw, 75svh);
-    left: 48%;
-    top: 47.5%;
-  }
-  .shadow {
-    width: 69vw;
-    top: min(70%, calc(47% + 39vw));
-    filter: blur(1.8vw);
   }
   .intro {
     bottom: 15%;
@@ -2434,13 +2405,6 @@ details:first-child summary {
   }
 }
 @media (max-width: 680px) and (max-height: 690px) and (orientation: portrait) {
-  .opening .unit {
-    width: 71svh;
-    top: 46%;
-  }
-  .shadow {
-    top: 67%;
-  }
   .intro {
     bottom: 15.6%;
   }
@@ -2468,10 +2432,6 @@ details:first-child summary {
     top: calc(var(--bar) + 1vh);
     height: 29svh;
   }
-  .opening .unit {
-    width: 86svh;
-    top: 56%;
-  }
   .intro {
     bottom: 6%;
     text-align: left;
@@ -2497,10 +2457,6 @@ details:first-child summary {
   .preview {
     width: 10vw;
   }
-  .shadow {
-    top: 83%;
-    width: 29vw;
-  }
 }
 [data-still] *,
 [data-still] *:before,
@@ -2519,38 +2475,6 @@ details:first-child summary {
     animation: none !important;
     transition: none !important;
   }
-}
-/* Lens rings illuminate the disassembled view. */
-.ripple {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--radiance, 0);
-  background: radial-gradient(ellipse at 50% 50%, #fff 4%, #aac9ff 37%, #2364ff 86%);
-}
-.ripple i {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(69vw, 89svh);
-  aspect-ratio: 1;
-  border: 1px solid #fcffffcc;
-  border-radius: 50%;
-  translate: -50% -50%;
-  transform: rotate(var(--turn, 0deg)) scale(calc(0.1 + var(--radiance, 0) * 0.81));
-}
-.ripple i:first-child {
-  width: min(92vw, 121svh);
-  background: repeating-conic-gradient(#fff9 0deg 0.16deg, transparent 0.16deg 3deg);
-  mask-image: radial-gradient(closest-side, transparent 97%, black 97.1%);
-  border: none;
-}
-.ripple i:last-child {
-  width: min(92vw, 138svh);
-  border-style: dashed;
-}
-.opening[style] .unit[data-sleep] {
-  opacity: 0;
 }
 :is(.porsche, .wind, .okoshko, .jet) .display {
   letter-spacing: -0.056em;
@@ -2580,16 +2504,9 @@ details:first-child summary {
   translate: 86% -130%;
 }
 @media (min-aspect-ratio: 6/5) and (min-height: 521px) {
-  .opening .unit {
-    top: 58%;
-    width: min(63vw, 88svh);
-  }
   .opening h1 {
     height: min(19.6vw, 29.3svh);
     top: max(calc(var(--bar) + 1.4svh), 13.3%);
-  }
-  .shadow {
-    top: 85%;
   }
 }
 @media (max-aspect-ratio: 4/5) {
@@ -2615,15 +2532,6 @@ details:first-child summary {
   :is(.feature, .cinema) .porsche .bg {
     object-fit: fill;
   }
-  .ripple i {
-    width: 93vw;
-  }
-  .ripple i:first-child {
-    width: 135vw;
-  }
-  .ripple i:last-child {
-    width: 151vw;
-  }
 }
 @media (max-width: 680px) {
   :is(.feature, .cinema) .confirmed {
@@ -2631,22 +2539,6 @@ details:first-child summary {
   }
   :is(.feature, .cinema) .event {
     translate: -60% 180%;
-  }
-  .opening .unit {
-    width: min(118vw, 72svh);
-    top: 48.6%;
-  }
-  .shadow {
-    top: min(69%, calc(49% + 37vw));
-  }
-}
-@media (max-width: 680px) and (max-height: 690px) and (orientation: portrait) {
-  .opening .unit {
-    width: 69svh;
-    top: 46%;
-  }
-  .shadow {
-    top: 66.5%;
   }
 }
 @media (min-width: 901px) {
@@ -2689,13 +2581,4 @@ details:first-child summary {
 .feature .event,
 .cinema .event {
   opacity: var(--settle, 1);
-}
-@media (max-width: 680px) and (orientation: landscape) {
-  .opening .unit {
-    top: 55%;
-    width: 82svh;
-  }
-  .opening .shadow {
-    top: 81%;
-  }
 }

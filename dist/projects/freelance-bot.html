@@ -1,17 +1,19 @@
 <!doctype html><html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eff2f7"><title>Freelance Bot — Валерий Чарыгин</title>
+<meta name="theme-color" content="#09090a"><title>Freelance Bot — Валерий Чарыгин</title>
 <meta name="description" content="Telegram-бот читает каналы с заказами, оценивает релевантность через LLM и готовит черновики откликов."><link rel="canonical" href="https://valorininfo.online/projects/freelance-bot.html">
 <meta property="og:type" content="website"><meta property="og:url" content="https://valorininfo.online/projects/freelance-bot.html"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Freelance Bot — Валерий Чарыгин"><meta property="og:description" content="Telegram-бот читает каналы с заказами, оценивает релевантность через LLM и готовит черновики откликов.">
-<meta property="og:image" content="https://valorininfo.online/assets/share.webp">
+<meta property="og:image" content="https://valorininfo.online/assets/flight.webp">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <script>try{if((localStorage.getItem('v-motion')??(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'))==='off')document.documentElement.dataset.still=''}catch{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.still=''}</script>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="preload" href="../assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="../project-motion.css?v=12.0.0">
-<link rel="stylesheet" href="../kinetic.css?v=12.0.0">
-<script src="../gsap.min.js" defer></script><script src="../kinetic.js?v=12.0.0" defer></script></head>
+
+<link rel="stylesheet" href="../project-motion.css?v=13.0.0">
+<link rel="stylesheet" href="../kinetic.css?v=13.0.0">
+<link rel="stylesheet" href="../flight.css?v=13.0.0">
+<script src="../gsap.min.js" defer></script><script src="../kinetic.js?v=13.0.0" defer></script><script type="module" src="../flight.js?v=13.0.0"></script></head>
 <body class="case" id="top"><a href="#main-content" class="skip">К содержанию</a>
 <header class="topbar">
   <div class="top-left"><a aria-label="Valorin, главная" href="../index.html"><span class="sign"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg></span></a><span class="time">Москва <time></time></span></div>
@@ -19,12 +21,14 @@
   <div class="top-right"><button class="motion" hidden aria-label="Пауза анимации" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6Q6 2 7.5 2.8L22 11.1Q23.4 12 22 12.9L7.5 21.2Q6 22 6 20.4Z"/></svg></button>
   <a class="pill primary" href="#contact"><span>Связаться</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header><main id="main-content" tabindex="-1">
- <article class="study">
+ <article class="study" data-visual="bot">
+  <div class="marquee">
   <div class="shell case-head">
    <div class="crumb"><a href="../work.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg> Все проекты</a><span>Автоматизация поиска заказов</span></div>
    <div class="case-title"><h1 style="--chars:13">Freelance Bot</h1><a href="#frames" class="pill">Смотреть сценарий <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a></div>
   </div>
   <div class="cover"><div class="poster bot" aria-hidden="true"><div class="layers"><div class="ticket" style="--i:-2"><span>Бот</span><i></i><i></i></div><div class="ticket" style="--i:-1"><span>Сценарий</span><i></i><i></i></div><div class="ticket" style="--i:0"><span>Лендинг</span><i></i><i></i></div><div class="ticket" style="--i:1"><span>Магазин</span><i></i><i></i></div><div class="ticket" style="--i:2"><span>Сервис</span><i></i><i></i></div></div></div></div>
+  </div>
   <div class="overview shell" id="case-story">
    <div class="aside"><h2>О проекте</h2><ul class="tags"><li>Python</li><li>Telethon</li><li>aiogram</li><li>Anthropic API</li><li>Firestore</li></ul></div>
    <div><p class="lead">Telegram-бот читает каналы с заказами, оценивает релевантность через LLM и готовит черновики откликов.</p>

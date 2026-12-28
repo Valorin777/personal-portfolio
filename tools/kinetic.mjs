@@ -45,13 +45,13 @@ const num = (i) => String(i + 1).padStart(2, '0');
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
 const logo = `<span class="sign">${sign}</span>`;
 const scenes = order.slice(0, 4);
-const release = '12.0.0';
-function start(kind, title, descr, path, poster = 'share.webp') {
+const release = '13.0.0';
+function start(kind, title, descr, path, poster = 'flight.webp') {
   const b = kind === 'case' ? '../' : '';
   const name = esc(title + ' — Валерий Чарыгин');
   return `<!doctype html><html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#eff2f7"><title>${name}</title>
+<meta name="theme-color" content="#09090a"><title>${name}</title>
 <meta name="description" content="${esc(descr)}"><link rel="canonical" href="https://valorininfo.online/${path}">
 <meta property="og:type" content="website"><meta property="og:url" content="https://valorininfo.online/${path}"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="${name}"><meta property="og:description" content="${esc(descr)}">
 <meta property="og:image" content="https://valorininfo.online/assets/${esc(poster)}">
@@ -59,10 +59,12 @@ function start(kind, title, descr, path, poster = 'share.webp') {
 <script>try{if((localStorage.getItem('v-motion')??(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'))==='off')document.documentElement.dataset.still=''}catch{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.still=''}</script>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="preload" href="${b}assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-${['home', 'about'].includes(kind) ? '<link rel="preload" href="assets/v01.webp" as="image" fetchpriority="high"><link rel="modulepreload" href="unit.js?v=' + release + '"><link rel="modulepreload" href="three.module.min.js">' : ''}
+${kind === 'home' ? '<link rel="preload" href="assets/voyager.webp" as="image" fetchpriority="high"><link rel="preload" href="assets/dawn.webp" as="image" fetchpriority="high"><link rel="modulepreload" href="three.module.min.js">' : ''}
+${kind === 'about' ? '<link rel="preload" href="assets/v01.webp" as="image" fetchpriority="high"><link rel="modulepreload" href="unit.js?v=' + release + '"><link rel="modulepreload" href="three.module.min.js">' : ''}
 ${kind === 'case' ? '<link rel="stylesheet" href="../project-motion.css?v=' + release + '">' : ''}
 <link rel="stylesheet" href="${b}kinetic.css?v=${release}">
-<script src="${b}gsap.min.js" defer></script><script src="${b}kinetic.js?v=${release}" defer></script></head>
+<link rel="stylesheet" href="${b}flight.css?v=${release}">
+<script src="${b}gsap.min.js" defer></script><script src="${b}kinetic.js?v=${release}" defer></script><script type="module" src="${b}flight.js?v=${release}"></script></head>
 <body class="${kind}" id="top"><a href="#main-content" class="skip">К содержанию</a>
 <header class="topbar">
   <div class="top-left"><a aria-label="Valorin, главная" href="${kind === 'home' ? '#top' : b + 'index.html'}">${logo}</a><span class="time">Москва <time></time></span></div>
@@ -81,7 +83,7 @@ function end(b = '') {
 </footer></body></html>`;
 }
 function robot(bio = false) {
-  return `<div class="unit" ${bio ? 'data-bio' : ''}><img src="assets/v01.webp" alt="Робот V-01 в синих наушниках" width="1720" height="1720" fetchpriority="high"><canvas aria-hidden="true"></canvas>
+  return `<div class="unit" ${bio ? 'data-bio' : ''}><img src="assets/v01.webp" alt="Робот V-01 в наушниках" width="1720" height="1720" fetchpriority="high"><canvas aria-hidden="true"></canvas>
  <button type="button" aria-label="Робот V-01. Нажмите для смены эмоции, вращайте перетаскиванием или стрелками" aria-hidden="true" tabindex="-1"></button></div>`;
 }
 function phone() {
@@ -163,6 +165,8 @@ const choices = [
   ['RusJet', 'Сайт о частной авиации'],
   ['Окошко', 'Сервис онлайн-записи'],
 ];
+const motor =
+  '<button hidden class="motor" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Разобрать</span></button>';
 function home() {
   return (
     start(
@@ -175,8 +179,13 @@ function home() {
  <div class="theatre">
  <div class="stage">
   <section class="opening" aria-label="Знакомство">
+   <div class="terminator"></div>
+   <canvas class="dust" aria-hidden="true"></canvas>
    <h1 id="name"><span class="sr">VALORIN</span>${wordmark}</h1>
-   <div class="ripple" aria-hidden="true"><i></i><i></i><i></i></div><div class="shadow"></div>${robot()}
+   <svg class="tether" aria-hidden="true" width="100%" height="100%"><g fill="none" stroke-linecap="round"><path stroke="#271b1a" stroke-width="9"/><path stroke="#bc300e" stroke-width="6"/><path stroke="#ff9d5a" stroke-width="2.5"/><path stroke="#411e12" stroke-dasharray="1 4" stroke-width="6" opacity=".55"/><path stroke="#e5d6be" stroke-width="8" stroke-dasharray="11 340"/></g></svg>
+   <div class="flight"><img width="1254" height="1254" draggable="false" alt="" src="assets/voyager.webp" fetchpriority="high"><i></i></div>
+   <div class="burn"></div>
+   <button class="launch" hidden aria-label="Удерживайте для разгона или нажмите для перехода к проектам"><span></span>Удерживай для разгона</button>
    <div class="intro"><p>Валерий Чарыгин</p><span>Дизайнер и разработчик</span></div>
    <a class="scroll" href="#selected" aria-label="Избранные работы">${down}</a>
    <button class="reel-btn" aria-haspopup="dialog" aria-controls="reel" hidden aria-label="Смотреть шоурил, 18 секунд"><span class="preview"><img src="assets/cover-911.webp" alt="">${play}</span><span>Шоурил<small>00:18</small></span></button>
@@ -185,10 +194,11 @@ function home() {
     .map(
       (p, i) => `<section class="feature" ${i === 0 ? 'id="selected"' : ''} aria-label="${p.name}">
     <a class="project-link" aria-label="Открыть проект ${esc(p.name)}" href="${see(p)}">
-     ${scene(p, '', false, true)}
+     ${scene(p, '', i === 0, true)}
      <div class="credit"><span>${choices[i][1]}</span><h2>${choices[i][0]}</h2></div>
      <span class="open-case">Открыть проект ${arrow(24)}</span>
     </a>
+${!i ? motor : ''}
    </section>`,
     )
     .join('')}
@@ -242,16 +252,26 @@ function catalog() {
  ${Object.entries({ all: 'Все', ...categories })
    .map(([key, title]) => `<button data-group="${key}" aria-pressed="${key === 'all'}">${title}</button>`)
    .join('')}</div>
- <div class="layouts"><button aria-label="Плитка" data-layout="grid" aria-pressed="true"><svg viewBox="0 0 22 22" fill="currentColor"><path d="M2 2h8v8H2zm10 0h8v8h-8zM2 12h8v8H2zm10 0h8v8h-8z"/></svg></button><button aria-label="Список" data-layout="list" aria-pressed="false"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.5"><path d="M1 4h20M1 11h20M1 18h20"/></svg></button></div></div>
+ <div class="layouts"><button aria-label="Кинозал" data-layout="dial" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></svg></button><button aria-label="Плитка" data-layout="grid" aria-pressed="true"><svg viewBox="0 0 22 22" fill="currentColor"><path d="M2 2h8v8H2zm10 0h8v8h-8zM2 12h8v8H2zm10 0h8v8h-8z"/></svg></button><button aria-label="Список" data-layout="list" aria-pressed="false"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.5"><path d="M1 4h20M1 11h20M1 18h20"/></svg></button></div></div>
  <div class="works">${order
    .map(
      (
        p,
        i,
      ) => `<a class="card" id="work-${p.slug}" data-card="${p.slug}" data-category="${p.category}" href="${see(p)}">
- <div class="thumbnail">${scene(p, '', i < 2)}</div><h2>${esc(p.name)}</h2><span>${esc(directions[p.slug].label)}</span>${arrow(23)}</a>`,
+ <div class="thumbnail">${scene(p, '', i < 2, i === 2)}</div><h2>${esc(p.name)}</h2><span>${esc(directions[p.slug].label)}</span>${arrow(23)}</a>`,
    )
    .join('')}</div>
+  <div class="console" hidden>
+    <div class="readout"><span class="counter"></span><span class="kind"></span><a class="focus-link" aria-live="polite"></a></div>
+    <div class="controls"><button aria-label="Предыдущий проект" data-turn="-1">${arrow(29)}</button><button aria-label="Следующий проект" data-turn="1">${arrow(29)}</button></div>
+    <div class="turntable" role="group" aria-label="Выбор проекта">
+      <div class="scale"></div><div class="spindle">${order.map((p, i) => `<button data-index="${i}" aria-label="${esc(p.name)}"><img class="print" src="assets/dial/${p.slug}.webp" width="240" height="155" draggable="false" alt=""><span>${num(i)}</span></button>`).join('')}</div>
+      <i></i>
+    </div>
+    <a class="open-case">Открыть проект ${arrow(24)}</a>
+    ${motor}
+  </div>
  </section>` +
     end()
   );
@@ -290,12 +310,14 @@ function detail(p, i) {
   return (
     start('case', p.name, p.summary, see(p), p.image) +
     `
- <article class="study">
+ <article class="study" data-visual="${p.visual}">
+  <div class="marquee">
   <div class="shell case-head">
    <div class="crumb"><a href="../work.html">${down} Все проекты</a><span>${esc(p.type)}</span></div>
    <div class="case-title"><h1 style="--chars:${p.name.length}">${esc(p.name)}</h1>${shortcut}</div>
   </div>
-  <div class="cover">${scene(p, b, true, true)}</div>
+  <div class="cover">${scene(p, b, true, true)}</div>${p.visual === 'porsche' ? motor : ''}
+  </div>
   <div class="overview shell" id="case-story">
    <div class="aside"><h2>О проекте</h2><ul class="tags">${p.stack.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
    <div><p class="lead">${esc(p.summary)}</p>

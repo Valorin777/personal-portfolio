@@ -3,6 +3,12 @@
   const $ = (s) => document.querySelector(s),
     all = (s) => [...document.querySelectorAll(s)];
   const root = document.documentElement;
+  const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let explicit;
+  try {
+    explicit = localStorage.getItem('v-motion');
+  } catch {}
+  if (!explicit) root.toggleAttribute('data-still', systemMotion.matches);
   const reduced = () => root.hasAttribute('data-still');
   const gs = window.gsap;
   const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -28,6 +34,7 @@
   }
   motion.hidden = false;
   function setMood(off) {
+    explicit = off ? 'off' : 'on';
     root.toggleAttribute('data-still', off);
     try {
       localStorage.setItem('v-motion', off ? 'off' : 'on');
@@ -35,13 +42,20 @@
     refresh();
   }
   motion.onclick = () => setMood(!reduced());
-  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => setMood(e.matches));
-  const unit = $('.unit'),
+  function systemChange() {
+    if (explicit || systemMotion.matches === reduced()) return;
+    root.toggleAttribute('data-still', systemMotion.matches);
+    refresh();
+    document.dispatchEvent(new Event('systemmotion'));
+  }
+  systemMotion.addEventListener('change', systemChange);
+  addEventListener('pageshow', systemChange);
+  const unit = $('.unit') || $('.flight'),
     theatre = $('.theatre'),
     stage = $('.stage'),
     opening = $('.opening');
-  if (unit) {
-    import('./unit.js?v=12.0.0')
+  if (unit?.matches('.unit')) {
+    import('./unit.js?v=13.0.0')
       .then(({ mount }) => {
         mount(unit);
         const hit = unit.querySelector('button');
@@ -76,10 +90,13 @@
   function updateVideo() {
     for (const video of films) {
       const el = video.closest('.feature');
-      const visible = el && film ? chapter === sections.indexOf(el) : video.dataset.seen === 'true';
+      const visible =
+        el && film
+          ? chapter === sections.indexOf(el)
+          : video.dataset.seen === 'true' && !video.closest('.screen .card:not(.now)');
       if (
         !visible ||
-        matchMedia('(max-aspect-ratio: 4/5)').matches ||
+        (matchMedia('(max-aspect-ratio: 4/5)').matches && !video.closest('.cover,.screen')) ||
         reduced() ||
         document.hidden ||
         $('dialog[open]')
@@ -88,6 +105,7 @@
       else video.play().catch(() => {});
     }
   }
+  document.addEventListener('dialchange', updateVideo);
   const observer = new IntersectionObserver((items) => {
     for (const item of items) {
       const el = item.target;
@@ -102,13 +120,13 @@
     film = !!theatre && !reduced() && innerHeight >= 450;
     root.toggleAttribute('data-film', film);
     if (!theatre) return;
-    distance = (theatre.offsetHeight - stage.offsetHeight) / 4.35;
+    distance = Math.max(1, (theatre.offsetHeight - stage.offsetHeight) / 4.35);
     chapter = -2;
     if (!film) {
       for (const el of [
         opening,
         unit,
-        $('.shadow'),
+        $('.launch'),
         ...all('.feature,.feature .layers,.credit,.open-case,.opening h1,.intro,.scroll,.reel-btn'),
       ]) {
         el.removeAttribute('style');
@@ -118,7 +136,7 @@
       rail.hidden = true;
       unit.removeAttribute('data-sleep');
       unit.dispatchEvent(new Event('resume'));
-      opening.style.removeProperty('--radiance');
+      sections[0].querySelector('.motor').style.removeProperty('opacity');
     }
   }
   function jump(i, instant = false) {
@@ -127,24 +145,16 @@
   }
   function reveal(i, p) {
     if (p >= 1) return 'none';
-    if (i === 0) return 'circle(' + p * 74 + '% at 50% 52%)';
-    if (i === 1) {
-      const points = [];
-      for (let k = 0; k <= 40; k++) {
-        const x = k / 40;
-        const y =
-          1 -
-          p +
-          Math.sin(p * Math.PI) *
-            (0.25 * Math.sin(x * 5 - p * 4) + 0.036 * Math.sin(x * 29 + p * 8) + 0.013 * Math.sin(x * 68));
-        points.push(x * 100 + '% ' + y * 100 + '%');
-      }
-      return 'polygon(0 100%,' + points.join(',') + ',100% 100%)';
+    if (i < 2) return 'circle(' + p * 74 + '% at 50% ' + (i === 0 ? 50 : 43) + '%)';
+    if (i === 2) {
+      const k = 70 * p;
+      return (
+        'polygon(0 ' + (69 - k) + '%,100% ' + (31 - k) + '%,100% ' + (31 + k) + '%,0 ' + (69 + k) + '%)'
+      );
     }
-    if (i === 2) return 'polygon(0 0,' + p * 126 + '% 0,' + (p * 126 - 26) + '% 100%,0 100%)';
     return 'inset(' + (1 - p) * 49 + '% ' + (1 - p) * 49 + '% round ' + (1 - p) * 27 + 'vw)';
   }
-  const front = all('.intro,.scroll,.reel-btn');
+  const front = all('.intro,.scroll,.reel-btn,.launch');
   const frames = sections.map((el) => ({
     el,
     layer: el.querySelector('.layers'),
@@ -173,27 +183,27 @@
     }
     if (p <= 1.05) {
       unit.dataset.travel = Math.min(1, p).toFixed(4);
-      opening.style.setProperty('--radiance', ramp(p, 0.1, 0.54));
-      opening.style.setProperty('--turn', p * 180 + 'deg');
-      $('.shadow').style.opacity = 1 - ramp(p, 0, 0.68);
-      const h = opening.querySelector('h1');
-      h.style.transform = 'translateY(' + -ramp(p, 0, 0.68) * 115 + '%) scale(' + (1 + p * 0.27) + ')';
-      h.style.opacity = 1 - ramp(p, 0.1, 0.51);
+      opening.style.setProperty('--fly', ramp(p, 0, 0.54));
+      opening.style.setProperty('--heat', ramp(p, 0.34, 0.57));
       front.forEach((el) => (el.style.opacity = 1 - ramp(p, 0, 0.36)));
     }
     opening.style.visibility = p >= 1 ? 'hidden' : 'visible';
     for (const [i, { el, layer, copy, link }] of frames.entries()) {
       const age = p - i;
-      const t = ramp(age, i === 0 ? 0.52 : 0.32, 1);
+      const t = ramp(age, i === 0 ? 0.52 : i === 1 ? 0.44 : 0.32, 1);
       const show = t > 0 && (i === 3 || age < 2);
       el.style.visibility = show ? 'visible' : 'hidden';
       if (!show) continue;
+      el.dataset.age = age.toFixed(4);
+      el.style.setProperty('--in', t);
+      if (i === 1) el.style.setProperty('--cut', ramp(age, 1.18, 1.38));
       el.style.clipPath = reveal(i, t);
       layer.style.setProperty('--drift', Math.min(1, age - 1).toFixed(3));
       layer.style.setProperty('--zoom', 1 + (1 - t) * 0.39 + (i === 3 ? 0 : ramp(age, 1.22, 2) * 0.24));
       if (i === 3) booking(layer, age);
       const a = ramp(age, 0.75, 0.98) * (i < 3 ? 1 - ramp(age, 1.26, 1.54) : 1);
       copy.style.opacity = link.style.opacity = a;
+      if (!i) el.querySelector('.motor').style.opacity = a;
       copy.style.transform = 'translateY(' + (1 - a) * 55 + '%)';
       link.style.transform = 'translateY(' + (1 - a) * 95 + '%)';
       ticks[i].style.setProperty('--fill', clamp((age - 0.64) / 0.72));
@@ -253,9 +263,12 @@
     if (reduced()) {
       gs?.globalTimeline.clear();
       document.getAnimations().forEach((a) => a.cancel());
-      all('.mast-lift,.unit,.thumbnail,.sample,.case-title,h1,.topbar,.cover,.note p').forEach((el) =>
-        el.removeAttribute('style'),
-      );
+      all(
+        '.flight img,.mast-lift,.unit,.thumbnail,.sample,.case-title,h1,.topbar,.cover,.note p,.overview p,.specs h2,.story h2,.next strong',
+      ).forEach((el) => {
+        for (const key of ['transform', 'transform-origin', 'opacity', 'visibility'])
+          el.style.removeProperty(key);
+      });
       all('.layers').forEach((el) => el.removeAttribute('style'));
       fan?.style.removeProperty('--spread');
     }
@@ -287,6 +300,16 @@
     if (location.hash === '#selected') addEventListener('load', () => jump(1, true));
   }
   refresh();
+  if (theatre) {
+    new ResizeObserver(() => {
+      measure();
+      paint();
+    }).observe(theatre);
+    addEventListener('pageshow', () => {
+      measure();
+      paint();
+    });
+  }
   const reel = $('#reel');
   if (reel) {
     const play = $('.toggle'),
@@ -380,18 +403,22 @@
       for (const b of filters) b.setAttribute('aria-pressed', String(b.dataset.group === group));
       for (const b of layouts) b.setAttribute('aria-pressed', String(b.dataset.layout === mode));
       works.classList.toggle('list', mode === 'list');
+      archive.classList.toggle('screen', mode === 'dial');
+      $('.console').hidden = mode !== 'dial';
       for (const c of cards) c.hidden = group !== 'all' && c.dataset.category !== group;
       const shown = cards.filter((c) => !c.hidden);
       $('.archive h1 sup').textContent = shown.length;
+      archive.dispatchEvent(new Event('selection'));
       if (update) {
         const u = new URL(location.href);
         if (group === 'all') u.searchParams.delete('category');
         else u.searchParams.set('category', group);
-        if (mode === 'grid') u.searchParams.delete('view');
+        if (mode === 'dial') u.searchParams.delete('view');
         else u.searchParams.set('view', mode);
+        if (mode !== 'dial') u.searchParams.delete('project');
         u.hash = '';
         history.replaceState(null, '', u.href);
-        if (!reduced())
+        if (!reduced() && mode !== 'dial')
           shown.forEach((c, i) =>
             c.animate(
               [
@@ -411,7 +438,14 @@
     const q = new URLSearchParams(location.search);
     if (!q.has('category') && location.hash) q.set('category', location.hash.slice(1));
     if (filters.some((b) => b.dataset.group === q.get('category'))) group = q.get('category');
-    if (q.get('view') === 'list') mode = 'list';
+    if (['list', 'grid', 'dial'].includes(q.get('view'))) mode = q.get('view');
+    else if (!reduced() && !location.hash.startsWith('#work-')) mode = 'dial';
+    document.addEventListener('systemmotion', () => {
+      if (!new URL(location.href).searchParams.has('view') && !location.hash.startsWith('#work-')) {
+        mode = reduced() ? 'grid' : 'dial';
+        select();
+      }
+    });
     $('.filters').hidden = false;
     filters.forEach(
       (btn) =>
@@ -471,31 +505,29 @@
       gs.from(el, { ease: 'power4.out', duration: 1, clearProps: 'transform,opacity,visibility', ...vars });
     if (theatre) {
       rise('.mast-lift', { yPercent: 67, scaleY: 0.48, opacity: 0, stagger: 0.042, duration: 0.91 });
-      rise(unit, {
-        yPercent: 45,
-        rotation: -19,
+      gs.from('.flight img', {
+        duration: 2.1,
+        rotate: -21,
         scale: 0.54,
-        opacity: 0,
-        delay: 0.1,
-        duration: 1.26,
-        ease: 'back.out(1.18)',
+        yPercent: 12,
+        ease: 'power4.out',
+        clearProps: 'transform',
       });
     } else {
       const title = $('h1');
       rise(title, { y: 45, opacity: 0 });
       if (unit) rise(unit, { rotation: 32, scale: 0.6, opacity: 0 });
-      if (cover) rise(cover, { y: 50, opacity: 0 });
     }
     const enter = new IntersectionObserver(
       (items) => {
         for (const item of items)
-          if (item.isIntersecting) {
+          if (item.isIntersecting && !item.target.closest('.screen')) {
             enter.unobserve(item.target);
             if (!reduced()) rise(item.target, { yPercent: 11, rotation: 1.5, scale: 0.94, duration: 0.94 });
           }
       },
       { threshold: 0.08 },
     );
-    all('.sample,.card .thumbnail,.note p').forEach((el) => enter.observe(el));
+    all('.sample,.archive:not(.screen) .card .thumbnail,.note p').forEach((el) => enter.observe(el));
   }
 })();

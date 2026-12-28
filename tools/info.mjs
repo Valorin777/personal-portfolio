@@ -40,13 +40,13 @@ export function creditsContent(external) {
     [
       'Оформление',
       `
-      <p>Робот V-01 собран из трёхмерных деталей в <a href="assets/three-license.txt">Three.js</a>. За блики на стекле и светодиоды отвечает шейдер на GLSL. Для движения использованы GSAP и Web Animations API. В каталоге есть снимки проектов и иллюстрации интерфейсов.</p>
+      <p>Робот V-01 собран из трёхмерных деталей в <a href="assets/three-license.txt">Three.js</a>. За блики на стекле и светодиоды отвечает шейдер на GLSL. Для движения использованы GSAP и Web Animations API. В каталоге есть снимки проектов и иллюстрации интерфейсов. Космонавт и панорама планеты созданы с помощью генеративной графики. Трос, осколки и звёздные следы рассчитываются в браузере.</p>
       <p><a href="assets/Onest-OFL.txt">Onest</a> и Manrope распространяются по <a href="assets/Manrope-OFL.txt">лицензии SIL Open Font License</a>.</p>`,
     ],
     [
       'Porsche 911 GT3 RS',
       `
-      <p>Обложка Porsche и фоны интерактивной демонстрации созданы с помощью генеративной графики.</p>
+      <p>${ref('https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d', 'Porsche GT3 RS')} — Black Snow, ${ref('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}. Оптимизация и разбиение модели — parthgu / Garage. В портфолио изменены материалы, освещение, анимация деталей и камеры. <a href="assets/meshopt-license.txt">Meshoptimizer</a> декодирует геометрию. Статичная обложка и фоны созданы с помощью генеративной графики.</p>
       <p>В демонстрации использованы 3D-модель Black Snow под лицензией CC BY 4.0 и реальные записи двигателя 991 под CC BY 3.0.</p>
       <p>${ref('https://valorin777.github.io/gt3rs/credits.txt', 'Авторы модели и звука, лицензии и инструменты')}</p>`,
     ],

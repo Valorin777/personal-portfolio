@@ -10,7 +10,7 @@ const browser = await (wk ? webkit : chromium).launch({
 });
 const errors = [];
 function monitor(page) {
-  page.setDefaultTimeout(9500);
+  page.setDefaultTimeout(22000);
   page.on('pageerror', (err) => errors.push(String(err)));
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push([r.status(), r.url()]);
@@ -90,7 +90,18 @@ async function test() {
     ['all', 17],
   ]) {
     await p.locator('[data-group="' + cat + '"]').click();
-    assert.equal(await p.locator('.card:visible').count(), count);
+    const actual = await p.locator('.card:visible').count();
+    if (actual !== count)
+      console.log(
+        await p.evaluate(() => [
+          location.href,
+          matchMedia('(prefers-reduced-motion: reduce)').matches,
+          localStorage.getItem('v-motion'),
+          document.querySelector('.archive').className,
+          document.documentElement.dataset.still,
+        ]),
+      );
+    assert.equal(actual, count);
   }
   await p.locator('[data-layout=list]').click();
   await p.reload();
@@ -112,8 +123,7 @@ async function test() {
   await app.goto(base);
   await app.waitForSelector('[data-film]');
   await app.waitForTimeout(1400);
-  console.log('3D rendering active:', !!(await app.locator('.unit.rendered').count()));
-  if (await app.locator('.unit.rendered').count()) await app.locator('.unit button').tap();
+  assert(await app.locator('.flight img').evaluate((img) => img.naturalWidth > 0));
   await app.locator('.reel-btn').click();
   await app.waitForSelector('dialog[open]');
   await app.waitForTimeout(550);

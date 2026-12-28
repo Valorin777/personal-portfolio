@@ -1,0 +1,1289 @@
+:root {
+  --blue: #e03b0c;
+  --fire: #ff5a20;
+  --milk: #f3f1ec;
+  --ink: #101011;
+}
+html:is([data-film], :has(.screen)) {
+  background: #070708;
+}
+:is(.home, .about, .case, .work:has(.screen)) .topbar {
+  color: white;
+  --blue: var(--fire);
+}
+:is(.home, .about, .case, .work:has(.screen)) .motion {
+  background: #1b191859;
+  border: 1px solid #fff6;
+  backdrop-filter: blur(16px);
+}
+:is(.home, .about, .case, .work:has(.screen)) .motion:hover {
+  background: #ff5519;
+}
+:is(.home, .about, .case, .work:has(.screen)) .primary {
+  background: white;
+  color: #101011;
+}
+:is(.home, .about, .case, .work:has(.screen)) .primary:hover {
+  color: white;
+  background: #e54211;
+}
+.topbar nav a:after {
+  background: currentColor;
+}
+.home .opening {
+  isolation: isolate;
+  background: #050505;
+  color: #fff;
+  --fly: 0;
+  --heat: 0;
+  --boost: 0;
+  --size: min(61svh, 47vw);
+  --cy: 52%;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.terminator,
+.tether,
+.dust,
+.burn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.terminator {
+  inset: -1%;
+  background:
+    linear-gradient(transparent 65%, #030302bb 99%),
+    url(assets/dawn.webp) center center/100% 100% no-repeat;
+  background-color: #020202;
+  transform-origin: 75% 55%;
+}
+.opening h1#name {
+  height: min(20vw, 30svh);
+  top: 15.5%;
+  pointer-events: none;
+  opacity: calc(1 - var(--fly) * 1.45);
+  transform: scale(calc(1 + 0.83 * var(--fly) + var(--boost) * 0.23)) translateY(calc(-38% * var(--fly)));
+  color: #faf8f3;
+}
+.mast-band {
+  transform-box: fill-box;
+  transform-origin: 50%;
+  transform: translateY(calc(-44% * var(--fly))) rotate(calc(-9deg * var(--fly)));
+}
+.mast-band:nth-child(even) {
+  transform: translateY(calc(74% * var(--fly))) rotate(calc(17deg * var(--fly)));
+}
+.flight {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform-origin: 40% 11.8%;
+  pointer-events: none;
+  will-change: transform;
+}
+.flight img {
+  width: 100%;
+  height: auto;
+  transform-origin: 40% 11.8%;
+}
+.flight i {
+  position: absolute;
+  left: 40%;
+  top: 11.8%;
+  width: 35%;
+  height: 2%;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, #fff, #ff7738a9 13%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+.dust {
+  width: 100%;
+  height: 100%;
+}
+.burn {
+  background: radial-gradient(
+    closest-side,
+    #fffbe9 3%,
+    #ffb74e 19%,
+    #f44304f0 49%,
+    #b11a00ee 80%,
+    #150601fa 135%
+  );
+  opacity: var(--heat);
+  transform: scale(calc(0.12 + 1.1 * var(--heat)));
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  filter: blur(1vw);
+}
+.tether {
+  opacity: calc(1 - var(--fly) * 1.6);
+}
+.intro span {
+  color: #ddd9d2;
+}
+.home .scroll {
+  border-color: #ffffff75;
+  color: white;
+  background: #1114;
+}
+.home .scroll:hover {
+  background: var(--fire);
+}
+.launch {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  top: 87%;
+  font-size: clamp(12px, 0.94vw, 17px);
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  color: #fffbf6;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  touch-action: none;
+  padding: 12px;
+  cursor: pointer;
+  text-shadow: 0 1px 5px #000;
+}
+.launch span {
+  border-radius: 50%;
+  width: 1.55em;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle, #ff7835 20%, #250d04 24% 51%, transparent 55%),
+    conic-gradient(#ff681c calc(1turn * var(--boost)), #fff7 0);
+}
+.home :is(.intro, .scroll, .reel-btn) {
+  bottom: 4.7%;
+}
+.home .intro,
+.home .reel-btn {
+  filter: drop-shadow(0 1px 5px #090909);
+}
+.home .reel-btn .preview {
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px #fff5;
+}
+@media (min-aspect-ratio: 2/1) {
+  .launch {
+    top: 82%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .home .opening {
+    --size: min(57svh, 79vw);
+    --cy: 49%;
+  }
+  .opening h1#name {
+    top: 17%;
+    height: 22vw;
+  }
+  .terminator {
+    background-size:
+      100% 100%,
+      152% 89%;
+    background-position:
+      center,
+      65% 90%;
+  }
+}
+@media (max-aspect-ratio: 2/3) {
+  .home .opening {
+    --size: min(53svh, 94vw);
+    --cy: 48.7%;
+  }
+  .opening h1#name {
+    height: 27vw;
+    top: 16.5%;
+  }
+  .home .intro {
+    bottom: 11%;
+    left: 50%;
+    translate: -50% 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .home .intro p {
+    font-size: clamp(23px, 6.7vw, 39px);
+  }
+  .home .intro span {
+    font-size: 15px;
+  }
+  .home .scroll {
+    left: auto;
+    right: var(--pad);
+    translate: 0;
+    bottom: 2.5%;
+  }
+  .home .reel-btn {
+    left: var(--pad);
+    right: auto;
+    bottom: 2.5%;
+    font-size: 14px;
+    gap: 0.6em;
+  }
+  .home .reel-btn .preview {
+    width: 68px;
+  }
+  .home .launch {
+    top: 75%;
+    font-size: 12px;
+  }
+  .terminator {
+    background-size:
+      100% 100%,
+      192% 83%;
+    background-position:
+      center,
+      66% 82%;
+  }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 2/3) {
+  .launch {
+    top: 79%;
+  }
+  .opening h1#name {
+    top: 18%;
+  }
+  .home .intro p {
+    font-size: 21px;
+  }
+}
+@media (max-height: 680px) and (max-aspect-ratio: 2/3) {
+  .home .opening {
+    --size: min(46svh, 85vw);
+    --cy: 46%;
+  }
+  .home .launch {
+    top: 71%;
+  }
+  .home .intro {
+    bottom: 13%;
+  }
+}
+[data-still] :is(.launch, .tether, .dust) {
+  display: none;
+}
+/* The studio cyclorama and the rotating mechanical plate. */
+.porsche {
+  background: radial-gradient(ellipse at 53% 55%, #ffb35a -15%, #fe5213 38%, #e62905 68%, #790f04 114%);
+}
+.porsche .bg {
+  opacity: 0.29;
+  filter: grayscale(1);
+}
+.porsche .display {
+  font-weight: 850;
+  font-style: italic;
+  letter-spacing: -0.08em;
+  top: 33%;
+  color: #fff3dc;
+}
+.porsche .layers:before {
+  content: '';
+  position: absolute;
+  inset: 52% 0 0;
+  background: linear-gradient(#ac240580, #ff831e44 41%, #5007009c 97%);
+  mask-image: linear-gradient(transparent, black 16%);
+}
+.motor-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+:is(.cover, .feature, .screen) .motor-live .motor-view {
+  opacity: 1;
+}
+:is(.cover, .feature, .screen) .motor-live .car {
+  display: none;
+}
+:is(.cover, .feature):has(.motor-live) {
+  touch-action: pan-y pinch-zoom;
+}
+:is(.cover, .feature):has(.motor-live) .project-link,
+.cover:has(.motor-live) {
+  cursor: grab;
+}
+:is(.cover, .feature):has(.motor-live) .project-link:active,
+.cover:has(.motor-live):active {
+  cursor: grabbing;
+}
+.open-case {
+  cursor: pointer;
+}
+.motor {
+  position: absolute;
+  z-index: 3;
+  top: 14%;
+  right: var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 0.58em;
+  border-radius: 4em;
+  padding: 0.7em 1em;
+  color: white;
+  background: #151110a8;
+  backdrop-filter: blur(16px);
+  font-size: clamp(13px, 1vw, 20px);
+}
+.motor:hover,
+.motor[aria-pressed='true'] {
+  background: #121212;
+}
+.motor svg {
+  transition: transform 0.65s var(--ease);
+}
+.motor[aria-pressed='true'] svg {
+  transform: rotateX(180deg);
+}
+.feature:has(.wind):before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  background: white;
+  height: 2px;
+  box-shadow: 0 0 16px 3px #ff863f;
+  width: 120%;
+  top: 50%;
+  left: -10%;
+  rotate: -13deg;
+  pointer-events: none;
+  transform-origin: left;
+  scale: var(--cut, 0) 1;
+  opacity: calc((1 - var(--cut, 0)) * 3);
+}
+.feature .sol {
+  scale: calc(1.7 - 0.7 * var(--in, 1));
+}
+.feature .wind :is(.display, .ronin, .bg) {
+  opacity: calc(2.4 * var(--in, 1) - 0.68);
+}
+.feature .wind {
+  background: #ff3b0a;
+}
+@media (max-aspect-ratio: 4/5) {
+  :is(.cover, .feature, .screen) .porsche .display {
+    font-size: 25cqw;
+    top: 33%;
+    scale: 1 1.52;
+  }
+  .feature .motor {
+    top: 13%;
+    font-size: 12px;
+  }
+}
+/* A variable-pitch index of the actual scenes. */
+.work:has(.screen) .topbar,
+.case .topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(#050505a3, transparent);
+}
+.work:has(.screen) .topbar {
+  --blue: white;
+}
+.archive.screen {
+  height: 100svh;
+  min-height: 540px;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: #100f0e;
+  color: #fff;
+  isolation: isolate;
+  --dial: min(6.7vw, 10svh);
+  --dial-y: 4.7%;
+  --read: 20%;
+}
+.screen h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+.screen .filters {
+  position: absolute;
+  inset: var(--bar) var(--pad) auto;
+  margin: 0;
+  z-index: 5;
+  pointer-events: none;
+  align-items: center;
+  font-size: clamp(12px, 0.97vw, 21px);
+}
+.screen .filters button {
+  pointer-events: auto;
+  background: #0e0b0a65;
+  border: 1px solid #fff4;
+  color: white;
+  font-size: 1em;
+}
+.screen .filters button:hover {
+  border-color: white;
+}
+.screen .filters button[aria-pressed='true'] {
+  background: white;
+  color: #10100f;
+}
+.screen .groups {
+  gap: 0.38em;
+}
+.screen .works,
+.screen .card,
+.screen .thumbnail,
+.console {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.screen .works {
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+.screen .card {
+  visibility: hidden;
+  content-visibility: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.screen .card.now,
+.screen .card.leaving {
+  visibility: visible;
+  content-visibility: visible;
+}
+.screen .card.now {
+  z-index: 2;
+  cursor: grab;
+}
+.screen .card.now:active {
+  cursor: grabbing;
+}
+.screen .card.leaving {
+  pointer-events: none;
+  z-index: 1;
+}
+.screen .card > :not(.thumbnail) {
+  display: none;
+}
+.screen .card:hover .poster {
+  transform: none;
+}
+.screen .thumbnail {
+  aspect-ratio: auto;
+}
+.screen .poster .display {
+  top: 39%;
+}
+.screen .porsche .display {
+  font-size: min(23.5cqw, 38cqh);
+  top: 35%;
+}
+.screen .wind .ronin {
+  top: 61%;
+  height: min(89cqh, 76cqw);
+}
+.screen .jet .display {
+  top: 33%;
+}
+.screen .okoshko .app {
+  scale: 0.83;
+}
+.screen .porsche .car {
+  top: 52%;
+  scale: 0.93;
+}
+.screen .works:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0a090899, transparent 28%, transparent 57%, #060606b5 81%, #080706 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.console {
+  z-index: 4;
+  pointer-events: none;
+}
+.console :is(a, button, .turntable) {
+  pointer-events: auto;
+}
+.readout,
+.console .open-case {
+  position: absolute;
+  bottom: var(--read);
+  left: var(--pad);
+  color: white;
+  text-shadow: 0 1px 14px #0005;
+}
+.readout {
+  max-width: 70vw;
+  line-height: 1.04;
+}
+.readout span {
+  display: inline-block;
+  font-size: clamp(13px, 1.05vw, 23px);
+}
+.readout .counter {
+  font-variant-numeric: tabular-nums;
+  margin-right: 1em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.readout .kind {
+  border-left: 1px solid #fffa;
+  padding-left: 1em;
+}
+.focus-link {
+  display: block;
+  width: fit-content;
+  font-weight: 620;
+  font-size: clamp(34px, min(5.2vw, 8svh), 114px);
+  letter-spacing: -0.069em;
+  margin-top: 0.18em;
+}
+.console .open-case {
+  left: auto;
+  color: #121212;
+  text-shadow: none;
+}
+.controls {
+  position: absolute;
+  inset: 49% var(--pad) auto;
+  display: flex;
+  justify-content: space-between;
+  translate: 0 -50%;
+}
+.controls button {
+  width: clamp(46px, 4.35vw, 94px);
+  aspect-ratio: 1;
+  border: 1px solid #fff7;
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  background: #10080566;
+  transition: 0.35s;
+}
+.controls button:hover {
+  color: #111;
+  background: white;
+  scale: 1.1;
+}
+.controls button:first-child svg {
+  rotate: -135deg;
+}
+.controls button:last-child svg {
+  rotate: 45deg;
+}
+.console .motor {
+  top: calc(var(--bar) + 4em);
+}
+.screen .console .motor {
+  display: none;
+}
+.screen:has(.now .motor-live) .console .motor {
+  display: flex;
+}
+.turntable {
+  position: absolute;
+  inset: auto 0 0;
+  height: 18%;
+  isolation: isolate;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.spindle,
+.scale,
+.turntable > i {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  pointer-events: none;
+}
+.scale {
+  width: 175vw;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  translate: -50% -2.35%;
+  background: repeating-conic-gradient(#fff9 0 0.05deg, transparent 0.05deg 0.66deg);
+  mask-image: radial-gradient(closest-side, transparent 99.05%, #000 99.15%);
+  opacity: 0.84;
+}
+.spindle button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--dial);
+  height: calc(var(--dial) * 0.65);
+  translate: -50% -50%;
+  overflow: visible;
+  will-change: transform;
+  touch-action: none;
+}
+.spindle .print {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 3px;
+  outline: 1px solid #fff5;
+  filter: saturate(0.75);
+  transition:
+    filter 0.25s,
+    scale 0.25s;
+  pointer-events: none;
+}
+.spindle button:hover .print,
+.spindle button[aria-pressed='true'] .print {
+  scale: 1.09;
+  filter: none;
+  outline: 2px solid white;
+}
+.spindle button span {
+  position: absolute;
+  top: 118%;
+  left: 50%;
+  translate: -50% 0;
+  font: 500 clamp(10px, 0.84vw, 17px) Onest;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.065em;
+  opacity: 0.76;
+}
+.spindle button[aria-pressed='true'] span {
+  opacity: 1;
+  color: #ff8956;
+}
+.turntable > i {
+  width: 2px;
+  height: 15px;
+  background: #ff6828;
+  box-shadow: 0 0 9px #ff5b2a;
+  translate: -50% calc(-50% - var(--dial) * 0.52);
+}
+@media (min-aspect-ratio: 2/1) {
+  .archive.screen {
+    --dial: 9.4svh;
+    --read: 20%;
+  }
+  .screen .filters {
+    font-size: 12px;
+  }
+  .console .motor {
+    font-size: 12px;
+  }
+  .screen .porsche .display {
+    top: 38%;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .archive.screen {
+    --dial: min(15.8vw, 9.3svh);
+    --read: 19%;
+  }
+  .screen .card .porsche .display {
+    top: 34%;
+  }
+  .screen .card .wind .display {
+    scale: 1 1.6;
+    top: 39%;
+  }
+  .screen .card .wind .ronin {
+    height: min(75cqh, 118cqw);
+    top: 54%;
+  }
+  .screen .card .app {
+    font-size: min(1cqh, 1.5cqw);
+  }
+  .screen .card .jet .display {
+    font-size: 24cqw;
+  }
+  .screen .groups {
+    max-width: none;
+    gap: 0.32em;
+    flex-wrap: wrap;
+  }
+  .screen .turntable {
+    height: 15%;
+  }
+  .screen .scale {
+    width: 200vw;
+    translate: -50% -5.2%;
+    mask-image: radial-gradient(closest-side, transparent 98.35%, #000 98.56%);
+  }
+  .screen .controls button {
+    width: 42px;
+  }
+  .screen .controls button svg {
+    width: 22px;
+  }
+}
+@media (max-width: 740px) {
+  .archive.screen {
+    --pad: 4.5vw;
+  }
+  .screen .filters {
+    font-size: clamp(11px, 3vw, 14px);
+    gap: 0.6em;
+    align-items: flex-start;
+  }
+  .screen .filters button {
+    padding: 0.68em 0.81em;
+  }
+  .screen .groups {
+    flex-wrap: wrap;
+    max-width: 70%;
+    gap: 0.28em;
+  }
+  .screen .layouts {
+    gap: 0.18em;
+    font-size: 1em;
+  }
+  .screen .layouts button {
+    padding: 0.52em;
+    width: 2.55em;
+  }
+  .screen .console .motor {
+    top: calc(var(--bar) + 3.42em);
+    font-size: 12px;
+    padding: 0.53em 0.75em;
+  }
+  .readout {
+    max-width: 71%;
+    bottom: 18%;
+  }
+  .readout span {
+    font-size: 11px;
+    line-height: 1.24;
+  }
+  .readout .kind {
+    padding-left: 0.6em;
+    max-width: 67%;
+    vertical-align: bottom;
+  }
+  .readout .counter {
+    margin-right: 0.6em;
+  }
+  .focus-link {
+    font-size: clamp(25px, 6.8vw, 40px);
+    line-height: 1;
+  }
+  .console .open-case {
+    font-size: 0;
+    width: 47px;
+    height: 47px;
+    justify-content: center;
+    bottom: 18%;
+  }
+  .controls {
+    left: 2.3vw;
+    right: 2.3vw;
+  }
+  .screen .controls button {
+    width: 38px;
+    background: #11090454;
+  }
+  .archive:not(.screen) .filters {
+    flex-wrap: wrap;
+  }
+  .archive:not(.screen) .groups {
+    max-width: none;
+  }
+}
+/* Each work opens into its own full-frame title shot. */
+.marquee {
+  position: relative;
+  height: max(560px, 100svh);
+  isolation: isolate;
+  color: white;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+.marquee .cover {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+.marquee .cover:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#030303ab, transparent 30%, transparent 55%, #050403ce 94%);
+}
+.marquee .case-head {
+  position: absolute;
+  inset: var(--bar) var(--pad) 5.4%;
+  padding: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.marquee .crumb {
+  margin: 0;
+  align-items: flex-start;
+  text-shadow: 0 1px 5px #000a;
+}
+.marquee .crumb span {
+  max-width: 51%;
+}
+.marquee a {
+  pointer-events: auto;
+}
+.marquee .case-title {
+  align-items: flex-end;
+}
+.marquee .case-title h1 {
+  font-size: min(7vw, calc(112vw / var(--chars)), 12svh);
+  text-shadow: 0 1px 24px #0004;
+}
+.marquee .pill {
+  background: #fffcf6;
+  color: #111;
+  flex-shrink: 0;
+  margin: 0;
+}
+.marquee .pill:hover {
+  background: #fe5213;
+  color: #fff;
+}
+.marquee .motor {
+  top: calc(var(--bar) + 2.85em);
+}
+.marquee .porsche .display {
+  font-size: min(23.4cqw, 38cqh);
+  top: 35%;
+}
+.marquee .app {
+  scale: 0.86;
+}
+.marquee .wind .ronin {
+  top: 55%;
+  height: min(88cqh, 80cqw);
+}
+.marquee .jet .display {
+  top: 31%;
+}
+.study {
+  --case: #f15322;
+}
+.overview h3:before {
+  content: '';
+  width: 0.34em;
+  height: 0.34em;
+  background: var(--case);
+  display: inline-block;
+  margin: 0 0.4em 0.15em 0;
+  rotate: 45deg;
+}
+.tags li {
+  background: transparent;
+  border: 1px solid #2224;
+}
+.next > div:last-child {
+  background: #04040566;
+}
+.next .poster {
+  transition: transform 1.4s var(--ease);
+}
+.case .next:hover .poster {
+  transform: scale(1.25) rotate(-5deg);
+}
+#frames {
+  position: relative;
+  overflow: hidden;
+}
+.story {
+  position: relative;
+  z-index: 1;
+}
+.overview,
+.specs,
+.practices,
+.note {
+  background: #f3f1ec;
+}
+.profile {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 82% 55%, #6e2412, transparent 48%), linear-gradient(115deg, #070707, #191716);
+}
+.profile .pill {
+  color: #141311;
+  background: #f7f5ef;
+}
+.profile .pill:hover {
+  background: var(--fire);
+  color: white;
+}
+.profile:before,
+.profile:after {
+  content: '';
+  position: absolute;
+  left: 74%;
+  top: 50%;
+  width: 43vw;
+  aspect-ratio: 1;
+  border: 1px solid #f6713e6e;
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.profile:after {
+  width: 53vw;
+  border: none;
+  background: repeating-conic-gradient(#ff6625aa 0deg 0.12deg, transparent 0.13deg 2deg);
+  mask-image: radial-gradient(closest-side, transparent 97%, #000 97.1%);
+  animation: orbit 80s linear infinite;
+}
+@keyframes orbit {
+  to {
+    rotate: 1turn;
+  }
+}
+footer#contact {
+  background: radial-gradient(ellipse at var(--light, 65%) 136%, #ffa441, #ff4607 50%, #9f2007 100%);
+}
+.home .discover {
+  background: #0d0d0e;
+  color: #f6f4f1;
+}
+.discover .all:hover {
+  color: #ff713d;
+}
+.home .note {
+  background: #0d0d0e;
+  color: #fff;
+}
+.home .note a:not(.pill) {
+  color: #ff713d;
+}
+.home .note .pill {
+  background: white;
+  color: #111;
+}
+.home .note .pill:hover {
+  background: #fd5a1b;
+  color: white;
+}
+.screen .readout {
+  --read: 20%;
+}
+.screen .filters .groups button,
+.screen .filters .layouts button {
+  font-size: inherit;
+}
+.screen .filters .groups button {
+  padding: 0.69em 1em;
+}
+.screen .filters .layouts {
+  align-items: center;
+}
+.screen .card .porsche .display,
+.marquee .porsche .display,
+.feature .porsche .display {
+  letter-spacing: -0.061em;
+  word-spacing: 0.06em;
+}
+.screen .motor,
+.feature .motor {
+  border: 1px solid #fff3;
+}
+@media (min-aspect-ratio: 5/4) {
+  .screen .readout {
+    --read: 18.8%;
+  }
+  .screen .readout .focus-link {
+    font-size: min(4.5vw, 7.2svh);
+  }
+  .marquee .case-title h1 {
+    max-width: 68vw;
+  }
+  .screen .card .porsche .motor-view {
+    transform: translateY(-2%) scale(0.91);
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .marquee .case-title {
+    align-items: flex-start;
+    gap: 1.6em;
+  }
+  .marquee .case-title h1 {
+    font-size: min(10vw, calc(154vw / var(--chars)), 9svh);
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .marquee .case-title {
+    gap: 1.2em;
+  }
+  .marquee .cover .porsche .display {
+    top: 32%;
+    font-size: 25cqw;
+  }
+  .marquee .porsche .motor-view {
+    transform: translateY(-3%);
+  }
+  .marquee .wind .display {
+    top: 32%;
+    scale: 1 1.36;
+  }
+  .marquee .wind .ronin {
+    height: min(68cqh, 120cqw);
+    top: 48%;
+  }
+  :is(.marquee, .screen .card) .sol {
+    width: min(80cqw, 53cqh);
+    top: 40%;
+  }
+  .marquee .jet .display {
+    font-size: 24cqw;
+  }
+  .marquee .app {
+    scale: 0.81;
+    font-size: min(0.8cqh, 1.52cqw);
+  }
+  :is(.marquee, .screen .card) .jet .bg {
+    object-position: 32% center;
+  }
+  :is(.marquee, .screen .card) .jet video {
+    object-position: 32% center;
+  }
+  .marquee .okoshko .display {
+    top: 27%;
+  }
+  .marquee .cover .app {
+    top: -6%;
+  }
+  .marquee .cover .car {
+    top: 48%;
+  }
+}
+@media (max-width: 740px) {
+  .profile:before,
+  .profile:after {
+    left: 50%;
+    top: calc(var(--bar) + 78vw);
+    width: 94vw;
+  }
+  .profile:after {
+    width: 112vw;
+  }
+  .screen .filters .groups button {
+    font-size: clamp(11px, 3vw, 13px);
+    padding: 0.69em 0.83em;
+  }
+  .screen .filters .layouts button {
+    width: 2.55em;
+  }
+  .marquee .case-title .pill {
+    font-size: 14px;
+  }
+  .marquee .crumb {
+    font-size: 12px;
+  }
+  .marquee .motor {
+    font-size: 12px;
+    top: calc(var(--bar) + 3.8em);
+  }
+}
+@media (max-width: 420px) {
+  .screen .filters .groups {
+    max-width: 67%;
+  }
+  .screen .filters .groups button {
+    padding: 0.64em 0.75em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-still])::view-transition-group(frame) {
+    animation-duration: 0.84s;
+    animation-timing-function: cubic-bezier(0.68, 0.02, 0.08, 1);
+  }
+  :root:not([data-still])::view-transition-old(frame) {
+    animation: frameOut 0.8s both;
+  }
+  :root:not([data-still])::view-transition-new(frame) {
+    animation: frameIn 0.82s both;
+  }
+}
+@keyframes frameOut {
+  0% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+@keyframes frameIn {
+  from {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.embers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sol.north {
+  clip-path: polygon(0 0, 100% 0, 100% 29%, 0 71.2%);
+  margin-left: calc(6cqw * var(--slice, 0));
+  margin-top: calc(-4cqh * var(--slice, 0));
+}
+.sol.south {
+  clip-path: polygon(0 71%, 100% 28.8%, 100% 100%, 0 100%);
+  margin-left: calc(-6cqw * var(--slice, 0));
+  margin-top: calc(4cqh * var(--slice, 0));
+}
+.cover .phone :is(.hours b, .week span, .book) {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.cover .phone :is(.hours b:not(.picked), .week span:not(.picked) b) {
+  background: #f3e7e9;
+  color: #341c2c;
+}
+.cover .phone :is(.hours b.picked, .week span.picked b) {
+  background: #b24461;
+  color: white;
+}
+.cover .phone :is(.hours b:hover, .week span:hover b) {
+  box-shadow: 0 0 0 0.11em #b24461;
+}
+.screen .card.now .confirmed {
+  animation: confirm 3.8s var(--ease) infinite;
+}
+@keyframes confirm {
+  0%,
+  9% {
+    scale: 0.5;
+    opacity: 0;
+  }
+  27%,
+  92% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.84;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  :is(.marquee, .screen .card) .app .confirmed {
+    translate: 61% -170%;
+  }
+  :is(.marquee, .screen .card) .app .event {
+    translate: -60% 174%;
+  }
+  .screen .card .porsche .motor-view {
+    transform: scale(1.055);
+  }
+  .screen .controls {
+    top: 64%;
+    inset-inline: var(--pad);
+  }
+}
+.theatre {
+  overflow-anchor: none;
+}
+.cover .app [role='button']:focus-visible {
+  outline: 2px solid #aa1020;
+}
+.cover .app .app-name {
+  font-size: 3.3em;
+}
+@media (min-width: 681px) and (max-width: 900px) {
+  .home .reel-btn {
+    font-size: 15px;
+  }
+  .home .intro p {
+    font-size: 23px;
+  }
+  .home .intro span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 680px) and (min-aspect-ratio: 2/3) and (min-height: 521px) {
+  .home .intro {
+    bottom: 12%;
+    text-align: left;
+    width: auto;
+  }
+  .home .intro p {
+    font-size: 23px;
+  }
+  .home .launch {
+    top: 73%;
+  }
+}
+
+.screen .card:not(.now):not(.leaving) * {
+  animation-play-state: paused !important;
+}
+.rings {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  translate: -50% -50%;
+  width: min(97cqw, 136cqh);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+:root:not([data-still]) :is(.cover, .screen .now) .rings {
+  display: block;
+}
+:root:not([data-still]) :is(.cover, .screen .now) .rotating .sphere {
+  display: none;
+}
+:is(.cover, .screen .card) .orbit .display {
+  font-size: min(28cqw, 49cqh);
+  top: 45%;
+  color: #e5e9ff;
+}
+@media (max-aspect-ratio: 4/5) {
+  .rings {
+    width: 128cqw;
+  }
+}
+@media (max-width: 375px) and (max-height: 680px) {
+  .screen .card .porsche .display {
+    top: 35%;
+    scale: 1 1.33;
+  }
+  .screen .controls {
+    top: 65%;
+  }
+  .screen .console .motor {
+    font-size: 11px;
+    top: calc(var(--bar) + 3.2em);
+  }
+}

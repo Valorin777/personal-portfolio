@@ -55,9 +55,9 @@ for(const f of files){
  if(!sitemap.includes('<loc>'+canonical+'</loc>')||!html.includes('rel="canonical" href="'+canonical+'"'))errors.push(id+' canonical or sitemap entry missing');
  const share=html.match(/property="og:image" content="https:\/\/valorininfo\.online\/(.*?)"/)?.[1];
  if(!share||!existsSync(resolve(root,share)))errors.push(id+' missing preview image');
- if(!html.includes('kinetic.js?')||!html.includes('kinetic.css?'))errors.push(id+' missing active UI');
+ if(!html.includes('flight.js?')||!html.includes('flight.css?')||!html.includes('kinetic.js?')||!html.includes('kinetic.css?'))errors.push(id+' missing active UI');
 }
-for(const f of ['three.module.min.js','assets/onest-cyrillic-wght-normal.woff2','assets/onest-latin-wght-normal.woff2','assets/v01.webp','unit.js'])if(!existsSync(resolve(root,f)))errors.push(f+' required by the scene');
+for(const f of ['three.module.min.js','assets/onest-cyrillic-wght-normal.woff2','assets/onest-latin-wght-normal.woff2','assets/v01.webp','unit.js','flight.css','flight.js','debris.js','rings.js','rs.js','rubber.js','finish.js','meshopt_decoder.module.js','assets/rs.glb','assets/meshopt-license.txt','assets/occlusion.bin','assets/voyager.webp','assets/dawn.webp'])if(!existsSync(resolve(root,f)))errors.push(f+' required by the scene');
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(`Checked ${files.length} pages: local links, assets, fragments, headings, IDs, source contact links and motion scripts; ${data.length} catalog entries.`);
 
