@@ -1,10 +1,10 @@
 {
   "name": "valorin-personal-portfolio",
-  "version": "13.0.1",
+  "version": "14.0.0",
   "private": true,
-  "description": "Valerii Charygin \u2014 independent personal portfolio",
+  "description": "Valerii Charygin — independent personal portfolio",
   "scripts": {
-    "check": "node --check dist/flight.js && node --check dist/debris.js && node --check dist/rs.js && node --check dist/finish.js && node --check dist/rubber.js && node --check dist/rings.js && node --check dist/unit.js && node --check dist/kinetic.js && node tools/check-site.mjs && node tools/check-copy.mjs && node tools/check-public-output.mjs",
+    "check": "node --check dist/kinetics.js && node --check dist/aperture.js && node --check dist/details.js && node --check dist/swift.js && node --check dist/flock.js && node --check dist/plumage.js && node --check dist/stream.js && node --check dist/rs.js && node --check dist/finish.js && node --check dist/rubber.js && node --check dist/rings.js && node tools/check-site.mjs && node tools/check-copy.mjs && node tools/check-public-output.mjs",
     "build": "npm run check",
     "generate": "node tools/kinetic.mjs",
     "test:browser": "node tools/browser-test.mjs && node tools/flight-test.mjs"

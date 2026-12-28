@@ -20,11 +20,16 @@ async function sizeCheck(page) {
   const failed = await page.evaluate(async () => {
     await document.fonts.ready;
     const problems = [];
+    const mast = document.querySelector('.mast');
+    const lead = document.querySelector('.biography,.identity');
+    if (lead && lead.getBoundingClientRect().top < mast.getBoundingClientRect().bottom - 1)
+      problems.push('Overlapping heading and navigation');
     if (document.documentElement.scrollWidth > innerWidth + 1)
       problems.push('overflow ' + document.documentElement.scrollWidth + '/' + innerWidth);
     for (const el of document.querySelectorAll(
-      'h1,h2,.case-title .pill,.topbar>*,.talk,.profile p,.steps button,.credit,.footline,.address,.card h2',
+      'h1,h2,.case-title .pill,.mast>*,.talk,.profile p,.steps button,.credit,.footline,.address,.card h2',
     )) {
+      if (!el.getClientRects().length || el.matches('.skip')) continue;
       const r = el.getBoundingClientRect();
       if (r.left < -2 || r.right > innerWidth + 2 || el.scrollWidth > el.clientWidth + 3)
         problems.push([
@@ -64,7 +69,10 @@ async function test() {
     if (broken.length) errors.push(broken);
     for (const [width, height] of [
       [320, 568],
+      [667, 375],
       [390, 844],
+      [752, 828],
+      [780, 870],
       [768, 1024],
       [1024, 768],
       [1440, 900],
@@ -89,85 +97,45 @@ async function test() {
     ['experiments', 4],
     ['all', 17],
   ]) {
-    await p.locator('[data-group="' + cat + '"]').click();
-    const actual = await p.locator('.card:visible').count();
-    if (actual !== count)
-      console.log(
-        await p.evaluate(() => [
-          location.href,
-          matchMedia('(prefers-reduced-motion: reduce)').matches,
-          localStorage.getItem('v-motion'),
-          document.querySelector('.archive').className,
-          document.documentElement.dataset.still,
-        ]),
-      );
+    await p.locator('[data-filter="' + cat + '"]').click();
+    const actual = await p.locator('[data-card]:visible').count();
     assert.equal(actual, count);
   }
-  await p.locator('[data-layout=list]').click();
-  await p.reload();
-  assert(await p.locator('.works.list').count());
-  await p.setViewportSize({ width: 375, height: 720 });
-  await sizeCheck(p);
-  await p.locator('.card').first().click();
-  await p.waitForURL(/porsche-911-gt3-rs/);
-  await p.locator('.next').click();
-  await p.waitForURL(/last-wind/);
+  await p.goto(base + 'index.html');
+  assert.equal(await p.locator('[data-card]:visible').count(), 17);
+  assert.equal(await p.locator('.rendered').count(), 0);
   await p.close();
-  const app = await browser.newPage({
+  const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  monitor(plain);
+  for (const path of ['', 'work.html', 'projects/okoshko.html']) {
+    await plain.goto(base + path);
+    if (path.startsWith('projects/')) assert.equal(await plain.locator('[data-frame]:visible').count(), 3);
+    else assert.equal(await plain.locator('[data-card]:visible').count(), 17);
+  }
+  await plain.close();
+  const fallback = await browser.newPage({
     viewport: { width: 390, height: 844 },
-    hasTouch: true,
-    isMobile: true,
     reducedMotion: 'no-preference',
   });
-  monitor(app);
-  await app.goto(base);
-  await app.waitForSelector('[data-film]');
-  await app.waitForTimeout(1400);
-  assert(await app.locator('.flight img').evaluate((img) => img.naturalWidth > 0));
-  await app.locator('.reel-btn').click();
-  await app.waitForSelector('dialog[open]');
-  await app.waitForTimeout(550);
-  await app.locator('.toggle').click();
-  assert(await app.locator('#reel.stopped').count());
-  await app.locator('input').evaluate((input) => {
-    input.value = 13.1;
-    input.dispatchEvent(new Event('input'));
+  monitor(fallback);
+  await fallback.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return /webgl/.test(type) ? null : get.call(this, type, ...args);
+    };
   });
-  assert.equal(await app.locator('output').innerText(), '00:13');
-  await app.locator('.close').click();
-  await app.locator('.motion').click();
-  assert(!(await app.locator('[data-film]').count()));
-  await app.reload();
-  assert(await app.locator('[data-still]').count());
-  await app.locator('.motion').click();
-  await app.locator('.scroll').click();
-  for (let i = 0; i < 4; i++) {
-    if (i) await app.locator('.ticks button').nth(i).click();
-    await app.waitForFunction((n) => document.querySelector('.rail b').textContent === '0' + n, i + 1);
-    await app.waitForTimeout(450);
-    assert.equal(await app.locator('.feature:not([inert])').count(), 1);
-  }
-  await app.locator('.feature:not([inert]) a').click();
-  await app.waitForURL(/okoshko/);
-  await app.goBack();
-  await app.waitForSelector('.feature:not([inert])');
-  await app.locator('.address').scrollIntoViewIfNeeded();
-  assert.equal(await app.locator('.address').getAttribute('href'), 'https://t.me/valorinin');
-  await app.close();
-  const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
-  monitor(plain);
-  await plain.goto(base);
-  assert.equal(await plain.locator('.project-link:visible').count(), 4);
-  await plain.locator('.project-link').first().click();
-  await plain.waitForURL(/porsche-911/);
-  assert.equal(await plain.locator('[data-frame]:visible').count(), 3);
-  await plain.close();
+  await fallback.goto(base);
+  await fallback.waitForSelector('.rest[src$="wingbeat.webp"]');
+  await fallback.locator('.rest').evaluate((image) => image.decode());
+  assert.equal(await fallback.locator('[data-card]:visible').count(), 17);
+  await fallback.locator('.motion').click();
+  await fallback.waitForSelector('.rest[src$="swift.webp"]');
+  await fallback.close();
 }
 try {
   await test();
+  assert.deepEqual(errors, []);
+  console.log('Reduced motion, grid, all filters, 51 frames, no-JS routes and responsive layout passed.');
 } finally {
-  console.log(JSON.stringify(errors, null, 1).slice(0, 3600));
   await browser.close();
 }
-assert.equal(errors.length, 0);
-console.log('Passed catalog, cases, showreel, motion, touch navigation and no-script tests.');

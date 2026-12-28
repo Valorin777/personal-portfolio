@@ -1,30 +1,28 @@
 <!doctype html><html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090a"><title>Главный герой — Валерий Чарыгин</title>
+<meta name="theme-color" content="#e8eef2"><title>Главный герой — Валерий Чарыгин</title>
 <meta name="description" content="Браузерная 3D-история и эксперимент с персональным подарком: знакомые места, голоса и памятные детали становятся частью игрового мира."><link rel="canonical" href="https://valorininfo.online/projects/glavny-geroy.html">
 <meta property="og:type" content="website"><meta property="og:url" content="https://valorininfo.online/projects/glavny-geroy.html"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Главный герой — Валерий Чарыгин"><meta property="og:description" content="Браузерная 3D-история и эксперимент с персональным подарком: знакомые места, голоса и памятные детали становятся частью игрового мира.">
-<meta property="og:image" content="https://valorininfo.online/assets/glavny-geroy-cafe.jpg">
+<meta property="og:image" content="https://valorininfo.online/assets/plates/glavny-geroy.webp">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
 <script>try{if((localStorage.getItem('v-motion')??(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'))==='off')document.documentElement.dataset.still=''}catch{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.still=''}</script>
 <style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="preload" href="../assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
+<link rel="stylesheet" href="../project-motion.css?v=14.0.0"><link rel="stylesheet" href="../details.css?v=14.0.0"><script src="../gsap.min.js" defer></script><script type="module" src="../details.js?v=14.0.0"></script>
 
-<link rel="stylesheet" href="../project-motion.css?v=13.0.1">
-<link rel="stylesheet" href="../kinetic.css?v=13.0.1">
-<link rel="stylesheet" href="../flight.css?v=13.0.1">
-<script src="../gsap.min.js" defer></script><script src="../kinetic.js?v=13.0.1" defer></script><script type="module" src="../flight.js?v=13.0.1"></script></head>
+<link rel="preload" href="../assets/playfair-display-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../aperture.css?v=14.0.0">
+<script type="module" src="../aperture.js?v=14.0.0"></script></head>
 <body class="case" id="top"><a href="#main-content" class="skip">К содержанию</a>
-<header class="topbar">
-  <div class="top-left"><a aria-label="Valorin, главная" href="../index.html"><span class="sign"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg></span></a><span class="time">Москва <time></time></span></div>
-  <nav aria-label="Основное меню"><a href="../work.html" >Проекты<sup>17</sup></a><a href="../about.html" >Обо мне</a></nav>
-  <div class="top-right"><button class="motion" hidden aria-label="Пауза анимации" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6Q6 2 7.5 2.8L22 11.1Q23.4 12 22 12.9L7.5 21.2Q6 22 6 20.4Z"/></svg></button>
-  <a class="pill primary" href="#contact"><span>Связаться</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<header class="mast"><a aria-label="Valorin, главная" href="../index.html"><span class="brand"><svg viewBox="0 0 52 41" fill="currentColor" aria-hidden="true"><path d="M22 30C19 16 13 12 0 9c5 7 11 22 19 29C24 39 27 35 31 29L52 0C37 1 32 7 22 30Z"/><path d="M22 23C19 12 15 8 6 3 19 3 23 7 26 13Z"/></svg><b>VALORIN</b></span></a>
+<nav aria-label="Основное меню"><a href="../work.html" >Работы<sup>17</sup></a><a href="../about.html" >Обо мне</a></nav>
+<div><button class="motion" hidden aria-pressed="false" aria-label="Остановить движение"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 3l15 9-15 9z"/></svg></button><a href="#contact" class="contact-link">Связаться <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </header><main id="main-content" tabindex="-1">
  <article class="study" data-visual="hero">
-  <div class="marquee">
+  <div class="spread">
   <div class="shell case-head">
-   <div class="crumb"><a href="../work.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg> Все проекты</a><span>Браузерный игровой прототип</span></div>
+   <div class="crumb"><a href="../work.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg> Все работы</a><span><i>13 / 17</i> Браузерный игровой прототип</span></div>
    <div class="case-title"><h1 style="--chars:13">Главный герой</h1><a href="https://valorin777.github.io/glavny-geroy-play/#/play/couple" class="pill" target="_blank" rel="noopener noreferrer">Открыть игровую демоверсию <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
   <div class="cover"><div class="poster hero" aria-hidden="true"><div class="layers"><img class="bg" src="../assets/glavny-geroy-cafe.jpg" loading="eager" alt="" draggable="false" decoding="async"></div></div></div>
@@ -35,7 +33,7 @@
      <h3>Задача</h3><p>Исследовать формат персональной истории, которую можно не только прочитать или посмотреть, но и пройти как небольшую браузерную игру.</p><p>Идея проекта — превратить знакомые места, голоса и памятные предметы в пространство подарка. Публичная демонстрация показывает вымышленный игровой сценарий.</p>
      <h3 id="build">Как устроено</h3><p>В открытом доступе находится собранная браузерная версия с игровыми ресурсами. Пути к файлам и маршруты адаптированы для запуска на GitHub Pages.</p><p>Я разделяю игровую демонстрацию и авторскую мастерскую. Публичная версия знакомит с игровым форматом; пользовательские материалы и мастерская в неё не входят.</p></div>
   </div>
-  <section id="frames" style="--paper:#d9cac0;--art-ink:#231e1c;--art-accent:#d9cac0">
+  <div class="sequence"><section id="frames" style="--paper:#d9cac0;--art-ink:#231e1c;--art-accent:#d9cac0">
    <div class="story"><p>Иллюстрация сценария</p><h2>Схема сценария</h2>
    <div class="steps" role="group" aria-label="Выбрать кадр" hidden><button data-step="0" aria-controls="study-0" aria-pressed="true"><small>01</small>Сцена<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-step="1" aria-controls="study-1" aria-pressed="false"><small>02</small>Выбор<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-step="2" aria-controls="study-2" aria-pressed="false"><small>03</small>Продолжение<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
    <div class="slides" aria-live="polite"><figure id="study-0" data-frame="0"><div class="art" data-art="glavny-geroy" data-shot="0"><div class="pm-box" role="img" aria-label="Главный герой. Глава 01. Начальная сцена">
@@ -49,13 +47,13 @@
         <div class="pm-quest"><strong>Глава 02</strong><small>Продолжение истории</small></div><div class="pm-doors"><span style="--n:0" class="pm-on">Войти</span><span style="--n:1">Остаться</span></div></div>
     </div></div><figcaption><span>03 / 03</span> История продолжается в следующей сцене.</figcaption></figure></div>
   </section>
-  <section id="features" class="shell specs"><h2>Возможности</h2><div><details open><summary>История в пространстве</summary><p>3D-среда становится способом раскрыть небольшой сюжет через исследование игрового мира.</p></details><details ><summary>Личный формат</summary><p>Концепция соединяет места, голоса и памятные вещи в персональную историю-подарок.</p></details><details ><summary>Запуск по ссылке</summary><p>Демонстрация открывается прямо в браузере без установки отдельной игры.</p></details><details ><summary>Отдельная публичная версия</summary><p>Для портфолио опубликована игровая сборка без пользовательских данных и закрытого рабочего проекта.</p></details></div></section>
+  </div><section id="features" class="shell specs"><h2>Возможности</h2><div><details open><summary>История в пространстве</summary><p>3D-среда становится способом раскрыть небольшой сюжет через исследование игрового мира.</p></details><details ><summary>Личный формат</summary><p>Концепция соединяет места, голоса и памятные вещи в персональную историю-подарок.</p></details><details ><summary>Запуск по ссылке</summary><p>Демонстрация открывается прямо в браузере без установки отдельной игры.</p></details><details ><summary>Отдельная публичная версия</summary><p>Для портфолио опубликована игровая сборка без пользовательских данных и закрытого рабочего проекта.</p></details></div></section>
   <section class="shell specs status" id="status"><h2>Статус</h2><div><p>Моя игровая демоверсия доступна в браузере. Авторская мастерская в неё не входит.</p><a href="https://valorin777.github.io/glavny-geroy-play/#/play/couple" class="pill" target="_blank" rel="noopener noreferrer">Открыть игровую демоверсию <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
  </article>
- <a class="next" href="orbit.html"><div class="poster orbit" aria-hidden="true"><div class="layers"><img class="bg" src="../assets/deep-space.jpg" loading="lazy" alt="" draggable="false" decoding="async"><b class="display">ORBIT</b><div class="sphere"></div></div></div><div><span>Следующий проект</span><strong>ORBIT <svg width="68" height="68" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></div></a></main><footer id="contact">
+ <a class="next" href="orbit.html"><img width="1280" height="800" loading="lazy" src="../assets/plates/orbit.webp" alt=""><div><span>Следующий проект</span><strong>ORBIT <svg width="68" height="68" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></div></a></main><footer id="contact">
  <div class="talk"><h2>Обсудим проект?</h2>
   <button class="copy" hidden data-copy="https://t.me/valorinin"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="3"/><path d="M14 5q0-3-3-3H5Q2 2 2 5v6q0 3 3 3"/></svg><span role="status">Копировать ссылку</span></button>
  </div>
  <a class="address" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer" aria-label="Написать @valorinin в Telegram"><span>@valorinin</span><svg width="128" height="128" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
- <div class="footline"><a href="../index.html"><span class="sign"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg></span> © 2026</a><a href="../credits.html">Материалы и авторство</a><a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a></div>
+ <div class="footline"><a href="../index.html"><span class="brand"><svg viewBox="0 0 52 41" fill="currentColor" aria-hidden="true"><path d="M22 30C19 16 13 12 0 9c5 7 11 22 19 29C24 39 27 35 31 29L52 0C37 1 32 7 22 30Z"/><path d="M22 23C19 12 15 8 6 3 19 3 23 7 26 13Z"/></svg><b>VALORIN</b></span> © 2026</a><a href="../credits.html">Материалы и авторство</a><a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a></div>
 </footer></body></html>

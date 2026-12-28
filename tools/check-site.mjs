@@ -55,9 +55,15 @@ for(const f of files){
  if(!sitemap.includes('<loc>'+canonical+'</loc>')||!html.includes('rel="canonical" href="'+canonical+'"'))errors.push(id+' canonical or sitemap entry missing');
  const share=html.match(/property="og:image" content="https:\/\/valorininfo\.online\/(.*?)"/)?.[1];
  if(!share||!existsSync(resolve(root,share)))errors.push(id+' missing preview image');
- if(!html.includes('flight.js?')||!html.includes('flight.css?')||!html.includes('kinetic.js?')||!html.includes('kinetic.css?'))errors.push(id+' missing active UI');
+ if(!html.includes('aperture.js?')||!html.includes('aperture.css?'))errors.push(id+' missing active UI');
+ if(id.startsWith('projects/')&&(!html.includes('details.js?')||!html.includes('details.css?'))) errors.push(id+' missing detail controller');
 }
-for(const f of ['three.module.min.js','assets/onest-cyrillic-wght-normal.woff2','assets/onest-latin-wght-normal.woff2','assets/v01.webp','unit.js','flight.css','flight.js','debris.js','rings.js','rs.js','rubber.js','finish.js','meshopt_decoder.module.js','assets/rs.glb','assets/meshopt-license.txt','assets/occlusion.bin','assets/voyager.webp','assets/dawn.webp'])if(!existsSync(resolve(root,f)))errors.push(f+' required by the scene');
+for(const f of ['three.module.min.js','assets/onest-cyrillic-wght-normal.woff2','assets/onest-latin-wght-normal.woff2','assets/swift.webp','assets/wingbeat.webp','assets/wings.webp','assets/playfair-display-cyrillic-wght-italic.woff2','assets/playfair-display-latin-wght-italic.woff2','assets/plates/gt3.mp4','aperture.css','aperture.js','details.css','details.js','swift.js','flock.js','plumage.js','stream.js','kinetics.js','rings.js','rs.js','rubber.js','finish.js','meshopt_decoder.module.js','assets/rs.glb','assets/meshopt-license.txt','assets/occlusion.bin'])if(!existsSync(resolve(root,f)))errors.push(f+' required by the scene');
+for(const project of data){
+ const plate='assets/plates/'+project.slug+'.webp';
+ if(!existsSync(resolve(root,plate))||!homepage.includes('data-plate="'+plate+'"')||!catalog.includes('data-plate="'+plate+'"'))errors.push('Unpaired feather '+project.slug);
+}
+if(catalogSlugs.length!==17)errors.push('Update the wing pivots before changing the project count');
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(`Checked ${files.length} pages: local links, assets, fragments, headings, IDs, source contact links and motion scripts; ${data.length} catalog entries.`);
 
