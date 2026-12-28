@@ -1,141 +1,43 @@
-<!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-<meta name="theme-color" content="#f6f5f0">
-<title>Обо мне — Валерий Чарыгин</title>
-<meta name="description" content="Я Валерий Чарыгин. Проектирую сайты, создаю приложения и интерактивную графику. Учусь на бизнес-информатике в НИУ ВШЭ.">
-<link rel="canonical" href="https://valorininfo.online/about.html">
-<meta property="og:title" content="Обо мне — Валерий Чарыгин">
-<meta property="og:description" content="Я Валерий Чарыгин. Проектирую сайты, создаю приложения и интерактивную графику. Учусь на бизнес-информатике в НИУ ВШЭ.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://valorininfo.online/assets/cover-911.webp">
-<link rel="icon" href="icon.svg?v=11.2.2" type="image/svg+xml">
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eff2f7"><title>Обо мне — Валерий Чарыгин</title>
+<meta name="description" content="Проектирую сайты, создаю приложения и интерактивную графику. Учусь на бизнес-информатике в НИУ ВШЭ."><link rel="canonical" href="https://valorininfo.online/about.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://valorininfo.online/about.html"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="Обо мне — Валерий Чарыгин"><meta property="og:description" content="Проектирую сайты, создаю приложения и интерактивную графику. Учусь на бизнес-информатике в НИУ ВШЭ.">
+<meta property="og:image" content="https://valorininfo.online/assets/share.webp">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<script>try{if((localStorage.getItem('v-motion')??(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'))==='off')document.documentElement.dataset.still=''}catch{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.still=''}</script>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="preload" href="assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/v01.webp" as="image" fetchpriority="high"><link rel="modulepreload" href="unit.js?v=12.0.0"><link rel="modulepreload" href="three.module.min.js">
 
-<link rel="stylesheet" href="portfolio.css?v=11.2.2">
-<link rel="stylesheet" href="project-motion.css?v=11.2.2">
-<link rel="stylesheet" href="cuts.css?v=11.2.2">
-<link rel="stylesheet" href="press.css?v=11.2.2">
-<link rel="stylesheet" href="print-bio.css?v=11.2.2">
-<script defer src="gsap.min.js"></script>
-<script defer src="CustomEase.min.js"></script>
-<script defer src="ScrollTrigger.min.js"></script>
-<script defer src="SplitText.min.js"></script>
-<script defer src="portfolio.js?v=11.2.2"></script>
-<script defer src="cuts.js?v=11.2.2"></script>
-<script defer src="press.js?v=11.2.2"></script>
-<script defer src="print-bio.js?v=11.2.2"></script>
-</head>
-<body class="about-page" id="top"><a class="skip" href="#main-content">К содержанию</a>
-<div class="read-progress" aria-hidden="true"></div>
-<header class="site-head shell">
- <a class="press-brand brand" href="index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg><span>Валерий Чарыгин</span></a>
- <div class="city-time" hidden>Москва <time data-city></time></div>
- <nav class="head-links" aria-label="Главная навигация">
-   <a href="work.html">Проекты<sup>17</sup></a>
-   <a href="about.html" aria-current="page">Обо мне</a>
- </nav>
- <div class="press-actions"><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false" aria-label="Пауза анимации"><i></i><i></i></button>
- <a class="head-contact" href="#contact">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</header>
-<main class="bio shell" id="main-content" tabindex="-1">
-  <section class="bio-cover" aria-labelledby="about-title">
-    <div class="bio-intro">
-      <h1 id="about-title"><span><span>Валерий</span></span> <span><span>Чарыгин</span></span></h1>
-      <div class="bio-statement">
-        <p>Проектирую сайты, пишу приложения и&nbsp;создаю интерактивную графику.</p>
-        <p>Учусь на бизнес-информатике в&nbsp;НИУ&nbsp;ВШЭ.</p>
-      </div>
-      <nav class="bio-links" aria-label="Об авторе">
-        <a href="#practice">Практика <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-        <a href="#method">Как работаю <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-        <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">Telegram <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-      </nav>
-    </div>
-    <figure class="bio-plates" aria-label="Кадры из проектов">
-      <div class="bio-film">
-        <a class="bio-shot" href="projects/one-zaabeel.html" aria-label="Открыть проект One Za’abeel" >
-          <img src="assets/zaabeel-gallery.jpg" alt="Свет и тень в галерее One Za’abeel" draggable="false" fetchpriority="high">
-        </a>
-        <a class="bio-shot" href="projects/rusjet.html" aria-label="Открыть проект RusJet" hidden>
-          <img src="assets/v5/rusjet-dusk-poster.jpg" alt="Частный самолёт в сумерках" draggable="false" loading="lazy">
-        </a>
-        <a class="bio-shot" href="projects/sochi.html" aria-label="Открыть проект Хроносфера" hidden>
-          <img src="assets/sochi.jpg" alt="Закат на берегу Чёрного моря" draggable="false" loading="lazy">
-        </a>
-        <a class="bio-shot" href="projects/porsche-911-gt3-rs.html" aria-label="Открыть проект Porsche 911 GT3 RS" hidden>
-          <img src="assets/gt3rs-track.webp" alt="Porsche 911 GT3 RS на трассе" draggable="false" loading="lazy">
-        </a>
-      </div>
-      <figcaption class="bio-caption">
-        <div aria-live="polite" aria-atomic="true">
-          <a href="projects/one-zaabeel.html" ><span class="bio-mono">01 / 04</span> One Za’abeel <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-          <a href="projects/rusjet.html" hidden><span class="bio-mono">02 / 04</span> RusJet <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-          <a href="projects/sochi.html" hidden><span class="bio-mono">03 / 04</span> Хроносфера <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-          <a href="projects/porsche-911-gt3-rs.html" hidden><span class="bio-mono">04 / 04</span> Porsche 911 GT3 RS <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-        </div>
-        <div class="bio-switch" hidden><button type="button" aria-label="Предыдущий кадр"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></button><button type="button" aria-label="Следующий кадр"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></button></div>
-      </figcaption>
-    </figure>
-  </section>
-  <section id="practice" class="bio-practice" aria-labelledby="practice-title">
-    <div class="bio-spine">
-      <h2 id="practice-title">Практика</h2>
-      <div class="bio-count" aria-hidden="true"><span>0</span><div class="bio-viewport"><div class="bio-digits"><span>1</span><span>2</span><span>3</span><span>4</span></div></div></div>
-    </div>
-    <div class="bio-projects">
-      <article class="bio-project">
-        <p class="bio-mono"><span>01</span> На заказ</p>
-        <h3>Интерфейсы</h3>
-        <p class="bio-copy">Для магазина одежды Faith over Fear я собрал каталог, корзину и личный кабинет. Бренд мог сам менять коллекции и управлять заказами через CMS.</p>
-        <p class="bio-stack">Next.js · React · TypeScript · Payload CMS</p>
-        <a class="bio-case" href="projects/faithoverfear.html">Faith over Fear <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-      </article>
-      <article class="bio-project">
-        <p class="bio-mono"><span>02</span> Свой продукт</p>
-        <h3>Приложения</h3>
-        <p class="bio-copy">В «Окошке» я связал календарь мастера с онлайн-записью. Клиент выбирает услугу и видит свободные часы. У мастера новая запись сразу появляется в расписании.</p>
-        <p class="bio-stack">React Native · Expo · FastAPI</p>
-        <a class="bio-case" href="projects/okoshko.html">Окошко <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-      </article>
-      <article class="bio-project">
-        <p class="bio-mono"><span>03</span> Вдвоём</p>
-        <h3>Автоматизация</h3>
-        <p class="bio-copy">Вместе с Владиком (@SAMSAIU) разрабатываю «Лекторий». После пары можно загрузить аудиозапись в Telegram и получить конспект с формулами и разбивкой по темам.</p>
-        <p class="bio-stack">Python · Whisper · Gemini · SQLite</p>
-        <a class="bio-case" href="projects/lektoriy.html">Лекторий <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-      </article>
-      <article class="bio-project">
-        <p class="bio-mono"><span>04</span> Эксперимент</p>
-        <h3>Графика</h3>
-        <p class="bio-copy">В фильме LAST WIND зритель управляет камерой с помощью прокрутки. Чтобы сцена оставалась живой, даже когда камера стоит, я добавил движение травы и ткани.</p>
-        <p class="bio-stack">Three.js · GLSL · GSAP</p>
-        <a class="bio-case" href="projects/last-wind.html">LAST WIND <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-      </article>
-    </div>
-  </section>
-  <section class="bio-method" id="method" aria-labelledby="method-title">
-    <h2 id="method-title">Как работаю</h2>
-    <div>
-      <p>Начинаю с&nbsp;одного действия. Например, как записаться к&nbsp;мастеру без десяти сообщений в&nbsp;чате?</p>
-      <p>Собираю короткий путь от выбора услуги до подтверждения. Проверяю его на телефоне. Дальше разбираю, что произойдёт, если два человека выберут одно время или пропадёт связь.</p>
-      <p>С помощью ИИ сравниваю варианты и пишу код. Сам проверяю логику, поведение интерфейса и то, как он работает без анимации.</p>
-      <a class="bio-case" href="work.html">Все проекты <sup>17</sup> <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M3 12h17M12 3l9 9-9 9"/></svg></a>
-    </div>
-  </section>
-</main><footer id="contact" class="site-end">
- <div class="shell">
-  <div class="press-call">
-   <span>Связаться со мной</span>
-   <a class="press-mail" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
-   <button type="button" hidden class="press-copy" data-copy="https://t.me/valorinin">Скопировать ссылку</button>
-   <span role="status" class="sr"></span>
-  </div>
-  <a class="press-telegram" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Telegram</span><svg width="150" height="150" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <div class="press-bottom">
-   <a class="press-stamp" href="index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg> © VALORIN 2026</a>
-   <a href="credits.html">Материалы и авторство</a>
-   <a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
-  </div>
+<link rel="stylesheet" href="kinetic.css?v=12.0.0">
+<script src="gsap.min.js" defer></script><script src="kinetic.js?v=12.0.0" defer></script></head>
+<body class="about" id="top"><a href="#main-content" class="skip">К содержанию</a>
+<header class="topbar">
+  <div class="top-left"><a aria-label="Valorin, главная" href="index.html"><span class="sign"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg></span></a><span class="time">Москва <time></time></span></div>
+  <nav aria-label="Основное меню"><a href="work.html" >Проекты<sup>17</sup></a><a href="about.html" aria-current="page">Обо мне</a></nav>
+  <div class="top-right"><button class="motion" hidden aria-label="Пауза анимации" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6Q6 2 7.5 2.8L22 11.1Q23.4 12 22 12.9L7.5 21.2Q6 22 6 20.4Z"/></svg></button>
+  <a class="pill primary" href="#contact"><span>Связаться</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</header><main id="main-content" tabindex="-1">
+ <section class="profile shell"><div class="bio-text"><h1 id="about-title">Валерий<br>Чарыгин</h1>
+ <p>Я дизайнер и разработчик из Москвы. Делаю сайты, приложения и трёхмерные сцены в браузере. Учусь на бизнес-информатике в НИУ ВШЭ.</p>
+ <a href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer" class="pill">Написать в Telegram <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="unit" data-bio><img src="assets/v01.webp" alt="Робот V-01 в синих наушниках" width="1720" height="1720" fetchpriority="high"><canvas aria-hidden="true"></canvas>
+ <button type="button" aria-label="Робот V-01. Нажмите для смены эмоции, вращайте перетаскиванием или стрелками" aria-hidden="true" tabindex="-1"></button></div></section>
+ <section id="practice" class="practices shell"><h2>Практика</h2>
+ <article><a class="sample" href="projects/faithoverfear.html" aria-label="Faith over Fear"><div class="poster faith" aria-hidden="true"><div class="layers"><img class="bg" src="assets/v5/faith-site.jpg" loading="lazy" alt="" draggable="false" decoding="async"></div></div></a><div><h3>Интерфейсы</h3><p>Для магазина одежды Faith over Fear я собрал каталог, корзину и личный кабинет. Бренд мог сам менять коллекции и управлять заказами через CMS.</p><small>Next.js · React · TypeScript · Payload CMS</small><a class="inline" href="projects/faithoverfear.html">Faith over Fear <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article><a class="sample" href="projects/okoshko.html" aria-label="Окошко"><div class="poster okoshko" aria-hidden="true"><div class="layers"><b class="display">Окошко</b><div class="app"><div class="phone"><div class="glass"><div class="notch"></div><div class="app-name">Окошко</div>
+ <div class="app-month">Октябрь</div><div class="week"><span>Пн<b>14</b></span><span>Вт<b>15</b></span><span>Ср<b>16</b></span><span>Чт<b>17</b></span><span>Пт<b>18</b></span><span>Сб<b>19</b></span><span>Вс<b>20</b></span></div>
+ <div class="app-label">Свободное время</div><div class="hours"><b>10:00</b><b>12:00</b><b>13:30</b><b>16:00</b><b>18:30</b><b>20:00</b></div>
+ <div class="book">Записаться</div></div></div>
+ <div class="event"><i>18</i><div>Консультация<small>Пятница, 18:30</small></div></div>
+ <div class="confirmed"><i>&#10003;</i>Вы записаны</div></div></div></div></a><div><h3>Приложения</h3><p>В «Окошке» я связал календарь мастера с онлайн-записью. Клиент выбирает услугу и видит свободные часы. У мастера новая запись сразу появляется в расписании.</p><small>React Native · Expo · FastAPI</small><a class="inline" href="projects/okoshko.html">Окошко <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article><a class="sample" href="projects/lektoriy.html" aria-label="Лекторий"><div class="poster lektoriy" aria-hidden="true"><div class="layers"><div class="soundwave"><i style="--a:0.10;--shift:-0.00s"></i><i style="--a:0.47;--shift:-0.13s"></i><i style="--a:0.74;--shift:-0.25s"></i><i style="--a:0.85;--shift:-0.38s"></i><i style="--a:0.79;--shift:-0.50s"></i><i style="--a:0.57;--shift:-0.63s"></i><i style="--a:0.27;--shift:-0.75s"></i><i style="--a:0.23;--shift:-0.88s"></i><i style="--a:0.44;--shift:-1.00s"></i><i style="--a:0.53;--shift:-1.13s"></i><i style="--a:0.50;--shift:-1.25s"></i><i style="--a:0.37;--shift:-1.38s"></i><i style="--a:0.22;--shift:-1.50s"></i><i style="--a:0.11;--shift:-1.63s"></i><i style="--a:0.13;--shift:-1.75s"></i><i style="--a:0.10;--shift:-1.88s"></i><i style="--a:0.19;--shift:-2.00s"></i><i style="--a:0.26;--shift:-2.13s"></i><i style="--a:0.28;--shift:-2.25s"></i><i style="--a:0.20;--shift:-2.38s"></i><i style="--a:0.17;--shift:-2.50s"></i><i style="--a:0.39;--shift:-2.63s"></i><i style="--a:0.59;--shift:-2.75s"></i><i style="--a:0.70;--shift:-2.88s"></i><i style="--a:0.66;--shift:-3.00s"></i><i style="--a:0.47;--shift:-3.13s"></i><i style="--a:0.16;--shift:-3.25s"></i><i style="--a:0.39;--shift:-3.38s"></i><i style="--a:0.70;--shift:-3.50s"></i><i style="--a:0.88;--shift:-3.63s"></i><i style="--a:0.87;--shift:-3.75s"></i><i style="--a:0.69;--shift:-3.88s"></i><i style="--a:0.37;--shift:-4.00s"></i><i style="--a:0.20;--shift:-4.13s"></i><i style="--a:0.52;--shift:-4.25s"></i><i style="--a:0.71;--shift:-4.38s"></i><i style="--a:0.74;--shift:-4.50s"></i><i style="--a:0.62;--shift:-4.63s"></i><i style="--a:0.40;--shift:-4.75s"></i><i style="--a:0.16;--shift:-4.88s"></i><i style="--a:0.23;--shift:-5.00s"></i><i style="--a:0.33;--shift:-5.13s"></i><i style="--a:0.33;--shift:-5.25s"></i><i style="--a:0.25;--shift:-5.38s"></i><i style="--a:0.16;--shift:-5.50s"></i><i style="--a:0.10;--shift:-5.63s"></i><i style="--a:0.11;--shift:-5.75s"></i><i style="--a:0.20;--shift:-5.88s"></i><i style="--a:0.32;--shift:-6.00s"></i><i style="--a:0.44;--shift:-6.13s"></i><i style="--a:0.47;--shift:-6.25s"></i><i style="--a:0.39;--shift:-6.38s"></i><i style="--a:0.19;--shift:-6.50s"></i><i style="--a:0.28;--shift:-6.63s"></i><i style="--a:0.56;--shift:-6.75s"></i><i style="--a:0.77;--shift:-6.88s"></i><i style="--a:0.82;--shift:-7.00s"></i><i style="--a:0.71;--shift:-7.13s"></i><i style="--a:0.43;--shift:-7.25s"></i><i style="--a:0.14;--shift:-7.38s"></i><i style="--a:0.50;--shift:-7.50s"></i><i style="--a:0.77;--shift:-7.63s"></i><i style="--a:0.88;--shift:-7.75s"></i><i style="--a:0.80;--shift:-7.88s"></i><i style="--a:0.56;--shift:-8.00s"></i><i style="--a:0.25;--shift:-8.13s"></i><i style="--a:0.27;--shift:-8.25s"></i><i style="--a:0.50;--shift:-8.38s"></i><i style="--a:0.59;--shift:-8.50s"></i><i style="--a:0.55;--shift:-8.63s"></i><i style="--a:0.42;--shift:-8.75s"></i><i style="--a:0.24;--shift:-8.88s"></i><i style="--a:0.10;--shift:-9.00s"></i><i style="--a:0.17;--shift:-9.13s"></i><i style="--a:0.16;--shift:-9.25s"></i><i style="--a:0.12;--shift:-9.38s"></i><i style="--a:0.19;--shift:-9.50s"></i><i style="--a:0.22;--shift:-9.63s"></i><i style="--a:0.17;--shift:-9.75s"></i><i style="--a:0.17;--shift:-9.88s"></i><i style="--a:0.37;--shift:-10.00s"></i><i style="--a:0.55;--shift:-10.13s"></i><i style="--a:0.65;--shift:-10.25s"></i><i style="--a:0.61;--shift:-10.38s"></i><i style="--a:0.43;--shift:-10.50s"></i><i style="--a:0.13;--shift:-10.63s"></i><i style="--a:0.41;--shift:-10.75s"></i><i style="--a:0.71;--shift:-10.88s"></i><i style="--a:0.87;--shift:-11.00s"></i><i style="--a:0.86;--shift:-11.13s"></i></div><b class="display">Лекторий</b></div></div></a><div><h3>Автоматизация</h3><p>Вместе с Владиком (@SAMSAIU) разрабатываю «Лекторий». После пары можно загрузить аудиозапись в Telegram и получить конспект с формулами и разбивкой по темам.</p><small>Python · Whisper · Gemini · SQLite</small><a class="inline" href="projects/lektoriy.html">Лекторий <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article><article><a class="sample" href="projects/last-wind.html" aria-label="LAST WIND"><div class="poster wind" aria-hidden="true"><div class="layers"><img class="bg" src="assets/v5/last-wind-field.webp" loading="lazy" alt="" draggable="false" decoding="async"><div class="sol"></div><b class="display">LAST WIND</b><img class="ronin" src="assets/v5/last-wind-ronin.webp" loading="lazy" alt="" draggable="false" decoding="async"><div class="petals"><i style="--dx:0%;--d:0.00s;--s:0.45"></i><i style="--dx:53%;--d:0.73s;--s:0.71"></i><i style="--dx:6%;--d:1.46s;--s:0.97"></i><i style="--dx:59%;--d:2.19s;--s:1.23"></i><i style="--dx:12%;--d:2.92s;--s:1.49"></i><i style="--dx:65%;--d:3.65s;--s:0.45"></i><i style="--dx:18%;--d:4.38s;--s:0.71"></i><i style="--dx:71%;--d:5.11s;--s:0.97"></i><i style="--dx:24%;--d:5.84s;--s:1.23"></i><i style="--dx:77%;--d:0.57s;--s:1.49"></i><i style="--dx:30%;--d:1.30s;--s:0.45"></i><i style="--dx:83%;--d:2.03s;--s:0.71"></i><i style="--dx:36%;--d:2.76s;--s:0.97"></i><i style="--dx:89%;--d:3.49s;--s:1.23"></i><i style="--dx:42%;--d:4.22s;--s:1.49"></i><i style="--dx:95%;--d:4.95s;--s:0.45"></i><i style="--dx:48%;--d:5.68s;--s:0.71"></i><i style="--dx:1%;--d:0.41s;--s:0.97"></i><i style="--dx:54%;--d:1.14s;--s:1.23"></i><i style="--dx:7%;--d:1.87s;--s:1.49"></i><i style="--dx:60%;--d:2.60s;--s:0.45"></i><i style="--dx:13%;--d:3.33s;--s:0.71"></i><i style="--dx:66%;--d:4.06s;--s:0.97"></i></div></div></div></a><div><h3>Графика</h3><p>В фильме LAST WIND зритель управляет камерой с помощью прокрутки. Чтобы сцена оставалась живой, даже когда камера стоит, я добавил движение травы и ткани.</p><small>Three.js · GLSL · GSAP</small><a class="inline" href="projects/last-wind.html">LAST WIND <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article></section>
+ <section id="method" class="note"><h2>Как работаю</h2><div>
+ <p>Начинаю с одного действия. Например, как записаться к мастеру без десяти сообщений в чате?</p>
+ <p>Собираю короткий путь от выбора услуги до подтверждения. Проверяю его на телефоне. Дальше разбираю, что произойдёт, если два человека выберут одно время или пропадёт связь.</p>
+ <p>С помощью ИИ сравниваю варианты и пишу код. Сам проверяю логику и поведение интерфейса, в том числе без анимации.</p>
+ <a class="pill" href="work.html">Все проекты <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section></main><footer id="contact">
+ <div class="talk"><h2>Обсудим проект?</h2>
+  <button class="copy" hidden data-copy="https://t.me/valorinin"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="3"/><path d="M14 5q0-3-3-3H5Q2 2 2 5v6q0 3 3 3"/></svg><span role="status">Копировать ссылку</span></button>
  </div>
+ <a class="address" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer" aria-label="Написать @valorinin в Telegram"><span>@valorinin</span><svg width="128" height="128" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ <div class="footline"><a href="index.html"><span class="sign"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg></span> © 2026</a><a href="credits.html">Материалы и авторство</a><a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a></div>
 </footer></body></html>

@@ -1,165 +1,54 @@
-<!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-<meta name="theme-color" content="#f6f5f0">
-<title>ORBIT — Валерий Чарыгин</title>
-<meta name="description" content="Цифровая экспедиция по трём вымышленным планетам: вращение, масштаб, процедурный ландшафт, атмосфера и спокойный синтезированный звук.">
-<link rel="canonical" href="https://valorininfo.online/projects/orbit.html">
-<meta property="og:title" content="ORBIT — Валерий Чарыгин">
-<meta property="og:description" content="Цифровая экспедиция по трём вымышленным планетам: вращение, масштаб, процедурный ландшафт, атмосфера и спокойный синтезированный звук.">
-<meta property="og:type" content="website">
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eff2f7"><title>ORBIT — Валерий Чарыгин</title>
+<meta name="description" content="Цифровая экспедиция по трём вымышленным планетам: вращение, масштаб, процедурный ландшафт, атмосфера и спокойный синтезированный звук."><link rel="canonical" href="https://valorininfo.online/projects/orbit.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://valorininfo.online/projects/orbit.html"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="ORBIT — Валерий Чарыгин"><meta property="og:description" content="Цифровая экспедиция по трём вымышленным планетам: вращение, масштаб, процедурный ландшафт, атмосфера и спокойный синтезированный звук.">
 <meta property="og:image" content="https://valorininfo.online/assets/orbit-preview.jpg">
-<link rel="icon" href="../icon.svg?v=11.2.2" type="image/svg+xml">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<script>try{if((localStorage.getItem('v-motion')??(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on'))==='off')document.documentElement.dataset.still=''}catch{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.still=''}</script>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="preload" href="../assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="../portfolio.css?v=11.2.2">
-<link rel="stylesheet" href="../project-motion.css?v=11.2.2">
-<link rel="stylesheet" href="../cuts.css?v=11.2.2">
-<link rel="stylesheet" href="../press.css?v=11.2.2">
-<link rel="stylesheet" href="../print-cases.css?v=11.2.2">
-<script defer src="../gsap.min.js"></script>
-<script defer src="../CustomEase.min.js"></script>
-<script defer src="../ScrollTrigger.min.js"></script>
-<script defer src="../SplitText.min.js"></script>
-<script defer src="../portfolio.js?v=11.2.2"></script>
-<script defer src="../cuts.js?v=11.2.2"></script>
-<script defer src="../press.js?v=11.2.2"></script>
-<script defer src="../print-cases.js?v=11.2.2"></script>
-</head>
-<body class="case print-case" id="top">
-<a class="skip" href="#main-content">К содержанию</a>
-<div class="read-progress" aria-hidden="true"></div>
-<header class="site-head shell">
- <a class="press-brand brand" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg><span>Валерий Чарыгин</span></a>
- <div class="city-time" hidden>Москва <time data-city></time></div>
- <nav class="head-links" aria-label="Главная навигация">
-   <a href="../work.html">Проекты<sup>17</sup></a>
-   <a href="../about.html">Обо мне</a>
- </nav>
- <div class="press-actions"><button type="button" class="motion-control" data-motion-control hidden aria-pressed="false" aria-label="Пауза анимации"><i></i><i></i></button>
- <a class="head-contact" href="#contact">Связаться <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-</header>
-<main class="pc-main" id="main-content">
-  <article aria-labelledby="pc-name">
-    <div class="shell">
-      <div class="pc-topline pc-mono">
-        <a href="../work.html" aria-label="Все проекты"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg> Все проекты</a>
-        <span>Процедурная 3D-графика</span>
-        <span class="pc-count"><b>14</b> / 17</span>
-      </div>
-      <div class="pc-mast">
-        <h1 id="pc-name" style="--pc-size:10.1vw">ORBIT</h1>
-        <a class="pc-cta" href="https://valorin777.github.io/orbit/" target="_blank" rel="noopener noreferrer"><span>Исследовать миры</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <figure class="pc-photo" data-hero-image>
-        <div class="pc-window"><div class="art" data-art="orbit" data-art-type="capture" style="--art-accent:#cbd2d5;--art-ink:#11171c"><img class="art-image " src="../assets/orbit-preview.jpg" alt="Экран ORBIT с процедурной планетой Kepler" loading="eager" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-orbit pm-move"><i></i></div><div class="pm-orbit pm-move"><i></i></div></div></div></div>
-        <figcaption>
-          <a href="#case-story" class="pc-mono">О проекте <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
-          <span>Снимок демонстрации ORBIT. Поверхность и атмосфера планеты отрисованы в браузере.</span>
-        </figcaption>
-      </figure>
-    </div>
-    <div id="case-story" class="shell pc-overview">
-      <aside class="pc-guide" aria-label="Разделы проекта">
-        <nav class="pc-nav pc-mono" aria-label="В этом проекте">
-          <a href="#case-story">Задача</a>
-          <a href="#build">Как устроено</a>
-          <a href="#frames">Три мира</a>
-          <a href="#features">Возможности</a>
-          <a href="#status">Статус</a>
-        </nav>
-      </aside>
-      <div class="pc-story">
-        <p class="pc-intro">Цифровая экспедиция по трём вымышленным планетам: вращение, масштаб, процедурный ландшафт, атмосфера и спокойный синтезированный звук.</p>
-        <section class="pc-essay" aria-labelledby="task-title">
-          <h2 id="task-title">Задача</h2><div class="pc-copy"><p>Превратить воображаемое путешествие в небольшой интерактивный сайт. Три придуманных мира должны отличаться атмосферой и приглашать к свободному исследованию.</p><p>Соединить текст, цвет, движение и звук вокруг одного управляемого объекта — планеты, которую можно повернуть и рассмотреть ближе.</p></div>
-        </section>
-        <section id="build" class="pc-essay" aria-labelledby="build-title">
-          <h2 id="build-title">Как устроено</h2><div class="pc-copy"><p>Сайт собран в одном HTML-файле. Three.js рисует планету, звёзды, облака и орбиты, а GLSL-шейдеры формируют поверхность и светящуюся атмосферу без готовой карты ландшафта.</p><p>OrbitControls управляет вращением и приближением. В коде предусмотрены клавиатурные действия и учёт настройки уменьшения движения; фоновый звук создаётся через Web Audio после включения пользователем.</p><ul class="tags" aria-label="Технологии"><li>Three.js</li><li>GLSL</li><li>Web Audio</li><li>JavaScript</li></ul></div>
-        </section>
-      </div>
-    </div>
-    <section class="pc-contact-sheet" id="frames" aria-labelledby="scenario-title" data-study style="--art-accent:#cbd2d5;--art-ink:#11171c">
-    <div class="shell pc-spread">
-      <div class="pc-spine">
-        <p class="pc-mono">Иллюстрация сценария</p>
-        <h2 id="scenario-title">Три мира</h2>
-        <div class="pc-controls" data-study-controls hidden>
-          <div class="pc-steps" role="group" aria-label="Выбрать кадр">
-          <button type="button" data-step="0" aria-pressed="true" aria-controls="study-0"><span class="pc-mono" aria-hidden="true">01</span><span>Мир 1</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="1" aria-pressed="false" aria-controls="study-1"><span class="pc-mono" aria-hidden="true">02</span><span>Мир 2</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button><button type="button" data-step="2" aria-pressed="false" aria-controls="study-2"><span class="pc-mono" aria-hidden="true">03</span><span>Мир 3</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
-          </div>
-          <div class="pc-pager">
-            <button type="button" data-skip="-1" aria-label="Предыдущий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
-            <button type="button" data-skip="1" aria-label="Следующий кадр"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg></button>
-          </div>
-        </div>
-      </div>
-      <div class="pc-frames" aria-live="polite">
-        <figure id="study-0" class="pc-frame" data-frame="0">
-          <div class="study-media art" data-art="orbit" data-shot="0"><div class="pm-box" role="img" aria-label="ORBIT. 01. Минеральный мир">
+<link rel="stylesheet" href="../project-motion.css?v=12.0.0">
+<link rel="stylesheet" href="../kinetic.css?v=12.0.0">
+<script src="../gsap.min.js" defer></script><script src="../kinetic.js?v=12.0.0" defer></script></head>
+<body class="case" id="top"><a href="#main-content" class="skip">К содержанию</a>
+<header class="topbar">
+  <div class="top-left"><a aria-label="Valorin, главная" href="../index.html"><span class="sign"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg></span></a><span class="time">Москва <time></time></span></div>
+  <nav aria-label="Основное меню"><a href="../work.html" >Проекты<sup>17</sup></a><a href="../about.html" >Обо мне</a></nav>
+  <div class="top-right"><button class="motion" hidden aria-label="Пауза анимации" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.6Q6 2 7.5 2.8L22 11.1Q23.4 12 22 12.9L7.5 21.2Q6 22 6 20.4Z"/></svg></button>
+  <a class="pill primary" href="#contact"><span>Связаться</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</header><main id="main-content" tabindex="-1">
+ <article class="study">
+  <div class="shell case-head">
+   <div class="crumb"><a href="../work.html"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg> Все проекты</a><span>Интерактивный 3D-атлас</span></div>
+   <div class="case-title"><h1 style="--chars:5">ORBIT</h1><a href="https://valorin777.github.io/orbit/" class="pill" target="_blank" rel="noopener noreferrer">Исследовать миры <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+  <div class="cover"><div class="poster orbit" aria-hidden="true"><div class="layers"><img class="bg" src="../assets/deep-space.jpg" loading="eager" alt="" draggable="false" decoding="async"><b class="display">ORBIT</b><div class="sphere"></div></div></div></div>
+  <div class="overview shell" id="case-story">
+   <div class="aside"><h2>О проекте</h2><ul class="tags"><li>Three.js</li><li>GLSL</li><li>Web Audio</li><li>JavaScript</li></ul></div>
+   <div><p class="lead">Цифровая экспедиция по трём вымышленным планетам: вращение, масштаб, процедурный ландшафт, атмосфера и спокойный синтезированный звук.</p>
+     <h3>Задача</h3><p>Превратить воображаемое путешествие в небольшой интерактивный сайт. Три придуманных мира должны отличаться атмосферой и приглашать к свободному исследованию.</p><p>Соединить текст, цвет, движение и звук вокруг одного управляемого объекта — планеты, которую можно повернуть и рассмотреть ближе.</p>
+     <h3 id="build">Как устроено</h3><p>Сайт собран в одном HTML-файле. Three.js рисует планету, звёзды, облака и орбиты, а GLSL-шейдеры формируют поверхность и светящуюся атмосферу без готовой карты ландшафта.</p><p>OrbitControls управляет вращением и приближением. В коде предусмотрены клавиатурные действия и учёт настройки уменьшения движения; фоновый звук создаётся через Web Audio после включения пользователем.</p></div>
+  </div>
+  <section id="frames" style="--paper:#cbd2d5;--art-ink:#11171c;--art-accent:#cbd2d5">
+   <div class="story"><p>Иллюстрация сценария</p><h2>Три мира</h2>
+   <div class="steps" role="group" aria-label="Выбрать кадр" hidden><button data-step="0" aria-controls="study-0" aria-pressed="true"><small>01</small>Мир 1<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-step="1" aria-controls="study-1" aria-pressed="false"><small>02</small>Мир 2<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-step="2" aria-controls="study-2" aria-pressed="false"><small>03</small>Мир 3<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+   <div class="slides" aria-live="polite"><figure id="study-0" data-frame="0"><div class="art" data-art="orbit" data-shot="0"><div class="pm-box" role="img" aria-label="ORBIT. 01. Минеральный мир">
       <div class="pm-stage" aria-hidden="true"><div class="pm-orb pm-move"><i class="pm-move"></i></div><div class="pm-world"><small>Orbit &nbsp; / &nbsp; 01</small><strong>Минеральный мир</strong></div></div>
-    </div></div>
-          <figcaption><span class="pc-mono">01 / 03</span><span><strong class="sr">Мир 1. </strong>Каждый мир можно повернуть и приблизить.</span></figcaption>
-        </figure><figure id="study-1" class="pc-frame" data-frame="1">
-          <div class="study-media art" data-art="orbit" data-shot="1"><div class="pm-box" role="img" aria-label="ORBIT. 02. Атмосфера и кольца">
+    </div></div><figcaption><span>01 / 03</span> Каждый мир можно повернуть и приблизить.</figcaption></figure><figure id="study-1" data-frame="1"><div class="art" data-art="orbit" data-shot="1"><div class="pm-box" role="img" aria-label="ORBIT. 02. Атмосфера и кольца">
       <div class="pm-stage" aria-hidden="true"><div class="pm-orb pm-move"><i class="pm-move"></i></div><div class="pm-world"><small>Orbit &nbsp; / &nbsp; 02</small><strong>Атмосфера и кольца</strong></div></div>
-    </div></div>
-          <figcaption><span class="pc-mono">02 / 03</span><span><strong class="sr">Мир 2. </strong>Ландшафт, атмосфера и кольца строятся процедурно.</span></figcaption>
-        </figure><figure id="study-2" class="pc-frame" data-frame="2">
-          <div class="study-media art" data-art="orbit" data-shot="2"><div class="pm-box" role="img" aria-label="ORBIT. 03. Тёмная поверхность">
+    </div></div><figcaption><span>02 / 03</span> Ландшафт, атмосфера и кольца строятся процедурно.</figcaption></figure><figure id="study-2" data-frame="2"><div class="art" data-art="orbit" data-shot="2"><div class="pm-box" role="img" aria-label="ORBIT. 03. Тёмная поверхность">
       <div class="pm-stage" aria-hidden="true"><div class="pm-orb pm-move"><i class="pm-move"></i></div><div class="pm-world"><small>Orbit &nbsp; / &nbsp; 03</small><strong>Тёмная поверхность</strong></div></div>
-    </div></div>
-          <figcaption><span class="pc-mono">03 / 03</span><span><strong class="sr">Мир 3. </strong>Генерируемый звук включается по желанию.</span></figcaption>
-        </figure>
-      </div>
-    </div>
+    </div></div><figcaption><span>03 / 03</span> Генерируемый звук включается по желанию.</figcaption></figure></div>
   </section>
-    <div class="shell">
-      <section id="features" class="pc-features" aria-labelledby="features-title">
-        <h2 id="features-title">Возможности</h2>
-        <div class="pc-list">
-        <div class="pc-detail">
-          <span class="pc-mono" aria-hidden="true">01</span>
-          <h3>Три вымышленных мира</h3><p>Kepler, Ember и Nival задают разные цветовые палитры и настроение путешествия.</p>
-        </div><div class="pc-detail">
-          <span class="pc-mono" aria-hidden="true">02</span>
-          <h3>Управляемая перспектива</h3><p>Планету можно вращать, приближать и возвращать в исходное положение.</p>
-        </div><div class="pc-detail">
-          <span class="pc-mono" aria-hidden="true">03</span>
-          <h3>Процедурная среда</h3><p>Шейдеры создают рельеф, облачный слой и атмосферу; звёзды и орбиты дополняют сцену.</p>
-        </div><div class="pc-detail">
-          <span class="pc-mono" aria-hidden="true">04</span>
-          <h3>Звук по желанию</h3><p>Спокойная звуковая подложка синтезируется в браузере и включается отдельной кнопкой.</p>
-        </div>
-        </div>
-      </section>
-      <section id="status" class="pc-status" aria-labelledby="status-title">
-        <h2 id="status-title">Статус</h2>
-        <div class="pc-copy"><p>Мой веб-эксперимент опубликован и доступен в браузере. При создании использовал Codex.</p><a class="pc-cta" href="https://valorin777.github.io/orbit/" target="_blank" rel="noopener noreferrer"><span>Исследовать миры</span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-      </section>
-    </div>
-  </article>
-  <a class="pc-next shell" href="sochi.html" aria-label="Следующий проект: Хроносфера">
-    <div class="pc-mono"><span>Следующий проект</span><span>15 / 17</span></div>
-    <div class="pc-next-line">
-      <div class="pc-next-art" aria-hidden="true"><div class="art" data-art="sochi" data-art-type="graphic" style="--art-accent:#d5c6b5;--art-ink:#251e18"><img class="art-image " src="../assets/sochi.jpg" alt="Закат над Чёрным морем — обложка Хроносферы" loading="lazy" decoding="async" draggable="false"><div class="pm-film" aria-hidden="true"><div class="pm-era pm-move"></div><span class="pm-coast">Сочи</span></div></div></div>
-      <strong>Хроносфера</strong><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12H21M13 4l8 8-8 8"/></svg>
-    </div>
-  </a>
-</main>
-<footer id="contact" class="site-end">
- <div class="shell">
-  <div class="press-call">
-   <span>Связаться со мной</span>
-   <a class="press-mail" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer">@valorinin</a>
-   <button type="button" hidden class="press-copy" data-copy="https://t.me/valorinin">Скопировать ссылку</button>
-   <span role="status" class="sr"></span>
-  </div>
-  <a class="press-telegram" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer"><span>Telegram</span><svg width="150" height="150" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <div class="press-bottom">
-   <a class="press-stamp" href="../index.html" aria-label="Valorin, главная"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg> © VALORIN 2026</a>
-   <a href="../credits.html">Материалы и авторство</a>
-   <a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a>
-  </div>
+  <section id="features" class="shell specs"><h2>Возможности</h2><div><details open><summary>Три вымышленных мира</summary><p>Kepler, Ember и Nival задают разные цветовые палитры и настроение путешествия.</p></details><details ><summary>Управляемая перспектива</summary><p>Планету можно вращать, приближать и возвращать в исходное положение.</p></details><details ><summary>Процедурная среда</summary><p>Шейдеры создают рельеф, облачный слой и атмосферу; звёзды и орбиты дополняют сцену.</p></details><details ><summary>Звук по желанию</summary><p>Спокойная звуковая подложка синтезируется в браузере и включается отдельной кнопкой.</p></details></div></section>
+  <section class="shell specs status" id="status"><h2>Статус</h2><div><p>Мой веб-эксперимент опубликован и доступен в браузере. При создании использовал Codex.</p><a href="https://valorin777.github.io/orbit/" class="pill" target="_blank" rel="noopener noreferrer">Исследовать миры <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
+ </article>
+ <a class="next" href="sochi.html"><div class="poster sochi" aria-hidden="true"><div class="layers"><img class="bg" src="../assets/sochi.jpg" loading="lazy" alt="" draggable="false" decoding="async"></div></div><div><span>Следующий проект</span><strong>Хроносфера <svg width="68" height="68" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></div></a></main><footer id="contact">
+ <div class="talk"><h2>Обсудим проект?</h2>
+  <button class="copy" hidden data-copy="https://t.me/valorinin"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="12" height="12" rx="3"/><path d="M14 5q0-3-3-3H5Q2 2 2 5v6q0 3 3 3"/></svg><span role="status">Копировать ссылку</span></button>
  </div>
+ <a class="address" href="https://t.me/valorinin" target="_blank" rel="noopener noreferrer" aria-label="Написать @valorinin в Telegram"><span>@valorinin</span><svg width="128" height="128" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 18.7 5.3M6 5h13v13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ <div class="footline"><a href="../index.html"><span class="sign"><svg class="print-sign" viewBox="0 0 56 34" fill="currentColor" aria-hidden="true"><path d="M0 1h12l9 18 9-18h12L26.5 33h-11Z"/><path d="M45 1H56L40.5 33h-11Z"/></svg></span> © 2026</a><a href="../credits.html">Материалы и авторство</a><a href="#top">Наверх <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.25"/></svg></a></div>
 </footer></body></html>

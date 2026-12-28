@@ -47,6 +47,17 @@ if (!homepage.includes('href="projects/porsche-911-gt3-rs.html"') || !catalog.in
 const previewCount=files.filter(file=>relative(root,file).startsWith('previews/')).length;
 if(files.length!==data.length+5+previewCount)errors.push(`Expected ${data.length+5+previewCount} HTML pages; found ${files.length}`);
 for(const project of data)if(!existsSync(resolve(root,`projects/${project.slug}.html`)))errors.push(`Missing case ${project.slug}`);
+const sitemap=readFileSync(resolve(root,'sitemap.xml'),'utf8');
+for(const f of files){
+ const id=relative(root,f);if(id.startsWith('previews/')||id==='projects/pocket-chef.html')continue;
+ const html=readFileSync(f,'utf8');
+ const canonical='https://valorininfo.online/'+(id==='index.html'?'':id);
+ if(!sitemap.includes('<loc>'+canonical+'</loc>')||!html.includes('rel="canonical" href="'+canonical+'"'))errors.push(id+' canonical or sitemap entry missing');
+ const share=html.match(/property="og:image" content="https:\/\/valorininfo\.online\/(.*?)"/)?.[1];
+ if(!share||!existsSync(resolve(root,share)))errors.push(id+' missing preview image');
+ if(!html.includes('kinetic.js?')||!html.includes('kinetic.css?'))errors.push(id+' missing active UI');
+}
+for(const f of ['three.module.min.js','assets/onest-cyrillic-wght-normal.woff2','assets/onest-latin-wght-normal.woff2','assets/v01.webp','unit.js'])if(!existsSync(resolve(root,f)))errors.push(f+' required by the scene');
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(`Checked ${files.length} pages: local links, assets, fragments, headings, IDs, source contact links and motion scripts; ${data.length} catalog entries.`);
 
