@@ -87,13 +87,16 @@ main:focus {
   position: fixed;
   left: 1em;
   top: 1em;
-  transform: translateY(-200%);
+  clip-path: inset(50%);
+  pointer-events: none;
+  color: #101011;
   background: white;
   padding: 0.7em 1em;
   z-index: 20;
 }
 .skip:focus {
-  transform: none;
+  clip-path: none;
+  pointer-events: auto;
 }
 .sr {
   position: absolute;
@@ -1882,13 +1885,13 @@ details:first-child summary {
 }
 @keyframes depart {
   to {
-    transform: translateY(-13%) scale(0.91);
+    transform: translateY(-10svh) scale(0.95);
     filter: brightness(0.5);
   }
 }
 @keyframes arrive {
   from {
-    transform: translateY(38%) scale(1.05);
+    transform: translateY(22svh) scale(1.05);
     clip-path: inset(0 0 0 0 round 5vw);
   }
   to {

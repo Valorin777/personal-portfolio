@@ -45,7 +45,7 @@ const num = (i) => String(i + 1).padStart(2, '0');
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
 const logo = `<span class="sign">${sign}</span>`;
 const scenes = order.slice(0, 4);
-const release = '13.0.0';
+const release = '13.0.1';
 function start(kind, title, descr, path, poster = 'flight.webp') {
   const b = kind === 'case' ? '../' : '';
   const name = esc(title + ' — Валерий Чарыгин');
@@ -258,7 +258,7 @@ function catalog() {
      (
        p,
        i,
-     ) => `<a class="card" id="work-${p.slug}" data-card="${p.slug}" data-category="${p.category}" href="${see(p)}">
+     ) => `<a class="card" aria-label="Открыть проект ${esc(p.name)}" id="work-${p.slug}" data-card="${p.slug}" data-category="${p.category}" href="${see(p)}">
  <div class="thumbnail">${scene(p, '', i < 2, i === 2)}</div><h2>${esc(p.name)}</h2><span>${esc(directions[p.slug].label)}</span>${arrow(23)}</a>`,
    )
    .join('')}</div>

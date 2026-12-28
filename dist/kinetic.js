@@ -55,7 +55,7 @@
     stage = $('.stage'),
     opening = $('.opening');
   if (unit?.matches('.unit')) {
-    import('./unit.js?v=13.0.0')
+    import('./unit.js?v=13.0.1')
       .then(({ mount }) => {
         mount(unit);
         const hit = unit.querySelector('button');
