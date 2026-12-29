@@ -16,6 +16,45 @@ function monitor(page) {
     if (r.status() >= 400) errors.push([r.status(), r.url()]);
   });
 }
+async function checkDragonImage(page, filename) {
+  const image = page.locator('.rest').and(page.getByRole('img', { name: /дракон/i }));
+  await image.waitFor({ state: 'visible' });
+  await page.waitForFunction((name) => {
+    const asset = document.querySelector('.rest');
+    return (
+      asset?.complete && asset.naturalWidth > 0 && new URL(asset.currentSrc).pathname.endsWith('/' + name)
+    );
+  }, filename);
+  await image.evaluate((img) => img.decode());
+}
+
+async function checkCatalog(page) {
+  const cards = await page.locator('[data-card]:visible').evaluateAll((links) =>
+    links.map((link) => {
+      const img = link.querySelector('img');
+      return {
+        slug: link.dataset.card,
+        path: new URL(link.href).pathname,
+        plate: new URL(link.dataset.plate, document.baseURI).pathname,
+        loaded:
+          img?.naturalWidth > 0 && img.currentSrc === new URL(link.dataset.plate, document.baseURI).href,
+      };
+    }),
+  );
+  assert.equal(cards.length, projects.length);
+  for (const { slug } of projects) {
+    assert.deepEqual(
+      cards.find((card) => card.slug === slug),
+      {
+        slug,
+        path: new URL('projects/' + slug + '.html', base).pathname,
+        plate: new URL('assets/plates/' + slug + '.webp', base).pathname,
+        loaded: true,
+      },
+    );
+  }
+}
+
 async function sizeCheck(page) {
   const failed = await page.evaluate(async () => {
     await document.fonts.ready;
@@ -26,6 +65,17 @@ async function sizeCheck(page) {
       problems.push('Overlapping heading and navigation');
     if (document.documentElement.scrollWidth > innerWidth + 1)
       problems.push('overflow ' + document.documentElement.scrollWidth + '/' + innerWidth);
+    for (const row of document.querySelectorAll('.mast, .selector')) {
+      if (!row.getClientRects().length) continue;
+      const entries = [...row.children].filter((el) => el.getClientRects().length);
+      const rects = entries.map((el) => el.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+      if (
+        rects.some(
+          (r, i) => r.left < -1 || r.right > innerWidth + 1 || (i > 0 && r.left < rects[i - 1].right - 1),
+        )
+      )
+        problems.push('Clipped or overlapping controls in ' + row.className);
+    }
     for (const el of document.querySelectorAll(
       'h1,h2,.case-title .pill,.mast>*,.talk,.profile p,.steps button,.credit,.footline,.address,.card h2',
     )) {
@@ -67,6 +117,8 @@ async function test() {
       [...document.images].filter((el) => !el.naturalWidth).map((el) => el.src),
     );
     if (broken.length) errors.push(broken);
+    if (path === '' || path === 'about.html') await checkDragonImage(p, 'guardian.webp');
+    if (path === '' || path === 'work.html') await checkCatalog(p);
     for (const [width, height] of [
       [320, 568],
       [667, 375],
@@ -109,6 +161,7 @@ async function test() {
   monitor(plain);
   for (const path of ['', 'work.html', 'projects/okoshko.html']) {
     await plain.goto(base + path);
+    if (path === '') await checkDragonImage(plain, 'guardian.webp');
     if (path.startsWith('projects/')) assert.equal(await plain.locator('[data-frame]:visible').count(), 3);
     else assert.equal(await plain.locator('[data-card]:visible').count(), 17);
   }
@@ -125,11 +178,12 @@ async function test() {
     };
   });
   await fallback.goto(base);
-  await fallback.waitForSelector('.rest[src$="wingbeat.webp"]');
-  await fallback.locator('.rest').evaluate((image) => image.decode());
+  await checkDragonImage(fallback, 'coil.webp');
   assert.equal(await fallback.locator('[data-card]:visible').count(), 17);
   await fallback.locator('.motion').click();
-  await fallback.waitForSelector('.rest[src$="swift.webp"]');
+  await checkDragonImage(fallback, 'guardian.webp');
+  await fallback.locator('.motion').click();
+  await checkDragonImage(fallback, 'coil.webp');
   await fallback.close();
 }
 try {

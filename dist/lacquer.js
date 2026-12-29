@@ -28,11 +28,11 @@ const vertexShader = `
    gl_Position=projectionMatrix*ray;
  }`;
 // Strip sources, two dark flags and a graded bounce card in camera space.
-// Metal, dichroic film and the dielectric shell use the same studio.
+// Metal, lacquer and ceramic use the same studio.
 const fragmentShader = `
  varying vec3 vN;varying vec3 vP;varying vec3 obj; varying vec2 coord;
  varying float id;varying float ao;
- uniform float phase;
+ uniform float phase;uniform float heat;uniform vec3 forge;
  #ifdef PRINTS
  uniform float reveal;
  uniform sampler2D ink;
@@ -50,26 +50,20 @@ const fragmentShader = `
  vec3 room(vec3 d,float r){
    float tilt=d.x*.18;
    float y=d.y+tilt;
-   vec3 top=vec3(.55,.65,.82)*(.02+.57*max(0.,d.y));
-   vec3 floor=vec3(.47,.52,.62)*(.68+.3*d.z)*(1.-smoothstep(-.48,.04,y));
+   vec3 top=vec3(.64,.62,.58)*(.02+.57*max(0.,d.y));
+   vec3 floor=vec3(.46,.29,.2)*(.48+.15*d.z)*(1.-smoothstep(-.48,.04,y));
    vec3 c=vec3(.015,.021,.036)+top+floor;
    float f=.009+.19*r;
-   c+=vec3(3.2,3.8,4.7)*band(y,.52,.088,f)*smoothstep(-.86,-.33,d.z);
+   c+=vec3(3.95,3.76,3.44)*band(y,.52,.088,f)*smoothstep(-.86,-.33,d.z);
    c+=vec3(1.,.96,.89)*band(y,.37,.017,f*.55)*2.;
    c+=vec3(.86,.95,1.)*box(vec2(d.x+.45,d.y-.53),vec2(.26,.26),f+.04)*2.1;
    c+=vec3(.74,.87,1.2)*band(d.x+.34*d.y,.68,.033,f)*3.;
    c+=vec3(.75,.88,1.)*band(d.x+.23*d.z,-.84,.06,f)*2.2;
-   c+=vec3(.4,.55,.95)*band(y,-.48,.018,f*.41)*1.45;
+   c+=vec3(1.,.112,.024)*band(y,-.48,.018,f*.41)*1.45;
    c*=1.-.91*band(y,-.15,.095,.013+f*.23);
    c*=1.-.91*band(d.x+d.y*.24,.34,.15,.018+f*.45);
    c+=vec3(1.,.85,.7)*pow(max(0.,dot(d,normalize(vec3(-.2,.53,.9)))),72.)*3.;
    return c;
- }
- vec3 film(float k){
-  vec3 c=mix(vec3(.006,.011,.051),vec3(.014,.073,.68),smoothstep(.08,.38,k));
-  c=mix(c,vec3(.008,.37,.91),smoothstep(.42,.66,k));
-  c=mix(c,vec3(.018,.83,.76),smoothstep(.7,.95,k));
-  return c;
  }
  void main(){
    vec3 view=normalize(-vP);
@@ -87,61 +81,69 @@ const fragmentShader = `
    vec3 albedo=vec3(.021,.025,.034),f0=vec3(.057,.061,.074);
    float rough=.36,shade=ao;
    vec3 emit=vec3(0.);
+   float face=abs(2.*v-1.);
    if(part==1.){
-     albedo=vec3(.38,.41,.48);f0=vec3(.45,.5,.56);rough=.15;
-     float hair=line(v*180.,.085);shade*=1.-hair*.24;
+    albedo=vec3(.24,.23,.22);f0=vec3(.51,.49,.44);rough=.15;
+    shade*=1.-line(v*220.,.09)*.15;
    }
-   if(part==2.){albedo=vec3(.74,.75,.73);f0=vec3(.16,.18,.2);rough=.39;}
-   if(part==3.){albedo=vec3(.047,.054,.072);f0=vec3(.26,.27,.31);rough=.23;}
-   if(part==4.){albedo=vec3(.58,.278,.078);f0=vec3(.77,.43,.16);rough=.27;}
-   if(part==5.){albedo=vec3(.005,.007,.012);f0=vec3(.044,.045,.06);rough=.17;shade*=.84;}
-   if(part==6.){albedo=vec3(.003,.038,.203);f0=vec3(.016,.09,.38);rough=.12;}
-   if(part==7.){
-     albedo=vec3(.001,.003,.01);f0=vec3(.05,.074,.115);
-     float radius=length(obj.xy);
-     emit=vec3(.012,.148,.64)*(.05+.21*pow(1.-ndv,1.1));
-     rough=.01;
+   if(part==2.){albedo=vec3(.68,.57,.422);f0=vec3(.12,.11,.08);rough=.32;}
+   if(part==3.){albedo=vec3(.022,.024,.027);f0=vec3(.19,.21,.23);rough=.32;}
+   if(part==4.){albedo=vec3(.43,.177,.031);f0=vec3(.8,.42,.092);rough=.28;}
+   if(part==5.){albedo=vec3(.003,.004,.006);f0=vec3(.046,.044,.048);rough=.34;shade*=.84;}
+   if(part==6.){albedo=vec3(.32,.008,.001);f0=vec3(.155,.047,.033);rough=.17;shade*=.8+.2*u;}
+   if(part==7.){albedo=vec3(.033,.002,.001);f0=vec3(.066,.012,.008);rough=.54;emit=vec3(.52,.026,.003)*heat;}
+   if(part==8.){albedo=vec3(.19,.009,.001);f0=vec3(.046,.022,.005);emit=vec3(1.7,.126,.01)*(1.02+.26*cos(phase*3.+tone*12.)+2.7*heat);}
+   if(part==9.){albedo=vec3(.006,.004,.003);f0=vec3(.01);rough=.78;}
+   if(part==10.||part==11.||part==12.||part==13.||part==14.){
+    // Scalloped lamellar armour lacquered over blackened silver.
+    float brush=line(u*130.+face*16.+4.*sin(7.*u+tone),.09);
+    float ribs=line(v*45.+3.*sin(u*3.),.04);
+    float rim=max(smoothstep(.911,.998,face),smoothstep(.963,.998,u));
+    float stem=1.-smoothstep(.005,.078,face);
+    float tint=.4+.58*smoothstep(.03,.93,u);
+    vec3 coal=vec3(.018,.021,.027);
+    albedo=coal*tint;
+    f0=vec3(.131,.14,.15);
+    if(part==11.){albedo=vec3(.52,.47,.389)*tint;f0=vec3(.36,.34,.29);}
+    if(part==12.){albedo=mix(vec3(.051,.001,.0004),vec3(.615,.019,.003),tint);f0=vec3(.235,.034,.021);}
+    if(part==13.){albedo=vec3(.004,.003,.004);f0=vec3(.05,.051,.056);}
+    if(part==14.){albedo=vec3(.36,.162,.026)*tint;f0=vec3(.815,.42,.091);}
+    float trim=part==13.?.21:1.;
+    float seam=max(rim*.95,stem*(part==14.?.53:.14))*trim;
+    albedo=mix(albedo,vec3(.62,.325,.098),seam);
+    f0=mix(f0,vec3(.91,.51,.19),seam);
+    rough=.19+.13*tone;
+    shade*=.47+.53*smoothstep(.02,.48,u);
+    shade*=1.-.24*brush-.07*ribs;
+    float rimLine=band(u+.09*face,.824,.008,.005)+band(u+.09*face,.86,.003,.004);
+    if(part==10.)albedo+=vec3(.33,.178,.043)*rimLine*(1.-smoothstep(.63,.78,face))*.54;
    }
-   if(part==8.){albedo=vec3(.018,.056,.19);f0=vec3(.04,.04,.05);emit=vec3(.035,.46,1.5)*(1.12+.32*cos(phase*4.+u*12.));}
-   if(part==9.){albedo=vec3(.01);f0=vec3(.015);rough=.63;shade*=.52;}
-   if(part>=10.){
-     // The long direction is u. Each machined vane has a subtle diagonal
-     // brush, a tapered central rib and distinct diffraction at the lip.
-     float span=abs(2.*v-1.);
-     float seam=1.-smoothstep(.005,.018,abs(v-.43+.041*u));
-     float grooves=u*163.-abs(v-.43)*11.8+2.6*sin(u*3.1+tone);
-     float scratch=line(grooves,.054);
-     float hairs=line(grooves*2.7,.062);
-     float edgeMask=smoothstep(.972,.995,span);
-     float turn=sin(3.*u-tone*7.+n.x*1.78-n.y*1.55+ndv*1.33);
-     float k=clamp(.17+.37*turn+.53*u+.2*span+.039*cos(tone*71.),0.,1.);
-     vec3 metal=film(k);
-     metal=mix(metal,vec3(.128,.032,.42),.72*smoothstep(.24,1.,tone)*smoothstep(.6,.9,u));
-     metal*=.47+.46*smoothstep(.02,.77,u);
-     metal*=.88+.12*sin(v*9.+tone*12.);
-     if(part==11.)metal=mix(vec3(.08,.108,.174),vec3(.69,.75,.84),.5+.43*turn);
-     if(part==12.)metal*=.125;
-     if(part==13.)metal=mix(metal,vec3(.008,.74,.5),.34);
-     albedo=metal;f0=metal*.53+vec3(.048);
-     rough=.18;
-     shade*=.47+.53*smoothstep(0.,.44,u);
-     shade*=1.-.23*scratch-.12*hairs;
-     float rim=max(seam*(1.-smoothstep(.61,.99,u)),edgeMask*.81);
-     f0=mix(f0,vec3(.6,.67,.77),rim);
-     albedo=mix(albedo,vec3(.38,.49,.58),rim);
-     if(part==10.||part==12.){
-       float dash=line(v*27.,.21)*band(u,.82,.003,.001);
-       albedo+=vec3(.54,.79,1.)*dash*.8;
-     }
+   if(part==15.){
+     albedo=mix(vec3(.081,.061,.041),vec3(.96,.76,.44),smoothstep(.0,.9,u));
+     f0=vec3(.32,.235,.13);
+     shade*=1.-line(40.*v+.63*sin(u*13.+v*29.),.105)*.16;
+     shade*=1.-line(45.*sqrt(max(u,.001))+.34*sin(v*32.),.061)*.17;
    }
+   if(part==16.){albedo=vec3(.83,.71,.51);f0=vec3(.19,.168,.13);shade*=.64+.4*u;}
+   if(part==17.){albedo=vec3(.566,.021,0.);f0=vec3(.03);emit=vec3(3.5,.57,.017)*(.95+heat);}
+   if(part==18.){albedo=vec3(.003,.001,.001);f0=vec3(.001);}
+   if(part==19.){albedo=vec3(.08,.001,.0001);f0=vec3(.08,.006,.003);emit=vec3(1.,.033,.001)*(.076+.93*heat);}
    vec3 L=normalize(vec3(-.52,.8,.42));
    float key=max(0.,dot(n,L));
-   vec3 lit=vec3(.21,.244,.335)*(.65+.45*n.y)+vec3(1.,.969,.891)*key*.96+vec3(.36,.43,.55)*max(0.,n.x);
+   vec3 lit=vec3(.19,.19,.2)*(.68+.49*n.y)+vec3(1.,.969,.891)*key*.96+vec3(.26,.26,.27)*max(0.,n.x);
    vec3 refl=room(reflect(-view,n),rough);
    vec3 color=lit*albedo+refl*(f0+(.83-f0)*edge);
    float back=max(0.,dot(n,normalize(vec3(.76,.55,-.77))));
-   color+=vec3(.64,.88,1.)*back*edge*.96;
-   color=color*shade+emit;
+   color+=vec3(.98,.45,.16)*back*edge*.99;
+   vec3 lamp=forge-vP;
+   float fuel=max(0.,dot(normalize(lamp),n));
+   vec3 fire=vec3(1.,.14,.017)*(.12+fuel*1.52)/(.27+dot(lamp,lamp))*(.04+2.7*heat);
+   color=(color+fire*(.22+albedo+f0))*shade+emit;
+   if(part==18.)color=vec3(.001);
+   #ifndef PRINTS
+    float mist=smoothstep(14.55,18.55,-vP.z)*.58;
+    color=mix(color,mix(vec3(.69,.62,.53),vec3(.085,.012,.004),clamp(heat,0.,1.)),mist);
+   #endif
    color=max(vec3(.0001),color);
    color=mix(color,1.-exp(-color*1.65),smoothstep(.53,1.3,color));
    color+=grain*.024*clamp(color*3.,.05,1.);
@@ -179,7 +181,7 @@ const fragmentShader = `
      float bevel=smoothstep(.494,.5,max(abs(coord.x-.5),abs(coord.y-.5)));
      float sheen=.27*pow(max(0.,dot(normalize(vec3(-.25,.04,1.)),view)),68.);
      frame=frame*(1.-.2*bevel)+vec3(sheen*.23);
-     gl_FragColor.rgb=mix(gl_FragColor.rgb,frame,1.-smoothstep(-.24,.0,f))+vec3(.39,.73,1.)*exp(-abs(f+.055)*32.);
+     gl_FragColor.rgb=mix(gl_FragColor.rgb,frame,1.-smoothstep(-.24,.0,f))+vec3(1.,.235,.055)*exp(-abs(f+.055)*32.);
    #endif
    #include <colorspace_fragment>
  }`;
@@ -190,6 +192,8 @@ export function transfer(ink) {
     defines: { PRINTS: 1 },
     uniforms: {
       phase: { value: 0 },
+      heat: { value: 0 },
+      forge: { value: new T.Vector3(0, 0, -15) },
       ink: { value: ink },
       type: { value: 0 },
       cursor: { value: new T.Vector2() },
@@ -208,7 +212,7 @@ export function surface() {
   return new T.ShaderMaterial({
     vertexShader,
     fragmentShader,
-    uniforms: { phase: { value: 0 } },
+    uniforms: { phase: { value: 0 }, heat: { value: 0 }, forge: { value: new T.Vector3(0, 0, -15) } },
     side: T.DoubleSide,
   });
 }
@@ -230,7 +234,7 @@ export function kit(material) {
   }
   function fuse(group) {
     const batch = group.userData.batch;
-    if (!batch) return;
+    if (!batch || !batch.length) return;
     const geo = new T.BufferGeometry(),
       indices = [];
     const total = batch.reduce((n, g) => n + g.attributes.position.count, 0);

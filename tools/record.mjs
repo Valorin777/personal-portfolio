@@ -104,7 +104,7 @@ async function capture(path, duration, action) {
 }
 try {
   await capture('', 18.5, async (p, clock, k) => {
-    if (k === 27) await p.mouse.click(830, 415);
+    if (k === 29) await p.mouse.click(801, 358);
     const i = k - 48,
       t = clock - 2;
 
@@ -117,8 +117,8 @@ try {
     if (i === 41) await p.mouse.down();
     if (i === 108) await p.mouse.up();
     if (i < 123) {
-      const turn = smooth((t - 2.31) / 1.91);
-      await p.mouse.move(800 - 661 * turn, 374 + 109 * Math.sin(t * 2.7));
+      const turn = smooth((t - 2.31) / 1.94);
+      await p.mouse.move(812 - 699 * turn + 516 * smooth((t - 4.52) / 0.59), 383 + 57 * Math.sin(t * 2.7));
     }
     if (t > 5.23)
       await p.evaluate((q) => {

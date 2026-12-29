@@ -58,6 +58,12 @@ function toggle(value) {
       $('.switch span').textContent = 'Список';
     }
     engine?.pause(true);
+    stage.removeAttribute('data-macro');
+    stage.classList.remove('rendered');
+    for (const child of stage.querySelectorAll('.eclipse, .ground, .identity, .launch')) {
+      child.removeAttribute('style');
+      child.inert = false;
+    }
     if (was) cards[choice].scrollIntoView({ block: 'center', behavior: 'instant' });
     else if (front) scrollTo({ top: 0, behavior: 'instant' });
   } else {
@@ -241,9 +247,9 @@ async function boot() {
   }
   loading = true;
   try {
-    const { mount } = await import('./flock.js?v=14.0.0');
+    const { mount } = await import('./procession.js?v=15.0.0');
     if (still()) return;
-    engine = mount($('.bird'), cards, body.classList[0]);
+    engine = mount($('.dragon'), cards, body.classList[0]);
     ready();
   } catch (err) {
     console.warn('3D unavailable', err.message);
@@ -254,7 +260,7 @@ async function boot() {
 }
 function updateStill() {
   const rest = $('.rest');
-  if (rest) rest.src = still() ? 'assets/swift.webp' : 'assets/wingbeat.webp';
+  if (rest) rest.src = still() ? 'assets/guardian.webp' : 'assets/coil.webp';
 }
 function fallback() {
   updateStill();
@@ -271,6 +277,7 @@ function fallback() {
     $('.launch').inert = false;
   }
   stage.removeAttribute('data-macro');
+  for (const child of stage.querySelectorAll('.eclipse, .ground')) child.removeAttribute('style');
   stage.classList.remove('rendered');
 }
 if (stage) {
@@ -281,7 +288,11 @@ if (stage) {
   const brake = $('.brake');
   if (brake) {
     brake.onkeydown = (e) => {
-      if (engine && [' ', 'Enter'].includes(e.key)) {
+      if (engine && e.key === 'Enter') {
+        e.preventDefault();
+        if (!e.repeat) engine.ignite();
+      }
+      if (engine && e.key === ' ') {
         e.preventDefault();
         engine.hold = true;
       }

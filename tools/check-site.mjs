@@ -58,12 +58,22 @@ for(const f of files){
  if(!html.includes('aperture.js?')||!html.includes('aperture.css?'))errors.push(id+' missing active UI');
  if(id.startsWith('projects/')&&(!html.includes('details.js?')||!html.includes('details.css?'))) errors.push(id+' missing detail controller');
 }
-for(const f of ['three.module.min.js','assets/onest-cyrillic-wght-normal.woff2','assets/onest-latin-wght-normal.woff2','assets/swift.webp','assets/wingbeat.webp','assets/wings.webp','assets/playfair-display-cyrillic-wght-italic.woff2','assets/playfair-display-latin-wght-italic.woff2','assets/plates/gt3.mp4','aperture.css','aperture.js','details.css','details.js','swift.js','flock.js','plumage.js','stream.js','kinetics.js','rings.js','rs.js','rubber.js','finish.js','meshopt_decoder.module.js','assets/rs.glb','assets/meshopt-license.txt','assets/occlusion.bin'])if(!existsSync(resolve(root,f)))errors.push(f+' required by the scene');
+const sceneFiles = [
+  'three.module.min.js', 'aperture.css', 'aperture.js', 'details.css', 'details.js',
+  'dragon.js', 'procession.js', 'lacquer.js', 'projection.js', 'breath.js', 'kinetics.js',
+  'assets/guardian.webp', 'assets/coil.webp', 'assets/reign.webp',
+  'assets/onest-cyrillic-wght-normal.woff2', 'assets/onest-latin-wght-normal.woff2',
+  'assets/playfair-display-cyrillic-wght-italic.woff2', 'assets/playfair-display-latin-wght-italic.woff2',
+  'assets/plates/gt3.mp4', 'assets/v5/rusjet-taxi.mp4',
+  'rings.js', 'rs.js', 'rubber.js', 'finish.js', 'meshopt_decoder.module.js',
+  'assets/rs.glb', 'assets/meshopt-license.txt', 'assets/occlusion.bin',
+];
+for(const f of sceneFiles)if(!existsSync(resolve(root,f)))errors.push(f+' required by the scene');
 for(const project of data){
  const plate='assets/plates/'+project.slug+'.webp';
- if(!existsSync(resolve(root,plate))||!homepage.includes('data-plate="'+plate+'"')||!catalog.includes('data-plate="'+plate+'"'))errors.push('Unpaired feather '+project.slug);
+ if(!existsSync(resolve(root,plate))||!homepage.includes('data-plate="'+plate+'"')||!catalog.includes('data-plate="'+plate+'"'))errors.push('Unpaired dragon plate '+project.slug);
 }
-if(catalogSlugs.length!==17)errors.push('Update the wing pivots before changing the project count');
+if(catalogSlugs.length!==17)errors.push('The catalog must match the 17 project plates in dragon.js');
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(`Checked ${files.length} pages: local links, assets, fragments, headings, IDs, source contact links and motion scripts; ${data.length} catalog entries.`);
 

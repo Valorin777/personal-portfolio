@@ -1,5 +1,6 @@
 import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 const wk = !!process.env.WK;
 const browser = await (wk ? webkit : chromium).launch({
   executablePath: process.env.BROWSER_PATH || undefined,
@@ -26,6 +27,51 @@ const waitForSlide = (slug) =>
     slug,
   );
 const rendered = () => p.waitForSelector('.stage.rendered canvas');
+const dragon = p.locator('.stage.rendered canvas.dragon');
+const brake = p.locator('.brake').and(p.getByRole('button', { name: /дракон/i }));
+async function sampleDragon() {
+  const bounds = await dragon.boundingBox();
+  assert(bounds, 'Expected a visible 3D canvas');
+  // Sample the central/right portion of the hero. Exclude the title, controls
+  // and CSS lighting so an animated overlay alone cannot satisfy this check.
+  const clip = {
+    x: Math.floor(bounds.x + bounds.width * 0.39),
+    y: Math.floor(bounds.y + bounds.height * 0.14),
+    width: Math.floor(bounds.width * 0.58),
+    height: Math.floor(bounds.height * 0.71),
+  };
+  const png = await p.screenshot({
+    clip,
+    style: `
+      .stage > :not(.dragon), .stage::before, .stage::after { visibility: hidden !important }
+      .stage { background: #e8e8e8 !important }
+    `,
+  });
+  return sharp(png).resize(96, 96, { fit: 'fill' }).greyscale().raw().toBuffer();
+}
+function assertMotion(a, b, label) {
+  let changed = 0;
+  for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 12) changed++;
+  assert(changed > a.length * 0.005, label + ': only ' + changed + ' pixels changed');
+}
+async function checkMenu() {
+  const problems = await p.locator('.mast').evaluate((header) => {
+    const buttons = [...header.querySelectorAll('a,button')].filter((el) => el.getClientRects().length);
+    // Measure icons instead of their expanded invisible hit areas.
+    const rects = buttons.map((el) =>
+      ((el.matches('button') && el.querySelector('svg')) || el).getBoundingClientRect(),
+    );
+    return rects.filter(
+      (r, i) =>
+        r.left < -1 ||
+        r.right > innerWidth + 1 ||
+        r.top < -1 ||
+        r.bottom > innerHeight + 1 ||
+        (i > 0 && r.left < rects[i - 1].right - 1),
+    ).length;
+  });
+  assert.equal(problems, 0, 'Clipped or overlapping menu with motion and audio enabled');
+}
 const press = async (x, y) => {
   await p.mouse.move(x, y);
   await p.mouse.down();
@@ -34,18 +80,30 @@ const press = async (x, y) => {
 try {
   await p.goto(site);
   await rendered();
+  await brake.waitFor({ state: 'visible' });
+  await checkMenu();
+  await p.waitForTimeout(1600);
+  const idle = await sampleDragon();
+  await p.waitForTimeout(380);
+  assertMotion(idle, await sampleDragon(), 'Idle animation');
   await p.locator('.audio').click();
   await p.waitForSelector('.audio[aria-pressed=true]');
   await p.mouse.click(784, 342);
-  await p.waitForTimeout(1710);
+  await p.waitForFunction(() => +document.querySelector('.stage').style.getPropertyValue('--flash') > 0.64);
+  await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
   await p.locator('.audio').click();
   await p.waitForSelector('.audio[aria-pressed=false]');
   await press(795, 390);
+  const held = await sampleDragon();
+  assertMotion(idle, held, 'Hold to inspect the dragon');
   await p.mouse.move(453, 434, { steps: 9 });
+  await p.waitForTimeout(380);
+  assertMotion(held, await sampleDragon(), 'Drag to rotate');
   await p.mouse.up();
   await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
   await p.locator('.jump').click();
   await p.waitForSelector('.show:not([inert]) .open-case');
+  await p.waitForFunction(() => window.scrollY > innerHeight);
   await p.waitForTimeout(1400);
   await p.keyboard.press('ArrowRight');
   await waitForSlide('last-wind');
@@ -107,6 +165,15 @@ try {
   await rendered();
   await p.goto(site + 'index.html');
   await rendered();
+  await checkMenu();
+  await brake.focus();
+  await p.keyboard.press('Enter');
+  await p.waitForFunction(() => +document.querySelector('.stage').style.getPropertyValue('--flash') > 0.64);
+  await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
+  await p.keyboard.down('Space');
+  await p.waitForSelector('.darkroom .stage[data-macro]');
+  await p.keyboard.up('Space');
+  await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
   await press(192, 522);
   await p.mouse.up();
   await p.waitForFunction(() => !document.body.classList.contains('darkroom'));

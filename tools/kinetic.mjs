@@ -35,23 +35,23 @@ for (const project of order) {
     throw Error('Missing art direction or category');
 }
 
-const sign = `<svg viewBox="0 0 52 41" fill="currentColor" aria-hidden="true"><path d="M22 30C19 16 13 12 0 9c5 7 11 22 19 29C24 39 27 35 31 29L52 0C37 1 32 7 22 30Z"/><path d="M22 23C19 12 15 8 6 3 19 3 23 7 26 13Z"/></svg>`;
+const sign = `<svg viewBox="0 0 52 41" fill="currentColor" aria-hidden="true"><path d="M0 1L12 5 25 27 39 5 52 1 26 41Z"/><path d="M17 3L26 8 35 3 26 21Z"/></svg>`;
 const logo = `<span class="brand">${sign}<b>VALORIN</b></span>`;
 writeFileSync(
   'dist/icon.svg',
-  sign.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor', '#1850ed'),
+  sign.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor', '#bb2f1e'),
 );
-const release = '14.0.0';
+const release = '15.0.0';
 const audio = `<button class="audio" aria-pressed="false" aria-label="Включить звуковые эффекты" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6l4 0 5 4V5L7 9Z"/><path d="m16 10 5 5m0-5-5 5"/><path d="M15.5 9c2 2 2 4 0 6M18.5 6q6 6 0 12"/></svg></button>`;
 const pause = `<button class="motion" hidden aria-pressed="false" aria-label="Остановить движение"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 3l15 9-15 9z"/></svg></button>`;
 const num = (i) => String(i + 1).padStart(2, '0');
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
-function start(kind, title, descr, path, poster = 'wings.webp') {
+function start(kind, title, descr, path, poster = 'reign.webp') {
   const b = kind === 'case' ? '../' : '';
   const name = esc(title + ' — Валерий Чарыгин');
   return `<!doctype html><html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e8eef2"><title>${name}</title>
+<meta name="theme-color" content="#eee9df"><title>${name}</title>
 <meta name="description" content="${esc(descr)}"><link rel="canonical" href="https://valorininfo.online/${path}">
 <meta property="og:type" content="website"><meta property="og:url" content="https://valorininfo.online/${path}"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary_large_image"><meta property="og:title" content="${name}"><meta property="og:description" content="${esc(descr)}">
 <meta property="og:image" content="https://valorininfo.online/assets/${esc(poster)}">
@@ -61,7 +61,7 @@ function start(kind, title, descr, path, poster = 'wings.webp') {
 <link rel="preload" href="${b}assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 ${kind === 'case' ? `<link rel="stylesheet" href="../project-motion.css?v=${release}"><link rel="stylesheet" href="../details.css?v=${release}"><script src="../gsap.min.js" defer></script><script type="module" src="../details.js?v=${release}"></script>` : ''}
-${['work', 'about', 'home'].includes(kind) ? `<link rel="modulepreload" href="three.module.min.js"><link rel="modulepreload" href="flock.js?v=${release}">` : ''}
+${['work', 'about', 'home'].includes(kind) ? `<link rel="modulepreload" href="three.module.min.js"><link rel="modulepreload" href="procession.js?v=${release}">` : ''}
 <link rel="preload" href="${b}assets/playfair-display-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}aperture.css?v=${release}">
 <script type="module" src="${b}aperture.js?v=${release}"></script></head>
@@ -162,8 +162,8 @@ const sheets = order
       `<a id="work-${p.slug}" href="${see(p)}" data-plate="assets/plates/${p.slug}.webp" data-card="${p.slug}" data-category="${p.category}"><small>${num(i)}</small><img width="160" height="100" loading="lazy" src="assets/plates/${p.slug}.webp" alt=""><b>${esc(p.name)}</b><span>${esc(p.type)}</span>${arrow(26)}</a>`,
   )
   .join('');
-const studio = `<div class="ground"></div><img class="rest" width="1150" height="940" src="assets/swift.webp" alt="Механическая колибри с титановым оперением"><canvas class="bird" aria-hidden="true"></canvas>`;
-const hands = `<div class="hands"><button class="brake" aria-label="Удерживать для разборки колибри"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="22" cy="22" r="20" opacity=".23"/><circle class="meter" cx="22" cy="22" r="20" pathLength="100"/><g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l10-6 10 6-10 5Z"/><path d="M12 23l10 5 10-5M12 27l10 5 10-5"/></g></svg><span>Зажми и вращай</span></button></div>`;
+const studio = `<div class="eclipse" aria-hidden="true"><div class="disc"></div><div class="clouds"></div></div><div class="ground"></div><img class="rest" width="1080" height="960" src="assets/guardian.webp" alt="Механический дракон в чёрной броне с золотыми рогами"><canvas class="dragon" aria-hidden="true"></canvas>`;
+const hands = `<div class="hands"><button class="brake" aria-label="Нажми для огненного выдоха дракона, зажми и вращай для осмотра" aria-keyshortcuts="Enter Space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="22" cy="22" r="20" opacity=".23"/><circle class="meter" cx="22" cy="22" r="20" pathLength="100"/><g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l10-6 10 6-10 5Z"/><path d="M12 23l10 5 10-5M12 27l10 5 10-5"/></g><path class="spark" fill="currentColor" stroke="none" fill-rule="evenodd" d="M22 33c-9 0-12-10-5-17 0 2 0 3 2 4 2-4 3-7 1-10 5 1 8 7 7 11 2-1 2-2 2-3 6 9-1 15-7 15zm0-2c4 0 5-4 0-9 0 3-4 4-4 6 0 2 2 3 4 3z"/></svg><span><b>Нажми для огня</b><b>Зажми и вращай</b></span></button></div>`;
 const showcase = `<div class="caption"><div aria-live="polite"><div class="edition"><i>01</i><span>/</span><em>05</em></div><h2><a href="${see(order[0])}">${esc(order[0].name)}</a></h2><p></p></div><a class="open-case link" href="${see(order[0])}">Открыть проект ${arrow()}</a></div>
 <a class="inspect" aria-label="Открыть проект" draggable="false" tabindex="-1" href="${see(order[0])}"></a>
 <div class="control"><button data-go="-1" aria-label="Предыдущий проект">${down}</button><div class="marks"></div><button data-go="1" aria-label="Следующий проект">${down}</button></div>`;
@@ -208,7 +208,7 @@ function catalog() {
    .map(([id, title]) => `<button data-filter="${id}" aria-pressed="${id === 'all'}">${title}</button>`)
    .join('')}</div>
  <button class="switch" aria-pressed="false"><svg viewBox="0 0 26 18" width="22" height="17" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 2h26M0 9h26M0 16h26"/></svg><span>Список</span></button></div>
- <section class="stage"><canvas class="bird" aria-hidden="true"></canvas>${showcase}</section>
+ <section class="stage"><canvas class="dragon" aria-hidden="true"></canvas>${showcase}</section>
  <section class="directory shell" id="works"><h2>Работы<sup>17</sup></h2>${sheets}</section></div>` +
     end()
   );

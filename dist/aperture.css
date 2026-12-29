@@ -39,15 +39,15 @@
   font-display: swap;
 }
 :root {
-  --ink: #101721;
-  --blue: #1848ca;
+  --ink: #161512;
+  --blue: #bd2f1b;
   --milk: #f3f5f8;
   --pad: 4.15vw;
   --bar: clamp(74px, 10.8svh, 117px);
   --edge: clamp(23px, 5.2svh, 85px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --hair: #10223d33;
-  --sky: radial-gradient(ellipse at 63% 31%, #fff 0%, #edf1f4 47%, #dce4e9 100%);
+  --sky: radial-gradient(ellipse at 63% 31%, #fffdf7 0%, #f5f2eb 51%, #ebe7de 100%);
   --base: clamp(14px, 1.08vw, 24px);
 }
 * {
@@ -57,7 +57,7 @@
 }
 html {
   scroll-behavior: smooth;
-  background: #e8eef2;
+  background: #eee9df;
   color: var(--ink);
   font:
     450 var(--base)/1.35 Onest,
@@ -201,7 +201,7 @@ h2 sup,
   padding: 1em;
 }
 :focus-visible {
-  outline: 2px solid #2966ff;
+  outline: 2px solid var(--blue);
   outline-offset: 5px;
 }
 ::selection {
@@ -313,13 +313,13 @@ h2 sup,
 .scene .stage:active {
   cursor: grabbing;
 }
-.bird,
+.dragon,
 .rest,
 .ground {
   position: absolute;
   pointer-events: none;
 }
-.bird {
+.dragon {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -341,7 +341,7 @@ h2 sup,
   width: 36%;
   height: 7%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, #384b664d, transparent);
+  background: radial-gradient(closest-side, #35201559, transparent);
   filter: blur(1.13vw);
   transform: translateX(17vw) scale(0.91);
 }
@@ -722,13 +722,13 @@ html:not(.scene) :is(.hands, .show, .folio-count, .work .stage, .switch) {
 }
 footer {
   padding: 9vw var(--pad) 3vw;
-  background: #133fc0;
+  background: #aa2416;
   color: #fff;
   overflow: hidden;
 }
 footer a:hover,
 footer button:hover {
-  color: #a7eeff;
+  color: #ffdbb0;
 }
 .talk h2 {
   font-size: clamp(21px, 2.75vw, 62px);
@@ -1433,7 +1433,7 @@ details p {
 [data-still]::view-transition-new(*) {
   animation-duration: 0s !important;
 }
-[data-still] .bird {
+[data-still] .dragon {
   display: none;
 }
 
@@ -1457,20 +1457,20 @@ details p {
   opacity: var(--focus);
 }
 .scene .stage[data-macro]:before {
-  background: radial-gradient(ellipse at 58% 47%, #144a84, #051835 53%, #040914 100%);
+  background: radial-gradient(ellipse at 58% 47%, #66130a, #230b09 53%, #090605 100%);
 }
 .scene .stage[data-macro]:after {
   inset: 50% auto auto 50%;
   width: 115vmin;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid #74ccff33;
-  outline: 1px dashed #65b6ff44;
+  border: 1px solid #f95c343d;
+  outline: 1px dashed #f4bd7944;
   outline-offset: 3.6vmin;
   transform: translate(-50%, -50%) scale(calc(0.32 + 0.68 * var(--focus))) rotate(calc(76deg * var(--focus)));
   box-shadow:
-    0 0 52px #0473ff33,
-    inset 0 0 55px #0367ff30;
+    0 0 52px #ff4e0433,
+    inset 0 0 55px #ff510330;
 }
 .scene .stage[data-macro] :is(.jump, .biography, .ground) {
   opacity: calc(1 - 2 * var(--focus)) !important;
@@ -1481,12 +1481,10 @@ details p {
   color: white;
 }
 .darkroom .meter {
-  stroke: #99eafa;
+  stroke: #ffaf6d;
 }
 .darkroom .brake {
   border-radius: 8em;
-  background: #0719378f;
-  padding-right: 1em;
 }
 
 html:not(.scene) .stage .rest {
@@ -1511,11 +1509,14 @@ html:not(.enhanced) .selector {
     color 0.26s;
 }
 .darkroom .mast {
-  opacity: 0;
-  pointer-events: none;
+  filter: drop-shadow(0 1px 5px #1e0805) drop-shadow(0 0 9px #1e0805);
 }
-.darkroom .mast > * {
-  pointer-events: none;
+.darkroom .mast .brand,
+.darkroom .mast div {
+  filter: none;
+}
+.darkroom .mast :is(a, button):hover {
+  color: #ffc67d;
 }
 ::view-transition {
   pointer-events: none;
@@ -1587,5 +1588,139 @@ html:not(.scene) .audio {
   }
   .biography p {
     font-size: clamp(14px, 2svh, 18px);
+  }
+}
+.stage {
+  --focus: 0;
+  --flash: 0;
+}
+.eclipse {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(35vw, 57svh);
+  aspect-ratio: 1;
+  transform: translate(18vw, -4svh);
+  isolation: isolate;
+}
+.disc,
+.clouds,
+.eclipse:before,
+.eclipse:after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.disc {
+  background: radial-gradient(ellipse at 63% 90%, #ff7b32, #ed351b 54%, #b51c10);
+  box-shadow:
+    inset 0 0 3vw #8d0d0924,
+    0 1.5vw 6vw #c0391512;
+  mask-image: linear-gradient(to bottom, #000 38%, #000c 73%, transparent 100%);
+}
+.eclipse:before,
+.eclipse:after {
+  content: '';
+  border: 1px solid #a34a2573;
+  inset: -4.3%;
+}
+.eclipse:after {
+  inset: -12.5%;
+  border-color: #653f2d3d;
+  mask-image: linear-gradient(22deg, #000 37%, transparent 53%, #000 85%);
+}
+.clouds {
+  background: linear-gradient(
+    transparent 39%,
+    #ffdbb600 41%,
+    #ffe8d259 42%,
+    transparent 43%,
+    transparent 64%,
+    #fdf1df88 67%,
+    transparent 70%
+  );
+  mask-image: linear-gradient(90deg, black, transparent 58%, #0007);
+  mix-blend-mode: screen;
+}
+.home .stage,
+.profile {
+  background: radial-gradient(ellipse at 67% 31%, #fffdf7 0%, #f5f2eb 51%, #ebe7de 100%);
+}
+.about .eclipse {
+  width: min(39vw, 72svh);
+}
+.darkroom .hands {
+  color: #fff;
+}
+.darkroom .biography {
+  pointer-events: none;
+}
+body.darkroom .stage:before {
+  background: radial-gradient(ellipse at 53% 37%, #611e0c, #190908 42%, #080607 100%);
+}
+.brake span {
+  display: grid;
+  align-items: center;
+}
+.brake b {
+  grid-area: 1/1;
+  white-space: nowrap;
+  letter-spacing: inherit;
+  font-weight: inherit;
+  transition:
+    opacity 0.32s,
+    transform 0.52s var(--ease);
+}
+.brake .spark,
+.brake g {
+  transition: opacity 0.28s;
+}
+.hands:not([data-tap]) .spark,
+.hands[data-tap] .brake g {
+  opacity: 0;
+}
+.hands:not([data-tap]) b:first-child {
+  opacity: 0;
+  transform: translateY(-42%);
+}
+.hands[data-tap] b:last-child {
+  opacity: 0;
+  transform: translateY(42%);
+}
+.hands[data-tap] .spark {
+  color: var(--blue);
+}
+.darkroom .brake {
+  padding-right: 0;
+  background: transparent;
+  filter: drop-shadow(0 0 4px #250500);
+}
+@media (min-aspect-ratio: 104/100) {
+  .about .hands {
+    left: 6.25vw;
+    right: auto;
+  }
+  .darkroom .brake {
+    background: #1b0906a6;
+    box-shadow: 0 0 23px 10px #1909048c;
+  }
+  .darkroom .brake:hover {
+    color: #ffcca4;
+  }
+}
+.darkroom .hands .spark {
+  color: #ffc474;
+}
+@media (max-aspect-ratio: 10399/10000) {
+  .eclipse,
+  .about .eclipse {
+    width: min(61vw, 32svh);
+    transform: translate(0, 8.5svh);
+  }
+  .about .eclipse {
+    transform: translate(0, 17svh);
   }
 }
