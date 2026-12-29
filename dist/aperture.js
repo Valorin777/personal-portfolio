@@ -250,7 +250,7 @@ async function boot() {
   }
   loading = true;
   try {
-    const { mount } = await import('./procession.js?v=15.0.2');
+    const { mount } = await import('./procession.js?v=15.0.3');
     if (still()) return;
     engine = mount($('.dragon'), cards, body.classList[0]);
     ready();
@@ -350,11 +350,41 @@ if (work) {
     lastWheel = 0,
     lastStep = -1000,
     moved = false;
+  // During a keyboard-initiated switch WebKit's scrolling thread can apply
+  // a wheel delta without sending the DOM wheel event. Consume it once, only
+  // at the top of a moving gallery. Keep native touch and page keys intact.
+  let followingArrow = -Infinity;
+  document.addEventListener('keydown', (event) => {
+    followingArrow =
+      event.defaultPrevented && /^(ArrowLeft|ArrowRight)$/.test(event.key) && scrollY === 0
+        ? performance.now()
+        : -Infinity;
+  });
+  const releaseScroll = () => {
+    followingArrow = -Infinity;
+  };
+  document.addEventListener('pointerdown', releaseScroll, { passive: true });
+  document.addEventListener('touchstart', releaseScroll, { passive: true });
+  window.addEventListener(
+    'scroll',
+    () => {
+      const now = performance.now();
+      if (now - followingArrow > 620 || !engine || still() || list() || scrollY < 8) return;
+      releaseScroll();
+      if (scrollY >= innerHeight * 0.6 || index >= visible.length - 1) return;
+      scrollTo({ top: 0, behavior: 'instant' });
+      go(1, true);
+      lastStep = now;
+      wheel = 0;
+    },
+    { passive: true },
+  );
   // WebKit can deliver the first wheel event to the root while a shared
   // image is crossing pages. Route it only over the visible gallery.
   document.addEventListener(
     'wheel',
     (e) => {
+      if (e.cancelable) releaseScroll();
       if (e.ctrlKey || e.metaKey || !engine || still() || list() || scrollY > 8) return;
       if (!stage.contains(e.target)) {
         if (e.target !== root) return;
