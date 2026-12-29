@@ -1521,7 +1521,10 @@ html:not(.enhanced) .selector {
 ::view-transition {
   pointer-events: none;
 }
-::view-transition-group(*) {
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*),
+::view-transition-image-pair(*) {
   pointer-events: none;
 }
 ::view-transition-image-pair(print) {

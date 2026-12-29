@@ -126,6 +126,7 @@ try {
   await p.mouse.move(677, 350);
   await p.mouse.wheel(0, 160);
   await waitForSlide('lektoriy');
+  assert.equal(await p.evaluate(() => window.scrollY), 0, 'First wheel must stay in the gallery');
   await p.waitForTimeout(700);
   await p.mouse.move(804, 338);
   await p.mouse.down();

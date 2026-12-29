@@ -2,7 +2,7 @@ import * as T from './three.module.min.js';
 import { V, tau, clamp, smooth, mix, transfer } from './lacquer.js';
 import { projection } from './projection.js';
 import { breath } from './breath.js';
-import { foley } from './kinetics.js?v=15.0.0';
+import { foley } from './kinetics.js?v=15.0.1';
 import { dragon } from './dragon.js';
 const { sin, cos, abs, exp, PI } = Math;
 const damp = (a, b, k, dt) => mix(a, b, 1 - exp(-k * dt));

@@ -247,7 +247,7 @@ async function boot() {
   }
   loading = true;
   try {
-    const { mount } = await import('./procession.js?v=15.0.0');
+    const { mount } = await import('./procession.js?v=15.0.1');
     if (still()) return;
     engine = mount($('.dragon'), cards, body.classList[0]);
     ready();
@@ -347,10 +347,17 @@ if (work) {
     lastWheel = 0,
     lastStep = -1000,
     moved = false;
-  stage.addEventListener(
+  // WebKit can deliver the first wheel event to the root while a shared
+  // image is crossing pages. Route it only over the visible gallery.
+  document.addEventListener(
     'wheel',
     (e) => {
-      if (e.ctrlKey || e.metaKey || !engine || still() || scrollY > 8) return;
+      if (e.ctrlKey || e.metaKey || !engine || still() || list() || scrollY > 8) return;
+      if (!stage.contains(e.target)) {
+        if (e.target !== root) return;
+        const bounds = stage.getBoundingClientRect();
+        if (e.clientY < bounds.top || e.clientY >= bounds.bottom) return;
+      }
       const now = performance.now(),
         delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       if (!delta) return;
