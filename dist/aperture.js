@@ -158,6 +158,9 @@ function controls() {
   }
 }
 function go(k, relative = false) {
+  // A new selection takes priority over the shared cover. Keeping the old
+  // snapshot here also lets WebKit scroll it before delivering a wheel event.
+  opening?.skipTransition();
   if (front) {
     const target = wrap(relative ? index + k : k, 5);
     scrollTo({ top: (target + 3) * unit(), behavior: 'smooth' });
@@ -247,7 +250,7 @@ async function boot() {
   }
   loading = true;
   try {
-    const { mount } = await import('./procession.js?v=15.0.1');
+    const { mount } = await import('./procession.js?v=15.0.2');
     if (still()) return;
     engine = mount($('.dragon'), cards, body.classList[0]);
     ready();
@@ -418,7 +421,7 @@ if (work) {
 boot();
 
 // Give the exact sheet a shared name only on a matching cross-page navigation.
-let shared;
+let shared, opening;
 function bridge(other) {
   if (still() || !other) return;
   const path = new URL(other, location.href).pathname;
@@ -440,8 +443,10 @@ function bridge(other) {
 for (const type of ['pageswap', 'pagereveal'])
   addEventListener(type, (e) => {
     if (!e.viewTransition) return;
+    if (type === 'pagereveal') opening = e.viewTransition;
     bridge(type === 'pageswap' ? e.activation?.entry?.url : window.navigation?.activation?.from?.url);
     e.viewTransition.finished.finally(() => {
+      if (opening === e.viewTransition) opening = null;
       if (!shared) return;
       shared.style.removeProperty('view-transition-name');
       shared.style.removeProperty('background');

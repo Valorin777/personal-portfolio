@@ -41,7 +41,7 @@ writeFileSync(
   'dist/icon.svg',
   sign.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor', '#bb2f1e'),
 );
-const release = '15.0.1';
+const release = '15.0.2';
 const audio = `<button class="audio" aria-pressed="false" aria-label="Включить звуковые эффекты" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6l4 0 5 4V5L7 9Z"/><path d="m16 10 5 5m0-5-5 5"/><path d="M15.5 9c2 2 2 4 0 6M18.5 6q6 6 0 12"/></svg></button>`;
 const pause = `<button class="motion" hidden aria-pressed="false" aria-label="Остановить движение"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 3l15 9-15 9z"/></svg></button>`;
 const num = (i) => String(i + 1).padStart(2, '0');
