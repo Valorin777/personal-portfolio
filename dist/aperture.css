@@ -314,8 +314,7 @@ h2 sup,
   cursor: grabbing;
 }
 .dragon,
-.rest,
-.ground {
+.rest {
   position: absolute;
   pointer-events: none;
 }
@@ -334,16 +333,6 @@ h2 sup,
 }
 .rendered .rest {
   display: none;
-}
-.ground {
-  left: 32%;
-  bottom: 10%;
-  width: 36%;
-  height: 7%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #35201559, transparent);
-  filter: blur(1.13vw);
-  transform: translateX(17vw) scale(0.91);
 }
 .identity,
 .biography,
@@ -1031,12 +1020,6 @@ details p {
     left: 50%;
     width: min(94vw, 71svh);
   }
-  .ground {
-    width: 56%;
-    left: 22%;
-    bottom: 14%;
-    transform: none;
-  }
   .folio-count {
     font-size: 8.2svh;
     display: flex;
@@ -1448,31 +1431,7 @@ details p {
     mask-image: linear-gradient(to bottom, transparent 14%, #000 20%);
   }
 }
-.scene .stage[data-macro]:before,
-.scene .stage[data-macro]:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--focus);
-}
-.scene .stage[data-macro]:before {
-  background: radial-gradient(ellipse at 58% 47%, #66130a, #230b09 53%, #090605 100%);
-}
-.scene .stage[data-macro]:after {
-  inset: 50% auto auto 50%;
-  width: 115vmin;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid #f95c343d;
-  outline: 1px dashed #f4bd7944;
-  outline-offset: 3.6vmin;
-  transform: translate(-50%, -50%) scale(calc(0.32 + 0.68 * var(--focus))) rotate(calc(76deg * var(--focus)));
-  box-shadow:
-    0 0 52px #ff4e0433,
-    inset 0 0 55px #ff510330;
-}
-.scene .stage[data-macro] :is(.jump, .biography, .ground) {
+.scene .stage[data-macro] :is(.jump, .biography) {
   opacity: calc(1 - 2 * var(--focus)) !important;
 }
 .darkroom .mast,
@@ -1597,72 +1556,11 @@ html:not(.scene) .audio {
   --focus: 0;
   --flash: 0;
 }
-.eclipse {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: min(35vw, 57svh);
-  aspect-ratio: 1;
-  transform: translate(18vw, -4svh);
-  isolation: isolate;
-}
-.disc,
-.clouds,
-.eclipse:before,
-.eclipse:after {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-}
-.disc {
-  background: radial-gradient(ellipse at 63% 90%, #ff7b32, #ed351b 54%, #b51c10);
-  box-shadow:
-    inset 0 0 3vw #8d0d0924,
-    0 1.5vw 6vw #c0391512;
-  mask-image: linear-gradient(to bottom, #000 38%, #000c 73%, transparent 100%);
-}
-.eclipse:before,
-.eclipse:after {
-  content: '';
-  border: 1px solid #a34a2573;
-  inset: -4.3%;
-}
-.eclipse:after {
-  inset: -12.5%;
-  border-color: #653f2d3d;
-  mask-image: linear-gradient(22deg, #000 37%, transparent 53%, #000 85%);
-}
-.clouds {
-  background: linear-gradient(
-    transparent 39%,
-    #ffdbb600 41%,
-    #ffe8d259 42%,
-    transparent 43%,
-    transparent 64%,
-    #fdf1df88 67%,
-    transparent 70%
-  );
-  mask-image: linear-gradient(90deg, black, transparent 58%, #0007);
-  mix-blend-mode: screen;
-}
-.home .stage,
-.profile {
-  background: radial-gradient(ellipse at 67% 31%, #fffdf7 0%, #f5f2eb 51%, #ebe7de 100%);
-}
-.about .eclipse {
-  width: min(39vw, 72svh);
-}
 .darkroom .hands {
   color: #fff;
 }
 .darkroom .biography {
   pointer-events: none;
-}
-body.darkroom .stage:before {
-  background: radial-gradient(ellipse at 53% 37%, #611e0c, #190908 42%, #080607 100%);
 }
 .brake span {
   display: grid;
@@ -1716,14 +1614,4 @@ body.darkroom .stage:before {
 }
 .darkroom .hands .spark {
   color: #ffc474;
-}
-@media (max-aspect-ratio: 10399/10000) {
-  .eclipse,
-  .about .eclipse {
-    width: min(61vw, 32svh);
-    transform: translate(0, 8.5svh);
-  }
-  .about .eclipse {
-    transform: translate(0, 17svh);
-  }
 }

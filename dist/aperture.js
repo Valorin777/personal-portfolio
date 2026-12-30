@@ -49,6 +49,7 @@ function toggle(value) {
   if (!stage) return;
   if (stopped) updateStill();
   if (value) {
+    root.removeAttribute('data-opening');
     const was = front && pos > 2.65;
     root.classList.remove('scene');
     body.classList.remove('darkroom');
@@ -59,8 +60,9 @@ function toggle(value) {
     }
     engine?.pause(true);
     stage.removeAttribute('data-macro');
+    stage.removeAttribute('style');
     stage.classList.remove('rendered');
-    for (const child of stage.querySelectorAll('.eclipse, .ground, .identity, .launch')) {
+    for (const child of stage.querySelectorAll('.identity, .launch')) {
       child.removeAttribute('style');
       child.inert = false;
     }
@@ -238,6 +240,10 @@ function ready() {
   engine.selected = visible;
   engine.pause(list());
   if (front && location.hash === '#works') scrollTo({ top: 3 * unit(), behavior: 'instant' });
+  // Switching to the pinned gallery changes the height above fragment links.
+  if (front && ['#cut', '#contact'].includes(location.hash)) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }
   if (work) engine.turn = pos;
   measure();
   wake();
@@ -250,9 +256,13 @@ async function boot() {
   }
   loading = true;
   try {
-    const { mount } = await import('./procession.js?v=15.0.3');
+    const { mount } = await import('./eruption.js?v=16.0.0');
     if (still()) return;
-    engine = mount($('.dragon'), cards, body.classList[0]);
+    engine = await mount($('.dragon'), cards, body.classList[0]);
+    if (still()) {
+      engine.pause(true);
+      return;
+    }
     ready();
   } catch (err) {
     console.warn('3D unavailable', err.message);
@@ -263,9 +273,67 @@ async function boot() {
 }
 function updateStill() {
   const rest = $('.rest');
-  if (rest) rest.src = still() ? 'assets/guardian.webp' : 'assets/coil.webp';
+  if (rest) rest.src = still() ? 'assets/drake-still.webp' : 'assets/drake-loop.webp';
+}
+// The fallback uses a clean capture of the same flight. Keep the title in
+// the DOM so it can fill narrow screens without cropping any letters.
+function playPlate() {
+  const film = document.createElement('video'),
+    title = $('.identity'),
+    skip = $('.skip-shot');
+  film.className = 'arrival';
+  film.muted = film.playsInline = true;
+  film.setAttribute('aria-hidden', 'true');
+  film.src = 'assets/arrival.mp4';
+  const scope = new AbortController();
+  const options = { signal: scope.signal };
+  let id, end, timer;
+  function finish() {
+    if (scope.signal.aborted) return;
+    scope.abort();
+    clearTimeout(timer);
+    cancelAnimationFrame(id);
+    film.pause();
+    film.remove();
+    stage.classList.remove('screening');
+    root.removeAttribute('data-opening');
+    title.removeAttribute('style');
+    stage.style.removeProperty('--awake');
+    skip.hidden = true;
+  }
+  function frame(now) {
+    if (window.scrollY > 8 || still()) return finish();
+    if (film.ended && !end) end = now;
+    const t = film.currentTime + 0.06 + (end ? (now - end) / 1000 : 0);
+    if (t > 4.96) return finish();
+    const settle = smooth(t, 3.83, 4.95);
+    title.style.setProperty('--etch', smooth(t, 2.695, 3.258));
+    title.style.setProperty('--settle', settle);
+    stage.style.setProperty('--awake', settle);
+    film.style.opacity = 1 - settle;
+    skip.hidden = t > 2.16;
+    id = requestAnimationFrame(frame);
+  }
+  timer = setTimeout(finish, 12500);
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Escape') finish();
+    },
+    options,
+  );
+  document.addEventListener('motionchange', finish, options);
+  skip.addEventListener('click', finish, options);
+  film.addEventListener('error', finish, options);
+  stage.append(film);
+  root.setAttribute('data-opening', '');
+  stage.classList.add('screening');
+  frame(performance.now());
+  film.play().catch(finish);
 }
 function fallback() {
+  const intro = front && root.hasAttribute('data-opening') && !still() && scrollY < 5;
+  root.removeAttribute('data-opening');
   updateStill();
   stopped = true;
   root.classList.remove('scene');
@@ -280,14 +348,22 @@ function fallback() {
     $('.launch').inert = false;
   }
   stage.removeAttribute('data-macro');
-  for (const child of stage.querySelectorAll('.eclipse, .ground')) child.removeAttribute('style');
+  stage.removeAttribute('style');
   stage.classList.remove('rendered');
+  if (intro) playPlate();
 }
 if (stage) {
   stage.addEventListener('unsupported', fallback);
   addEventListener('scroll', measure, { passive: true });
   addEventListener('resize', measure);
   addEventListener('pageshow', measure);
+  const skip = $('.skip-shot');
+  if (skip)
+    skip.onclick = () => {
+      root.removeAttribute('data-opening');
+      root.setAttribute('data-bypass', '');
+      skip.hidden = true;
+    };
   const brake = $('.brake');
   if (brake) {
     brake.onkeydown = (e) => {

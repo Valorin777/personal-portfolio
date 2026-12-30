@@ -2,9 +2,10 @@ import * as T from './three.module.min.js';
 import { V, tau, clamp, smooth, mix, transfer } from './lacquer.js';
 import { projection } from './projection.js';
 import { breath } from './breath.js';
-import { foley } from './kinetics.js?v=15.0.3';
-import { dragon } from './dragon.js';
-const { sin, cos, abs, exp, PI } = Math;
+import { foley } from './kinetics.js?v=16.0.0';
+import { stone, wyvern } from './wyvern.js';
+import { inferno } from './inferno.js';
+const { sin, cos, abs, pow, exp, PI } = Math;
 const damp = (a, b, k, dt) => mix(a, b, 1 - exp(-k * dt));
 const wrap = (k, n) => ((k % n) + n) % n;
 const local = V(),
@@ -12,26 +13,26 @@ const local = V(),
   scale = V(),
   q = new T.Quaternion(),
   rot = new T.Euler();
-// One kinetic print per armoured scale. Its four corners, camber and vane
+// One kinetic print per project. Its four corners, camber and vane
 // markings are deformed on the GPU before the project comes into focus.
-export function mount(canvas, links, mode) {
+export async function mount(canvas, links, mode) {
   const front = mode === 'home',
     catalog = mode === 'work',
     about = mode === 'about',
     count = links.length;
-  const r = new T.WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance',
-  });
+  // The skin shader needs fragment derivatives. On legacy contexts
+  // use the recorded flight instead of rendering a half-compiled dragon.
+  const options = { alpha: true, antialias: true, powerPreference: 'high-performance' };
+  const context = canvas.getContext('webgl2', options);
+  if (!context) throw Error('WebGL 2 unavailable');
+  const r = new T.WebGLRenderer({ canvas, context, ...options });
   const gl = r.getContext(),
     info = gl.getExtension('WEBGL_debug_renderer_info');
   const lite =
     !!info && /swiftshader|llvmpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(28, 1, 0.05, 110),
-    guardian = dragon(scene, lite, catalog);
+    guardian = wyvern(scene, lite, catalog, catalog ? null : await stone());
   const loader = new T.TextureLoader(),
     atlas = new Map();
   let visible = true,
@@ -53,14 +54,13 @@ export function mount(canvas, links, mode) {
   const stage = canvas.parentElement;
   const state = { progress: 0, turn: 0, hold: false, selected: [] };
   const query = (s) => stage.querySelector(s);
-  const ground = query('.ground'),
-    mast = query('.identity'),
+  const mast = query('.identity'),
     hint = query('.hands');
   const planes = [];
   const originals = guardian.plates.slice();
 
   const player = projection();
-  // Rotate the planes from their own vertebrae to an array of variable radii.
+  // Peel the prints away from the wing and lay them out in an arc.
   links.forEach((link, i) => {
     const v = originals[i],
       mat = transfer(null),
@@ -160,7 +160,7 @@ export function mount(canvas, links, mode) {
     camera.position.z = depth;
     span = 2 * depth * Math.tan((14 * PI) / 180);
     spanX = span * aspect;
-    const ratio = Math.min(lite ? 0.8 : 1.75, devicePixelRatio, Math.sqrt((lite ? 345000 : 3200000) / w / h));
+    const ratio = Math.min(lite ? 0.8 : 1.52, devicePixelRatio, Math.sqrt((lite ? 355000 : 2050000) / w / h));
     r.setPixelRatio(ratio);
     r.setSize(w, h, false);
     camera.updateProjectionMatrix();
@@ -168,172 +168,246 @@ export function mount(canvas, links, mode) {
   }
 
   const flip = new T.Quaternion(0, 1, 0, 0),
-    origin = V(),
     dst = V(),
     size3 = V();
-  const mouth = V(),
-    heading = V(),
-    pivot = V(),
-    clearance = V();
   const flame = catalog ? null : breath(scene, lite);
-  const leaves = catalog ? null : leafGold(scene);
+  const vortex = catalog ? null : inferno(scene, lite);
+  const cinders = catalog ? null : leafGold(scene);
   let arcPower = 0,
     pulse = 0,
-    displayed = false;
+    startTime =
+      front && window.scrollY < 5 && !location.hash && !document.documentElement.hasAttribute('data-bypass')
+        ? 0
+        : -20;
+  const skip = query('.skip-shot'),
+    replay = query('.replay'),
+    anchor = V(),
+    ray = V();
+  function endShot() {
+    document.body.style.removeProperty('--curtain');
+    startTime = -20;
+    document.documentElement.removeAttribute('data-opening');
+    if (skip) skip.hidden = true;
+  }
+  if (skip) {
+    skip.onclick = endShot;
+    replay.onclick = () => {
+      if (state.progress > 0.3) return;
+      document.documentElement.setAttribute('data-opening', '');
+      document.documentElement.removeAttribute('data-bypass');
+      startTime = 0;
+      lastFlame = -100;
+      time = 0;
+      press = 0;
+      px = py = x = y = 0;
+      manualSpin = manualPitch = targetSpin = targetPitch = 0;
+      skip.hidden = false;
+      skip.focus({ preventScroll: true });
+      wake();
+    };
+    if (startTime < 0) endShot();
+    else document.documentElement.setAttribute('data-opening', '');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') endShot();
+    });
+  }
   state.ignite = () => {
-    if (time - lastFlame > 1.8) lastFlame = time;
-  };
-  const solar = query('.eclipse');
-  function formation(p, t, dt) {
-    if (front && p < 0.01 && time > 7.3 && !drag && !state.hold && !displayed) lastFlame = t;
-    if (lastFlame >= 0 || p > 0.13 || state.hold) displayed = true;
-    const age = time - lastFlame;
-    const hold = smooth(press, 0.02, 1);
-    const rise = 1 - smooth(t, -0.4, 1.76);
-    const escape = front ? smooth(p, 0.06, 0.69) : 0;
-    const crown = front ? smooth(p, 0.52, 1.13) : 0;
-    const coil = front ? smooth(p, 0.89, 1.64) : 0;
-    const exit = smooth(p, 1.72, 2.39);
-    const rush = (1 - smooth(front ? p : 0, 0.09, 0.46)) * (1 - smooth(press, 0.02, 0.56));
-    const lunge = smooth(age, 0, 0.42) * (1 - smooth(age, 0.92, 1.85)) * rush;
-    const taste = smooth(age, 0.04, 0.32) * (1 - smooth(age, 1.01, 1.65)) * rush;
-    const blaze = smooth(age, 0.276, 0.457) * (1 - smooth(age, 0.97, 1.417)) * rush;
-    const scrollBurst = front ? smooth(p, 0.269, 0.44) * (1 - smooth(p, 0.513, 0.692)) : 0;
-    const snap = front ? smooth(p, 0.207, 0.406) * (1 - smooth(p, 0.506, 0.883)) : 0;
-    const close = front ? sin(PI * smooth(p, 0.1, 0.888)) : 0;
-    arcPower = Math.max(blaze, scrollBurst) * (1 - hold);
-    const bite = Math.max(taste, snap, hold * 0.55 + 0.08 * hold * sin(t * 2.7));
-    const shade = Math.max(hold, lunge * 0.98, close * 0.92);
-    const around = smooth(-sin(manualSpin), 0.37, 0.99) * hold;
-    const cameraLocked = Math.max(hold, close * 0.57, lunge * 0.57);
-    const eyeX = x * (1 - cameraLocked),
-      eyeY = y * (1 - cameraLocked);
-    const gaze = 0.612 + 0.192 * sin(t * 1.72) - eyeX * 0.51;
-    const roarAngle = portrait ? 1.13 : 0.56;
-    pulse = guardian.animate(t, { x: eyeX, y: eyeY, shot: arcPower, bite, open: hold, coil, arrival: rise });
-    guardian.head.rotation.y = mix(mix(gaze, roarAngle, lunge), 1.06, close) + 0.286 * coil;
-    guardian.head.rotation.x += 0.108 * hold;
-    guardian.head.rotation.z += 0.07 + 0.24 * lunge + 0.08 * close;
-    const base = portrait
-      ? Math.min(spanX / 8.14, span / 13.32)
-      : Math.min(span / (h < 530 ? 9.14 : 7.76), spanX / 13.25);
-    const target = portrait ? (w <= 680 ? 0.601 : 0.578) : 0.51;
-    const initialX = portrait ? 0.496 : 0.69;
-    const scale = base * (1 - 0.18 * rise);
-    const wide = portrait ? Math.min(spanX / 7.98, span / 9.93) : span / 8.14;
-    const center = about ? (portrait ? 0.46 : 0.738) : initialX;
-    const ax = mix(mix(center, portrait ? 0.516 : 0.391, escape), 0.5, smooth(p, 1.19, 1.69));
-    const ay = mix(about && portrait ? 0.643 : target, 0.53, escape);
-    origin.set(
-      (ax - 0.5) * spanX + (0.088 * sin(t * 1.7) + 0.164 * x) * scale,
-      (0.5 - ay) * span + (0.067 * cos(t * 2.56) - 0.142 * y) * scale,
-      0.25 * sin(0.987 * t),
-    );
-    const zMove = 1.19 * close + 0.656 * lunge;
-    const size = mix(scale, wide, coil) * (1 + exit ** 3 * 3.65);
-    const normalZoom = about ? (portrait ? 0.85 : 1.51) : 1;
-    const inspectZoom = (portrait ? 1.51 : 1.66) - around * 0.635;
-    const power = Math.max(hold, close * 0.65);
-    const zoom = mix(normalZoom, inspectZoom, power) + lunge * 0.072;
-    guardian.root.scale.setScalar(size * zoom);
-    guardian.root.rotation.set(
-      -0.031 + 0.134 * sin(t * 0.959) - 0.093 * y + manualPitch + 0.275 * close + 0.112 * coil,
-      0.034 + 0.112 * cos(t * 1.17) + manualSpin + 0.347 * close - 0.39 * rise + 0.154 * coil,
-      -0.039 + 0.04 * sin(t * 1.353) + 0.025 * y + 0.77 * crown - 1.42 * coil - 0.21 * rise + 1.93 * exit,
-      'ZXY',
-    );
-    // Rotate about the skull in close-up, then fly the camera through the coil.
-    pivot
-      .copy(guardian.head.position)
-      .multiplyScalar(size * zoom)
-      .applyQuaternion(guardian.root.quaternion);
-    const lock = (about ? Math.max(0.84, hold) : cameraLocked) * (1 - 0.74 * around);
-    const hx = about ? (portrait ? 0.479 : 0.751) : mix(0.5, portrait ? 0.566 : 0.634, lunge);
-    const hy = about ? (portrait ? 0.642 : 0.506) : mix(0.49, portrait ? 0.512 : 0.409, lunge);
-    origin.x = mix(origin.x, 0, around);
-    origin.y = mix(origin.y, 0, around);
-    origin.x = mix(origin.x, (mix(hx, 0.5, hold) - 0.5) * spanX - pivot.x, lock);
-    origin.y = mix(origin.y, (0.5 - mix(hy, 0.48, hold)) * span - pivot.y, lock);
-    origin.z = mix(origin.z, 1.68 - pivot.z, lock) + zMove * 0.29 - 2.43 * rise;
-    // Keep the outside edge of each whisker clear of the type in perspective.
-    if (!portrait && p < 0.45 && shade < 0.85) {
-      const left = ((about ? 0.445 : 0.409) - 0.5) * spanX;
-      const stay = (1 - smooth(shade, 0.05, 0.85)) * (1 - smooth(p, 0, 0.26));
-      let lift = 0;
-      for (let side = -1; side <= 1; side += 2) {
-        clearance
-          .set(-1.79, -0.32, 0.66 * side)
-          .multiplyScalar(guardian.head.scale.x)
-          .applyQuaternion(guardian.head.quaternion)
-          .add(guardian.head.position)
-          .multiplyScalar(size * zoom)
-          .applyQuaternion(guardian.root.quaternion)
-          .add(origin);
-        lift = Math.max(lift, left * (1 - clearance.z / depth) - clearance.x);
-      }
-      origin.x += lift * stay;
+    if (time - lastFlame > 1.8) {
+      endShot();
+      lastFlame = time;
     }
-    guardian.root.position.copy(origin);
-    guardian.root.visible = !catalog && p < 2.39;
-    guardian.root.updateMatrixWorld(true);
-    mouth.set(-0.94, -0.148 - 0.29 * bite, 0).applyMatrix4(guardian.head.matrixWorld);
-    heading.set(-1, -0.314, 0).transformDirection(guardian.head.matrixWorld);
-    guardian.mat.uniforms.forge.value.copy(mouth);
-    guardian.mat.uniforms.forge.value.z -= depth;
+  };
+  function formation(p, t, dt) {
+    if (
+      startTime === 0 &&
+      (document.documentElement.hasAttribute('data-bypass') || p > 0.015 || state.hold || lastFlame >= 0)
+    )
+      endShot();
+    const age = t - lastFlame;
+    const at = t - startTime;
+    const entry = at < 2.48,
+      initial = at < 4.96;
+    if (at >= 4.96 && startTime === 0) endShot();
+    const tracking = 1 - smooth(at, 0, 1.81);
+    const approach = smooth(at, 0, 2.1);
+    const sweep = smooth(at, 3.82, 4.95);
+    const flood = smooth(at, 1.924, 2.445),
+      clear = smooth(at, 2.72, 3.96);
+    const flare = smooth(at, 1.924, 2.05) * (1 - smooth(clear, 0.69, 1));
+    const hold = smooth(press, 0.015, 1),
+      escape = front ? smooth(p, 0.56, 1.22) : 0,
+      exit = front ? smooth(p, 1.26, 2.16) : 0;
+    const leap = front ? sin(PI * smooth(p, 0, 0.92)) : 0;
+    const shot =
+      smooth(age, 0.01, 0.46) * (1 - smooth(age, 1.11, 2.04)) * (1 - smooth(p, 0.1, 0.49)) * (1 - hold);
+    const up = Math.max(hold, shot, leap);
+    const biteIntro = entry ? smooth(at, 1.17, 1.75) : 0;
+    const spark = entry ? smooth(at, 1.65, 1.99) : 0;
+    const shotFire = smooth(age, 0.28, 0.479) * (1 - smooth(age, 1.06, 1.47)) * shot;
+    const scrollFire = front ? smooth(p, 0.286, 0.428) * (1 - smooth(p, 0.55, 0.849)) : 0;
+    arcPower = Math.max(spark, shotFire, scrollFire) * (1 - hold);
+    const open = Math.max(biteIntro, shot, leap * 0.87, hold * 0.55 + 0.06 * hold * sin(t * 4.21));
+    const point = sin(t * 3.47);
+    const idleYaw = -0.204 + 0.157 * sin(t * 0.9) + 0.15 * x;
+    // The fly-in is a dolly. The wings span the frame long before the face
+    // reaches the camera, with a slight roll and a late correction to center.
+    const short = Math.min(1, aspect / 0.9);
+    const offsetY = portrait ? (w <= 680 ? 0.409 : 0.388) : 0.368;
+    let size = portrait ? 4.7 * short ** 0.63 : 4.83;
+    const base = about ? (portrait ? 5.14 * short ** 0.8 : 7.53) : size;
+    const homeTilt = about && !portrait ? -0.52 : -0.317;
+    let yaw = homeTilt + 0.134 * sin(t * 0.735) + 0.095 * x;
+    let roll = -0.091 + 0.047 * sin(t * 0.88);
+    let angle = mix(idleYaw, -0.17 + x * 0.43, hold);
+    let pitch = -0.243 - 0.11 * y + 0.09 * sin(t * 1.35);
+    let cx = about && !portrait ? 0.794 : 0.515;
+    let cy = about ? (portrait ? 0.665 : 0.512) : offsetY;
+    let z = -1.05;
+    let lean = 0.074 + 0.03 * cos(t * 0.85);
+    if (entry) {
+      const lock = smooth(at, 0.58, 1.79);
+      const bank = sin(at * 4 - 1) * (1 - lock);
+      size = 3.23 * mix(0.89, 1, short);
+      z = mix(portrait ? -38 : -26, 10.48, smooth(at, -0.42, 2.15));
+      roll = bank * 0.374;
+      yaw = -0.43 * bank;
+      angle = -yaw * 0.937;
+      pitch = -0.194 - 0.129 * lock - 0.11 * open;
+      lean = -0.162 * (1 - lock);
+      cx = 0.5 + bank * 0.138;
+      cy = 0.526 - 0.167 * sin(at * 2.65 - 0.45) * (1 - lock) - 0.017 * lock;
+    } else {
+      const moving = 1 - sweep;
+      size = base * (1 + moving * 0.28);
+      z -= moving * 4.4;
+      cy -= moving * 0.19;
+      roll += moving * 0.39;
+      yaw += moving * 1.13;
+      angle -= moving * 0.28;
+      const backView = smooth(1 - cos(manualSpin), 0.52, 1.83) * hold;
+      const zoom = mix(8.7 * pow(short, 0.63), 3.7 * short, backView);
+      size = mix(size, zoom, up);
+      cx = mix(cx, portrait ? 0.514 : 0.535, up);
+      cy = mix(cy, 0.502, up);
+      yaw = mix(yaw, -0.37, hold);
+      yaw = mix(yaw, portrait ? 0.036 : 0.19, shot);
+      yaw = mix(yaw, 0.488, leap);
+      angle = mix(angle, portrait ? -0.124 : -0.71, shot);
+      angle = mix(angle, -0.96, leap);
+      roll += 0.17 * leap - 0.126 * shot + 0.15 * hold;
+      pitch = mix(pitch, -0.327, up);
+      size = mix(size, portrait ? 3.11 * short : 3.88, escape);
+      cx = mix(cx, portrait ? 0.5 : 0.355, escape);
+      cy = mix(cy, portrait ? 0.417 : 0.465, escape);
+      yaw = mix(yaw, 0.716, escape);
+      angle = mix(angle, 0.113, escape);
+      pitch = mix(pitch, -0.346, escape);
+      roll -= 0.286 * escape;
+      yaw += 0.86 * exit;
+      lean -= 0.52 * exit;
+      roll += exit * 1.5;
+      z += exit * 8.46;
+      cy -= exit * 0.9;
+      cx += exit * 1.01;
+    }
+    const distance = (depth - z) / depth;
+    const sway = entry ? tracking : 1;
+    const dx = ((cx - 0.5) * spanX + (0.055 * x + 0.074 * sin(t * 0.98)) * sway) * distance;
+    const dy =
+      ((0.5 - cy) * span + (0.105 * cos(t * 3.47) + 0.095 * sin(t * 1.55) - 0.101 * y) * sway) * distance;
+    guardian.root.position.set(dx, dy, z);
+    guardian.root.rotation.set(lean + manualPitch, yaw + manualSpin, roll, 'ZXY');
+    guardian.root.scale.setScalar(size);
+    guardian.root.visible = (entry || at > 3.72) && p < 2.16;
+    if (guardian.root.visible)
+      guardian.animate(t, { yaw: angle, pitch, bite: open, heat: arcPower + open * 0.076, roll });
+    pulse = 0.5 + 0.5 * sin(t * 2.7);
+    const mouth = guardian.mouth,
+      dir = guardian.heading;
+    anchor.copy(mouth);
+    anchor.z -= depth;
+    anchor.applyMatrix4(camera.projectionMatrix);
+    const focusX = clamp(0.5 + 0.5 * anchor.x),
+      focusY = clamp(0.5 - 0.5 * anchor.y);
+    ray.copy(dir);
+    if (entry) {
+      ray.set(-mouth.x, -mouth.y, depth - mouth.z).normalize();
+    }
     flame({
       origin: mouth,
-      direction: heading,
-      length: (portrait ? 3.89 : 5.27) * scale,
+      direction: ray,
+      length: entry ? Math.min(3.2, (depth - mouth.z) * 0.84) : portrait ? 2.45 : 5.74,
       energy: arcPower,
       t,
       dt,
-      scale: Math.min(size, 1.4) * zoom,
+      scale: entry ? 0.87 : 1.04,
     });
-    leaves(
+    const tapTime = age - 0.53,
+      tapPower = shotFire * smooth(tapTime, 0, 0.12) * (1 - smooth(tapTime, 0.86, 1.19));
+    const pour = Math.max(flare, tapPower);
+    vortex({
       t,
-      (ax - 0.5) * spanX,
-      (0.5 - ay) * span,
-      mix(scale, wide, coil),
-      shade,
+      energy: pour,
+      fill: initial ? flood : smooth(tapTime, 0, 0.46),
+      clear: initial ? clear : smooth(tapTime, 0.5, 1.15),
+      x: initial ? mix(focusX, 0.5, flood) : focusX,
+      y: initial ? mix(focusY, 0.5, flood) : focusY,
+      aspect,
+    });
+    cinders(
+      t,
+      0,
+      0.14,
+      Math.max(span * 0.92, spanX * 0.94) / 5.9,
+      1,
       p,
-      arcPower,
+      Math.max(arcPower, up),
       portrait,
       about,
     );
-    if (ground) {
-      ground.style.opacity = (about && !portrait ? 0 : 0.68) * (1 - escape) * (1 - shade);
-      ground.style.transform =
-        'translate3d(' +
-        ((ax - 0.5) * w + scale * w * 0.011 * x) +
-        'px,0,0) scale(' +
-        (1 - 0.071 * sin(t * 2.11)) +
-        ')';
+    for (let i = 0; i < originals.length; i++) {
+      const v = originals[i],
+        s = i % 2 ? 1 : -1;
+      v.pivot.position.set(
+        (portrait ? 0 : -0.14 * spanX) + s * (i * 0.054 + 0.194),
+        0.06 - i * 0.024 + 0.38 * cos(i * 0.53),
+        -2.21,
+      );
+      v.pivot.rotation.set(0.5, 0.4 * s, s * 1.73 + i * 0.44);
+      v.pivot.scale.setScalar(0.05);
+      v.pivot.updateMatrixWorld();
     }
     if (mast) {
-      mast.style.setProperty('--out', smooth(p, 0, 0.434));
-      mast.style.setProperty('--in', smooth(t, -0.783, 0.84));
-      mast.style.setProperty('--press', Math.max(press, lunge));
+      mast.style.setProperty('--etch', smooth(at, 2.695, 3.258));
+      mast.style.setProperty('--settle', sweep);
+      mast.style.setProperty('--out', smooth(p, 0, 0.38));
+      mast.style.setProperty('--press', Math.max(hold, shot));
     }
-    stage.style.setProperty('--focus', shade);
-    stage.style.setProperty('--flash', arcPower);
-    stage.toggleAttribute('data-macro', shade > 0.001);
-    document.body.classList.toggle('darkroom', shade > 0.53);
+    const awake = initial ? smooth(at, 3.62, 4.94) : 1;
+    stage.style.setProperty('--veil', smooth(at, 3.56, 3.72) * (1 - smooth(at, 3.786, 4.55)));
+    stage.style.setProperty('--awake', awake);
+    stage.style.setProperty('--focus', up);
+    stage.style.setProperty('--flash', Math.max(arcPower, pour));
+    stage.style.setProperty('--dusk', smooth(p, 1.76, 2.835));
+    stage.style.setProperty('--soot', smooth(at, 2.38, 2.47) * (1 - smooth(at, 3.85, 5.04)));
+    stage.style.setProperty(
+      '--zoom',
+      entry ? 1.06 + 0.263 * approach : 1.082 + 0.017 * sin(t * 0.811) + up * 0.072 + exit * 0.12,
+    );
+    stage.style.setProperty('--sky-pan', (entry ? (cx - 0.5) * -10 : 1.1 * x) + '%');
+    stage.toggleAttribute('data-macro', up > 0.02);
+    document.body.classList.toggle('darkroom', up > 0.53);
     if (hint) {
       hint.style.setProperty('--hold', press);
-      hint.toggleAttribute('data-tap', !state.hold && press < 0.12 && age > 1.8 && t % 8 < 3.96);
+      hint.toggleAttribute('data-tap', !state.hold && press < 0.12 && age > 1.8 && (t - 4.9) % 8 < 3.96);
     }
-    if (solar) {
-      const shift = about && portrait ? 0.661 : ay;
-      solar.style.transform =
-        'translate3d(' +
-        ((ax - 0.5) * w + scale * w * 0.007 * x) +
-        'px,' +
-        ((shift - 0.5) * h - 0.042 * h) +
-        'px,0) scale(' +
-        (1 + 0.038 * sin(0.7 * t)) * (0.96 + coil * 0.3 - 0.37 * rise) +
-        ')';
-      solar.style.opacity = (1 - smooth(p, 1.49, 2.395)) * (1 - 0.68 * shade);
-    }
+    if (skip) skip.hidden = at > 2.16;
+    stage.style.setProperty(
+      '--smoke',
+      front ? smooth(at, 4.05, 4.95) * (1 - smooth(p, 0, 0.4)) * (1 - up) : 0,
+    );
+    if (front && initial)
+      document.body.style.setProperty('--curtain', smooth(at, 1.14, 1.76) * (1 - smooth(at, 3.71, 4.84)));
   }
 
   function unfold(p, t, spin, force) {
@@ -344,7 +418,7 @@ export function mount(canvas, links, mode) {
       const { v, mat, mesh, order } = planes[i];
       const j = state.selected.indexOf(i);
       const offset = v.t * 0.246;
-      const travel = catalog ? 1 : smooth(p, 1.122 + offset, 1.777 + offset);
+      const travel = catalog ? 1 : smooth(p, 1.23 + offset, 1.79 + offset);
       const arrange = catalog ? 1 : smooth(p, 2.025 + offset, 2.435 + offset);
       v.m.visible = travel <= 0;
       mesh.visible = travel > 0 && j !== -1;
@@ -435,6 +509,7 @@ export function mount(canvas, links, mode) {
   }
   state.selected = links.map((_, i) => i);
 
+  let atGallery = false;
   function step(now) {
     id = 0;
     if (!running || !visible || document.hidden || document.querySelector('dialog[open]')) {
@@ -442,7 +517,7 @@ export function mount(canvas, links, mode) {
       player.close();
       return;
     }
-    const dt = last ? Math.min(0.06, (now - last) / 1000) : 1 / 60;
+    const dt = last ? Math.min(startTime === 0 ? 0.112 : 0.06, (now - last) / 1000) : 1 / 60;
     last = now;
     time += dt;
     x = damp(x, px, 5, dt);
@@ -454,13 +529,21 @@ export function mount(canvas, links, mode) {
     manualSpin = damp(manualSpin, targetSpin, 7.2, dt);
     manualPitch = damp(manualPitch, targetPitch, 7.2, dt);
     const p = catalog ? 3 : state.progress;
-    if (!catalog && p < 2.39) formation(p, time, dt);
-    else if (guardian.root.visible) {
-      if (!catalog) formation(2.39, time, dt);
+    if (!catalog && p < 2.95) formation(p, time, dt);
+    else if (!catalog && !atGallery) {
+      formation(2.95, time, dt);
       guardian.root.visible = false;
     }
     const target = catalog ? state.turn : Math.max(0, p - 3);
-    sound(p, target, state.hold, pulse, arcPower);
+    atGallery = p >= 2.95;
+    sound(
+      p,
+      target,
+      state.hold,
+      pulse,
+      arcPower,
+      !catalog && guardian.root.visible ? sin(time * 3.47) : null,
+    );
     const velocity = (target - previous) / Math.max(0.001, dt);
     previous = target;
     wind = damp(wind, clamp(velocity * 0.12, -1, 1), 6, dt);
@@ -485,12 +568,14 @@ export function mount(canvas, links, mode) {
   document.addEventListener('reelstate', wake);
   addEventListener('pageshow', wake);
   canvas.addEventListener('webglcontextlost', () => {
+    if (!catalog) endShot();
     running = false;
     stage.classList.remove('rendered');
     stage.dispatchEvent(new Event('unsupported'));
   });
   state.pause = (stopped) => {
     running = !stopped;
+    if (!running && !catalog) endShot();
     if (running) wake();
     else player.close();
   };
@@ -499,13 +584,13 @@ export function mount(canvas, links, mode) {
   return state;
 }
 
-// Slivers of gold leaf travel in a vortex around the sun. Generate a folded
+// Embers spin in the updraft. Generate a folded
 // kite once per leaf, then drive the tumbling motion in one draw call.
 function leafGold(scene) {
   const geometry = new T.BufferGeometry(),
     ids = [],
     positions = [];
-  for (let i = 0; i < 148; i++) {
+  for (let i = 0; i < 341; i++) {
     const a = [-1, 0, 0],
       b = [1, 0, 0],
       c = [0.15, 0.42, 1],
@@ -533,9 +618,9 @@ function leafGold(scene) {
     float a=6.283185*(s+.38*u-.74*life.z)-.25*t0;
     float twirl=t*(1.9+r)+r*130.;
     float flutter=sin(twirl+cos(a*3.));
-    float size=(.009+.047*h*h)*(.5+u*.69)*(1.+m*.55);
+    float size=(.006+.025*h*h)*(.5+u*.69)*(1.+m*.55);
     float radius=(1.74+1.91*u+.23*sin(t*.71+r*39.))*(1.+.42*m+.24*life.w);
-    vec3 loc=vec3(cos(a)*radius,sin(a)*radius*.87-.07,(h-.51)*5.+.44*cos(t+seed)+life.z*3.);
+    vec3 loc=vec3(cos(a)*radius*.64,sin(a)*radius*.53-.19,(h-.51)*5.+.44*cos(t+seed)+life.z*3.);
     vec2 major=vec2(-sin(a+.45*flutter),cos(a+.45*flutter));
     loc.xy+=size*(position.x*major*(1.+life.w*1.6)+position.y*vec2(major.y,-major.x)*flutter);
     loc.xy+=vec2(.17*flutter,.11*cos(t*1.9+seed));
@@ -545,7 +630,7 @@ function leafGold(scene) {
     vec4 clip=projectionMatrix*modelViewMatrix*vec4(loc,1.);
     vec2 xy=clip.xy/clip.w;
     float safe=max(m, smoothstep(field.x,field.x+.14,xy.x)*(1.-smoothstep(field.y-.13,field.y,xy.y)));
-    float alpha=(.36+.59*flash)*sin(3.141592*u)*field.z*safe;
+    float alpha=(.46+.56*flash)*sin(3.141592*u)*field.z*safe;
     tone=vec4(mix(pigment,vec3(1.,.97,.78),flash*.89),alpha);
     gl_Position=clip;
   }`,

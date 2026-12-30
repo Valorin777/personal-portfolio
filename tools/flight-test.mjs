@@ -26,7 +26,18 @@ const waitForSlide = (slug) =>
     (slug) => document.querySelector('.caption h2 a').pathname.endsWith('/' + slug + '.html'),
     slug,
   );
-const rendered = () => p.waitForSelector('.stage.rendered canvas');
+const rendered = () => p.waitForSelector('html:not([data-opening]) .stage.rendered canvas');
+async function checkOpening() {
+  // Start polling before slow media finish loading. The peak flash is brief.
+  await p.goto(site, { waitUntil: 'commit' });
+  await p.waitForFunction(
+    () => Number(document.querySelector('.stage')?.style.getPropertyValue('--flash')) > 0.96,
+  );
+  await p.waitForFunction(
+    () => Number(document.querySelector('.identity')?.style.getPropertyValue('--etch')) === 1,
+  );
+  await rendered();
+}
 const dragon = p.locator('.stage.rendered canvas.dragon');
 const brake = p.locator('.brake').and(p.getByRole('button', { name: /дракон/i }));
 async function sampleDragon() {
@@ -78,7 +89,10 @@ const press = async (x, y) => {
   await p.waitForSelector('.darkroom .stage[data-macro]');
 };
 try {
-  await p.goto(site);
+  await checkOpening();
+  await p.locator('.replay').click();
+  await p.waitForSelector('html[data-opening] .skip-shot');
+  await p.keyboard.press('Escape');
   await rendered();
   await brake.waitFor({ state: 'visible' });
   await checkMenu();
@@ -180,8 +194,31 @@ try {
   await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
   await p.locator('.contact-link').tap();
   await p.waitForFunction(() => document.querySelector('footer').getBoundingClientRect().top < innerHeight);
+  await p.goto(site + '#cut');
+  await p.waitForFunction(
+    () =>
+      document.documentElement.classList.contains('scene') &&
+      Math.abs(document.querySelector('#cut').getBoundingClientRect().top) < 3,
+  );
+  await p.waitForSelector('#cut.cut-3d');
+  await p.locator('.cut-track input').press('Home');
+  await p.locator('[data-cut-step="1"]').tap();
+  assert.equal(await p.locator('.cut-time span').textContent(), '002');
+  await p.locator('.cut-wind').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await p.locator('.cut-gust').tap();
+  await p.waitForFunction(
+    () => document.querySelector('.cut-wind .cut-screen').style.getPropertyValue('--cut-breeze') !== '',
+  );
+  await p.locator('.cut-app').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await p.locator('.cut-days button').first().tap();
+  await p.locator('.cut-slots button').last().tap();
+  await p.locator('.cut-confirm').tap();
+  assert.match(await p.locator('.cut-done p').textContent(), /14 октября в 20:00/);
+  await p.locator('.cut-reset').tap();
+  assert.equal(await p.locator('.vault a[href^="projects/"]').count(), 12);
+  console.log('Passed replay, skip, direct cut URL, 3D scrub, wind, interactive booking, and project rows.');
   console.log(
-    'Passed WebGL, press and spin, mobile interaction, scroll, selection, gestures, filters, listing, reload, case return, booking, sword, planet, car and Telegram section.',
+    'Passed introductory fire and name reveal, WebGL, press and spin, mobile interaction, scroll, selection, gestures, filters, listing, reload, case return, booking, sword, planet, car and Telegram section.',
   );
 } finally {
   console.log('Errors', errors);
