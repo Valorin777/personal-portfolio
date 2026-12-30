@@ -285,7 +285,7 @@ export function breath(scene, lite = false) {
     up.crossVectors(side, direction).normalize();
     if (jet.visible) {
       const reach = Math.max(0.31 * scale, length * (0.22 + 0.78 * Math.sqrt(e)));
-      // Advection delays only the distal flame as the dragon turns its head.
+      // Advection delays only the distal flame as the tiger turns its head.
       tip.copy(origin).addScaledVector(direction, length);
       if (!flowing) lastTip.copy(tip);
       lastTip.lerp(tip, 1 - Math.exp(-11 * tick));

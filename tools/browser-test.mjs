@@ -16,8 +16,8 @@ function monitor(page) {
     if (r.status() >= 400) errors.push([r.status(), r.url()]);
   });
 }
-async function checkDragonImage(page, filename) {
-  const image = page.locator('.rest').and(page.getByRole('img', { name: /дракон/i }));
+async function checkTigerImage(page, filename) {
+  const image = page.locator('.rest').and(page.getByRole('img', { name: /тигр/i }));
   await image.waitFor({ state: 'visible' });
   await page.waitForFunction((name) => {
     const asset = document.querySelector('.rest');
@@ -117,7 +117,7 @@ async function test() {
       [...document.images].filter((el) => !el.naturalWidth).map((el) => el.src),
     );
     if (broken.length) errors.push(broken);
-    if (path === '' || path === 'about.html') await checkDragonImage(p, 'drake-still.webp');
+    if (path === '' || path === 'about.html') await checkTigerImage(p, 'tiger-still.webp');
     if (path === '' || path === 'work.html') await checkCatalog(p);
     for (const [width, height] of [
       [320, 568],
@@ -161,7 +161,7 @@ async function test() {
   monitor(plain);
   for (const path of ['', 'work.html', 'projects/okoshko.html']) {
     await plain.goto(base + path);
-    if (path === '') await checkDragonImage(plain, 'drake-still.webp');
+    if (path === '') await checkTigerImage(plain, 'tiger-still.webp');
     if (path.startsWith('projects/')) assert.equal(await plain.locator('[data-frame]:visible').count(), 3);
     else assert.equal(await plain.locator('[data-card]:visible').count(), 17);
   }
@@ -178,12 +178,12 @@ async function test() {
     };
   });
   await fallback.goto(base);
-  await checkDragonImage(fallback, 'drake-loop.webp');
+  await checkTigerImage(fallback, 'tiger-loop.webp');
   assert.equal(await fallback.locator('[data-card]:visible').count(), 17);
   await fallback.locator('.motion').click();
-  await checkDragonImage(fallback, 'drake-still.webp');
+  await checkTigerImage(fallback, 'tiger-still.webp');
   await fallback.locator('.motion').click();
-  await checkDragonImage(fallback, 'drake-loop.webp');
+  await checkTigerImage(fallback, 'tiger-loop.webp');
   await fallback.close();
 }
 try {

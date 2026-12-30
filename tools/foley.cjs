@@ -47,8 +47,7 @@ const source =
       const layer = fx.layer;
       let previous = 0,
         lastHeat = false,
-        lastHold = false,
-        lastBeat = null;
+        lastHold = false;
       // 5 audio steps per video frame, using the camera and creature's own clocks.
       for (let i = 0; i < 16.5 * 120; i++) {
         const t = i / 120,
@@ -62,33 +61,21 @@ const source =
         );
         const hold = t >= 5.28 && t < 7.89,
           air = 0.5 + 0.5 * Math.sin(clock * 2.7),
-          beat = q < 2 ? Math.sin(clock * 3.47) : null;
+          beat = clock < 1.24 ? Math.sin(clock * 13.2) : null;
         if (i === Math.round(1.38 * 120)) {
           cue(t, 'inhale');
           layer('air', 190, 1220, 0.38, 0.215, { attack: 0.155, sustain: 0.221, fade: 0.107, pan: 0.18 });
           layer('throat', 84, 146, 0.37, 0.31, { attack: 0.126, fade: 0.155, q: 1.6 });
         }
         fx.closeup(hold, air, heat);
-        fx.downstroke(beat, hold, heat);
+        const footfall = fx.downstroke(beat, hold, heat);
         fx.breathe(heat, air);
         if (heat > 0.025 && !lastHeat) cue(t, 'flame');
-        if (lastBeat > 0 && beat !== null && beat <= 0) cue(t, 'wing');
+        if (footfall) cue(t, footfall);
         if (lastHold !== hold) cue(t, hold ? 'hold' : 'release');
         lastHeat = heat > 0.025;
-        lastBeat = beat;
         lastHold = hold;
-        if (i === Math.round(2.23 * 120)) {
-          cue(t, 'fireball');
-          layer('wind', 158, 47, 0.82, 0.59, { attack: 0.019, sustain: 0.184, fade: 0.287, q: 0.85 });
-          layer('air', 1620, 129, 0.87, 0.375, {
-            attack: 0.041,
-            sustain: 0.141,
-            fade: 0.28,
-            q: 0.75,
-            pan: 0.17,
-          });
-          layer('coals', 3350, 1520, 1.33, 0.285, { attack: 0.025, sustain: 0.432, fade: 0.19, pan: 0.33 });
-        }
+        if (i === Math.round(1.9 * 120)) cue(t, 'stripe flash');
         const n = q >= 2.7 ? 6 + Math.round(Math.max(0, q - 3)) : Math.round(q * 2);
         if (n !== previous) {
           const d = Math.sign(n - previous);

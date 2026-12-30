@@ -28,13 +28,17 @@ for(const file of files){
 }
 const data=JSON.parse(readFileSync('project-data.json','utf8'));const catalog=readFileSync(resolve(root,'work.html'),'utf8');
 const homepage=readFileSync(resolve(root,'index.html'),'utf8');
-for (const resource of ['saga.css', 'cut.css', 'cut.js', 'assets/drake-still.webp', 'assets/volcano.webp']) {
+const release = JSON.parse(readFileSync('package.json', 'utf8')).version;
+for (const resource of [
+ `saga.css?v=${release}`, `eruption.js?v=${release}`, 'tiger.js', 'scoria.js',
+ 'cut.css', 'cut.js', 'assets/tiger-still.webp', 'assets/ambush.webp'
+]) {
  if (!homepage.includes(resource)) errors.push('Homepage missing ' + resource);
 }
 if (!homepage.includes('id="cut"') || !homepage.includes('class="skip-shot"')) errors.push('Homepage missing interactive scenes or intro skip control');
 const credits=readFileSync(resolve(root,'credits.html'),'utf8');
-for (const url of ['https://grab3d.com/models/creatures/dragon-head/', 'https://creativecommons.org/publicdomain/zero/1.0/']) {
- if (!credits.includes(`href="${url}"`)) errors.push('Dragon Head credit missing ' + url);
+for (const url of ['https://grab3d.com/models/animals/tiger/', 'https://creativecommons.org/publicdomain/zero/1.0/']) {
+ if (!credits.includes(`href="${url}"`)) errors.push('Bengal Tiger credit missing ' + url);
 }
 const catalogSlugs = [...catalog.matchAll(/data-card="([^"]+)"/g)].map(match=>match[1]);
 if (catalogSlugs.length!==data.length || new Set(catalogSlugs).size!==data.length || data.some(p=>!catalogSlugs.includes(p.slug))) {
@@ -68,10 +72,10 @@ for(const f of files){
 }
 const sceneFiles = [
   'three.module.min.js', 'aperture.css', 'aperture.js', 'details.css', 'details.js',
-  'wyvern.js', 'eruption.js', 'lacquer.js', 'projection.js', 'breath.js', 'kinetics.js',
+  'tiger.js', 'scoria.js', 'eruption.js', 'lacquer.js', 'projection.js', 'breath.js', 'kinetics.js',
   'inferno.js', 'cut.js', 'cut.css', 'saga.css',
-  'assets/arrival.mp4', 'assets/drake.bin', 'assets/drake.webp', 'assets/normals.webp', 'assets/caldera.webp',
-  'assets/drake-still.webp', 'assets/drake-loop.webp', 'assets/volcano.webp',
+  'assets/leap.mp4', 'assets/tiger.bin', 'assets/tiger.webp', 'assets/pelt.webp', 'assets/caldera.webp',
+  'assets/tiger-still.webp', 'assets/tiger-loop.webp', 'assets/ambush.webp',
   'assets/onest-cyrillic-wght-normal.woff2', 'assets/onest-latin-wght-normal.woff2',
   'assets/playfair-display-cyrillic-wght-italic.woff2', 'assets/playfair-display-latin-wght-italic.woff2',
   'assets/plates/gt3.mp4', 'assets/v5/rusjet-taxi.mp4',
@@ -83,7 +87,7 @@ for(const project of data){
  const plate='assets/plates/'+project.slug+'.webp';
  if(!existsSync(resolve(root,plate))||!homepage.includes('data-plate="'+plate+'"')||!catalog.includes('data-plate="'+plate+'"'))errors.push('Unpaired gallery cover '+project.slug);
 }
-if(catalogSlugs.length!==17)errors.push('The catalog must match the 17 project covers in wyvern.js');
+if(catalogSlugs.length!==17)errors.push('The catalog must match the 17 project covers in tiger.js');
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(`Checked ${files.length} pages: local links, assets, fragments, headings, IDs, source contact links and motion scripts; ${data.length} catalog entries.`);
 

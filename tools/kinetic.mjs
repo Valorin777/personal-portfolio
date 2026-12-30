@@ -43,12 +43,12 @@ writeFileSync(
   'dist/icon.svg',
   sign.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor', '#bb2f1e'),
 );
-const release = '16.0.0';
+const release = JSON.parse(readFileSync('package.json', 'utf8')).version;
 const audio = `<button class="audio" aria-pressed="false" aria-label="Включить звуковые эффекты" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 9v6l4 0 5 4V5L7 9Z"/><path d="m16 10 5 5m0-5-5 5"/><path d="M15.5 9c2 2 2 4 0 6M18.5 6q6 6 0 12"/></svg></button>`;
 const pause = `<button class="motion" hidden aria-pressed="false" aria-label="Остановить движение"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/><path d="M6 3l15 9-15 9z"/></svg></button>`;
 const num = (i) => String(i + 1).padStart(2, '0');
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
-function start(kind, title, descr, path, poster = 'volcano.webp') {
+function start(kind, title, descr, path, poster = 'ambush.webp') {
   const b = kind === 'case' ? '../' : '';
   const name = esc(title + ' — Валерий Чарыгин');
   return `<!doctype html><html lang="ru"><head>
@@ -63,7 +63,7 @@ function start(kind, title, descr, path, poster = 'volcano.webp') {
 <link rel="preload" href="${b}assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 ${kind === 'case' ? `<link rel="stylesheet" href="../project-motion.css?v=${release}"><link rel="stylesheet" href="../details.css?v=${release}"><script src="../gsap.min.js" defer></script><script type="module" src="../details.js?v=${release}"></script>` : ''}
-${['work', 'about', 'home'].includes(kind) ? ['three.module.min.js', 'eruption.js?v=' + release, 'lacquer.js', 'projection.js', 'breath.js', 'kinetics.js?v=' + release, 'wyvern.js', 'meshopt_decoder.module.js', 'inferno.js'].map((src) => `<link rel="modulepreload" href="${src}">`).join('') : ''}
+${['work', 'about', 'home'].includes(kind) ? ['three.module.min.js', 'eruption.js?v=' + release, 'lacquer.js', 'projection.js', 'breath.js', 'kinetics.js?v=' + release, 'tiger.js', 'scoria.js', 'meshopt_decoder.module.js', 'inferno.js'].map((src) => `<link rel="modulepreload" href="${src}">`).join('') : ''}
 <link rel="preload" href="${b}assets/playfair-display-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}aperture.css?v=${release}">
 ${
@@ -75,11 +75,11 @@ ${
 ${
   ['home', 'about'].includes(kind)
     ? `<link rel="preload" as="image" href="assets/caldera.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/drake.webp" crossorigin media="(prefers-reduced-motion:no-preference)">
-<link rel="preload" as="image" href="assets/normals.webp" crossorigin media="(prefers-reduced-motion:no-preference)">`
+<link rel="preload" as="image" href="assets/tiger.webp" crossorigin media="(prefers-reduced-motion:no-preference)">
+<link rel="preload" as="image" href="assets/pelt.webp" crossorigin media="(prefers-reduced-motion:no-preference)">`
     : ''
 }
-<link rel="stylesheet" href="${b}saga.css?v=${kind === 'home' ? '16.0.1' : release}">
+<link rel="stylesheet" href="${b}saga.css?v=${release}">
 <script type="module" src="${b}aperture.js?v=${release}"></script></head>
 <body class="${kind}" id="top"><a href="#main-content" class="skip">К содержанию</a>
 <header class="mast"><a aria-label="Valorin, главная" href="${kind === 'home' ? '#top' : b + 'index.html'}">${logo}</a>
@@ -178,8 +178,8 @@ const sheets = order
       `<a id="work-${p.slug}" href="${see(p)}" data-plate="assets/plates/${p.slug}.webp" data-card="${p.slug}" data-category="${p.category}"><small>${num(i)}</small><img width="160" height="100" loading="lazy" src="assets/plates/${p.slug}.webp" alt=""><b>${esc(p.name)}</b><span>${esc(p.type)}</span>${arrow(26)}</a>`,
   )
   .join('');
-const studio = `<div class="caldera" aria-hidden="true"></div><img class="rest" fetchpriority="low" width="1600" height="900" src="assets/drake-still.webp" alt="Крылатый дракон над вулканической долиной"><div class="smoke" aria-hidden="true"></div><canvas class="dragon" aria-hidden="true"></canvas>`;
-const hands = `<div class="hands"><button class="brake" aria-label="Нажми для огненного выдоха дракона, зажми и вращай для осмотра" aria-keyshortcuts="Enter Space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="22" cy="22" r="20" opacity=".23"/><circle class="meter" cx="22" cy="22" r="20" pathLength="100"/><g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l10-6 10 6-10 5Z"/><path d="M12 23l10 5 10-5M12 27l10 5 10-5"/></g><path class="spark" fill="currentColor" stroke="none" fill-rule="evenodd" d="M22 33c-9 0-12-10-5-17 0 2 0 3 2 4 2-4 3-7 1-10 5 1 8 7 7 11 2-1 2-2 2-3 6 9-1 15-7 15zm0-2c4 0 5-4 0-9 0 3-4 4-4 6 0 2 2 3 4 3z"/></svg><span><b>Нажми для огня</b><b>Зажми и вращай</b></span></button></div>`;
+const studio = `<div class="caldera" aria-hidden="true"></div><img class="rest" fetchpriority="low" width="1600" height="900" src="assets/tiger-still.webp" alt="Чёрный бенгальский тигр с огненными полосами"><div class="smoke" aria-hidden="true"></div><canvas class="tiger" aria-hidden="true"></canvas>`;
+const hands = `<div class="hands"><button class="brake" aria-label="Нажми для огня и рыка тигра. Зажми и вращай, чтобы осмотреть тигра" aria-keyshortcuts="Enter Space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="22" cy="22" r="20" opacity=".23"/><circle class="meter" cx="22" cy="22" r="20" pathLength="100"/><g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l10-6 10 6-10 5Z"/><path d="M12 23l10 5 10-5M12 27l10 5 10-5"/></g><path class="spark" fill="currentColor" stroke="none" fill-rule="evenodd" d="M22 33c-9 0-12-10-5-17 0 2 0 3 2 4 2-4 3-7 1-10 5 1 8 7 7 11 2-1 2-2 2-3 6 9-1 15-7 15zm0-2c4 0 5-4 0-9 0 3-4 4-4 6 0 2 2 3 4 3z"/></svg><span><b>Нажми для огня</b><b>Зажми и вращай</b></span></button></div>`;
 const showcase = `<div class="caption"><div aria-live="polite"><div class="edition"><i>01</i><span>/</span><em>05</em></div><h2><a href="${see(order[0])}">${esc(order[0].name)}</a></h2><p></p></div><a class="open-case link" href="${see(order[0])}">Открыть проект ${arrow()}</a></div>
 <a class="inspect" aria-label="Открыть проект" draggable="false" tabindex="-1" href="${see(order[0])}"></a>
 <div class="control"><button data-go="-1" aria-label="Предыдущий проект">${down}</button><div class="marks"></div><button data-go="1" aria-label="Следующий проект">${down}</button></div>`;
@@ -197,15 +197,15 @@ function home() {
  ${studio}
  <div class="identity">${mark()}<p>Дизайнер и разработчик из Москвы</p></div>
  <button class="skip-shot">Пропустить ${arrow(16)}</button>
- <div class="launch"><a class="jump" href="#works">${down} Смотреть работы</a><button class="replay" aria-label="Повторить полёт"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.6 8a8.6 8.6 0 1 1-1 6M4 3v6h6"/></svg><span>Повторить полёт</span></button>${hands}</div>
+ <div class="launch"><a class="jump" href="#works">${down} Смотреть работы</a><button class="replay" aria-label="Повторить прыжок"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4.6 8a8.6 8.6 0 1 1-1 6M4 3v6h6"/></svg><span>Повторить прыжок</span></button>${hands}</div>
  <div class="folio-count" aria-hidden="true"><em>17</em>работ</div>
  <div class="show" inert>${showcase}<a class="all link" href="work.html">Все работы ${arrow()}</a></div>
  </section></div>
  <section class="directory shell" id="works"><h2>Работы<sup>17</sup></h2>${sheets}</section>
  ${cut()}
  ${archive(order, esc, arrow)}
- <section class="outro shell"><div class="eye" aria-hidden="true"><img src="assets/drake-still.webp" width="1600" height="900" loading="lazy" alt=""></div>
- <div class="portrait-note"><p><em>Я Валерий.</em> Живу в Москве, учусь на бизнес-информатике в НИУ ВШЭ. В одних проектах рисую интерфейсы, в других пишу код. А когда делаю такие сцены, как этот полёт, совмещаю и то и другое.</p><a class="link" href="about.html">Как я работаю ${arrow()}</a></div></section>` +
+ <section class="outro shell"><div class="eye" aria-hidden="true"><img src="assets/tiger-still.webp" width="1600" height="900" loading="lazy" alt=""></div>
+ <div class="portrait-note"><p><em>Я Валерий.</em> Живу в Москве, учусь на бизнес-информатике в НИУ ВШЭ. В одних проектах рисую интерфейсы, в других пишу код. В сцене с тигром я совместил и то и другое.</p><a class="link" href="about.html">Как я работаю ${arrow()}</a></div></section>` +
     end()
   );
 }
@@ -226,7 +226,7 @@ function catalog() {
    .map(([id, title]) => `<button data-filter="${id}" aria-pressed="${id === 'all'}">${title}</button>`)
    .join('')}</div>
  <button class="switch" aria-pressed="false"><svg viewBox="0 0 26 18" width="22" height="17" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 2h26M0 9h26M0 16h26"/></svg><span>Список</span></button></div>
- <section class="stage"><canvas class="dragon" aria-hidden="true"></canvas>${showcase}</section>
+ <section class="stage"><canvas class="tiger" aria-hidden="true"></canvas>${showcase}</section>
  <section class="directory shell" id="works"><h2>Работы<sup>17</sup></h2>${sheets}</section></div>` +
     end()
   );

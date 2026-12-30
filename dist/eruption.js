@@ -2,8 +2,9 @@ import * as T from './three.module.min.js';
 import { V, tau, clamp, smooth, mix, transfer } from './lacquer.js';
 import { projection } from './projection.js';
 import { breath } from './breath.js';
-import { foley } from './kinetics.js?v=16.0.0';
-import { stone, wyvern } from './wyvern.js';
+import { foley } from './kinetics.js?v=17.0.0';
+import { loadTiger, tiger } from './tiger.js';
+import { scoria } from './scoria.js';
 import { inferno } from './inferno.js';
 const { sin, cos, abs, pow, exp, PI } = Math;
 const damp = (a, b, k, dt) => mix(a, b, 1 - exp(-k * dt));
@@ -21,7 +22,7 @@ export async function mount(canvas, links, mode) {
     about = mode === 'about',
     count = links.length;
   // The skin shader needs fragment derivatives. On legacy contexts
-  // use the recorded flight instead of rendering a half-compiled dragon.
+  // use the recorded jump instead of rendering a half-compiled tiger.
   const options = { alpha: true, antialias: true, powerPreference: 'high-performance' };
   const context = canvas.getContext('webgl2', options);
   if (!context) throw Error('WebGL 2 unavailable');
@@ -32,7 +33,7 @@ export async function mount(canvas, links, mode) {
     !!info && /swiftshader|llvmpipe|software rasterizer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(28, 1, 0.05, 110),
-    guardian = wyvern(scene, lite, catalog, catalog ? null : await stone());
+    guardian = tiger(scene, lite, catalog, catalog ? null : await loadTiger());
   const loader = new T.TextureLoader(),
     atlas = new Map();
   let visible = true,
@@ -60,7 +61,7 @@ export async function mount(canvas, links, mode) {
   const originals = guardian.plates.slice();
 
   const player = projection();
-  // Peel the prints away from the wing and lay them out in an arc.
+  // Peel the prints away out of the smoke and lay them out in an arc.
   links.forEach((link, i) => {
     const v = originals[i],
       mat = transfer(null),
@@ -170,6 +171,7 @@ export async function mount(canvas, links, mode) {
   const flip = new T.Quaternion(0, 1, 0, 0),
     dst = V(),
     size3 = V();
+  const ash = catalog ? null : scoria(scene, lite);
   const flame = catalog ? null : breath(scene, lite);
   const vortex = catalog ? null : inferno(scene, lite);
   const cinders = catalog ? null : leafGold(scene);
@@ -228,7 +230,7 @@ export async function mount(canvas, links, mode) {
     const entry = at < 2.48,
       initial = at < 4.96;
     if (at >= 4.96 && startTime === 0) endShot();
-    const tracking = 1 - smooth(at, 0, 1.81);
+
     const approach = smooth(at, 0, 2.1);
     const sweep = smooth(at, 3.82, 4.95);
     const flood = smooth(at, 1.924, 2.445),
@@ -247,81 +249,117 @@ export async function mount(canvas, links, mode) {
     const scrollFire = front ? smooth(p, 0.286, 0.428) * (1 - smooth(p, 0.55, 0.849)) : 0;
     arcPower = Math.max(spark, shotFire, scrollFire) * (1 - hold);
     const open = Math.max(biteIntro, shot, leap * 0.87, hold * 0.55 + 0.06 * hold * sin(t * 4.21));
-    const point = sin(t * 3.47);
-    const idleYaw = -0.204 + 0.157 * sin(t * 0.9) + 0.15 * x;
-    // The fly-in is a dolly. The wings span the frame long before the face
-    // reaches the camera, with a slight roll and a late correction to center.
-    const short = Math.min(1, aspect / 0.9);
-    const offsetY = portrait ? (w <= 680 ? 0.409 : 0.388) : 0.368;
-    let size = portrait ? 4.7 * short ** 0.63 : 4.83;
-    const base = about ? (portrait ? 5.14 * short ** 0.8 : 7.53) : size;
-    const homeTilt = about && !portrait ? -0.52 : -0.317;
-    let yaw = homeTilt + 0.134 * sin(t * 0.735) + 0.095 * x;
-    let roll = -0.091 + 0.047 * sin(t * 0.88);
-    let angle = mix(idleYaw, -0.17 + x * 0.43, hold);
-    let pitch = -0.243 - 0.11 * y + 0.09 * sin(t * 1.35);
-    let cx = about && !portrait ? 0.794 : 0.515;
-    let cy = about ? (portrait ? 0.665 : 0.512) : offsetY;
-    let z = -1.05;
-    let lean = 0.074 + 0.03 * cos(t * 0.85);
+    const kick = smooth(at, 1.08, 1.48);
+    const stride = entry ? 1 - kick : 0;
+    const jump = entry ? kick : Math.max(leap, shot);
+    const runPhase = at * 13.2;
+    const breath = 0.5 + 0.5 * sin(t * 2.731);
+    const gait = entry ? runPhase : t * 2.68;
+    const short = Math.min(1, aspect / 0.894);
+    let size = portrait ? 6.9 * Math.pow(short, 0.374) : 7.52;
+    let yaw = (portrait ? -0.736 : -0.985) + 0.11 * sin(t * 0.71) + x * 0.078;
+    let angle = (portrait ? 0.62 : 0.816) - 0.156 * sin(t * 0.99) + x * 0.183;
+    let pitch = -0.034 + 0.058 * cos(t * 1.83) - 0.15 * y;
+    let roll = -0.014 + 0.031 * sin(t * 0.83);
+    let lean = -0.036;
+    let cx = portrait ? 0.478 : 0.476;
+    let cy = portrait ? 0.366 : 0.314;
+    let z = -0.6;
+    let run = 0,
+      level = -3.064;
+    if (about) {
+      size = portrait ? 6.57 * short ** 0.71 : 7.8;
+      cx = portrait ? 0.48 : 0.734;
+      cy = portrait ? 0.673 : 0.446;
+      yaw = -0.66 + 0.132 * sin(t * 0.73);
+      angle = 0.422 - 0.151 * sin(t * 1.22) + x * 0.16;
+    }
     if (entry) {
-      const lock = smooth(at, 0.58, 1.79);
-      const bank = sin(at * 4 - 1) * (1 - lock);
-      size = 3.23 * mix(0.89, 1, short);
-      z = mix(portrait ? -38 : -26, 10.48, smooth(at, -0.42, 2.15));
-      roll = bank * 0.374;
-      yaw = -0.43 * bank;
-      angle = -yaw * 0.937;
-      pitch = -0.194 - 0.129 * lock - 0.11 * open;
-      lean = -0.162 * (1 - lock);
-      cx = 0.5 + bank * 0.138;
-      cy = 0.526 - 0.167 * sin(at * 2.65 - 0.45) * (1 - lock) - 0.017 * lock;
+      const lock = smooth(at, 0.26, 1.8);
+      size = 3.78 * mix(0.83, 1, short);
+      const rush = Math.min(at, 2.08);
+      z = -10.64 + rush * 10.92 - 13.65 * Math.max(0, rush - 1.68) ** 2;
+      run = at * 1.57;
+      yaw = 0.23 * (1 - lock) + 0.053 * sin(runPhase - 0.44) * stride;
+      angle = -yaw + 0.032 * sin(4.32 * t) * (1 - kick);
+      lean = -0.08 * stride - 0.086 * kick;
+      pitch = 0.231 * stride + 0.031 * kick - 0.057 * open;
+      roll = 0.044 * sin(runPhase) * stride + 0.046 * sin(t * 3) * kick;
+      cx = 0.5 - (portrait ? 0.074 : 0.137) * (1 - lock) + 0.012 * sin(runPhase) * stride;
+      cy = 0.515 - 0.113 * sin(PI * smooth(at, 1.05, 1.93)) - 0.019 * kick - 0.197 * smooth(at, 1.49, 2.109);
+      level -= 3.66 * smooth(at, 1.28, 1.99);
     } else {
       const moving = 1 - sweep;
-      size = base * (1 + moving * 0.28);
-      z -= moving * 4.4;
-      cy -= moving * 0.19;
-      roll += moving * 0.39;
-      yaw += moving * 1.13;
-      angle -= moving * 0.28;
-      const backView = smooth(1 - cos(manualSpin), 0.52, 1.83) * hold;
-      const zoom = mix(8.7 * pow(short, 0.63), 3.7 * short, backView);
+      size *= 1 - moving * 0.075;
+      yaw += moving * 0.52;
+      angle -= moving * 0.31;
+      cy += moving * 0.16;
+      const backView = smooth(1 - cos(manualSpin), 0.36, 1.63) * hold;
+      const zoom = mix(10.43 * pow(short, 0.74), 4.5 * short, backView);
       size = mix(size, zoom, up);
-      cx = mix(cx, portrait ? 0.514 : 0.535, up);
-      cy = mix(cy, 0.502, up);
-      yaw = mix(yaw, -0.37, hold);
-      yaw = mix(yaw, portrait ? 0.036 : 0.19, shot);
-      yaw = mix(yaw, 0.488, leap);
-      angle = mix(angle, portrait ? -0.124 : -0.71, shot);
-      angle = mix(angle, -0.96, leap);
-      roll += 0.17 * leap - 0.126 * shot + 0.15 * hold;
-      pitch = mix(pitch, -0.327, up);
-      size = mix(size, portrait ? 3.11 * short : 3.88, escape);
-      cx = mix(cx, portrait ? 0.5 : 0.355, escape);
-      cy = mix(cy, portrait ? 0.417 : 0.465, escape);
-      yaw = mix(yaw, 0.716, escape);
-      angle = mix(angle, 0.113, escape);
-      pitch = mix(pitch, -0.346, escape);
-      roll -= 0.286 * escape;
-      yaw += 0.86 * exit;
-      lean -= 0.52 * exit;
-      roll += exit * 1.5;
+      cx = mix(cx, portrait ? 0.496 : 0.516, up);
+      cy = mix(cy, 0.452, up);
+      yaw = mix(yaw, -0.52, hold);
+      angle = mix(angle, 0.43 + x * 0.243, hold);
+      yaw = mix(yaw, 0.186, shot);
+      yaw = mix(yaw, 0.68, leap);
+      angle = mix(angle, -0.268, shot);
+      angle = mix(angle, -0.911, leap);
+      roll += 0.056 * leap - 0.047 * shot - 0.04 * hold;
+      pitch = mix(pitch, -0.122, up);
+      size = mix(size, portrait ? 3.57 * short ** 0.49 : 4.09, escape);
+      cx = mix(cx, portrait ? 0.59 : 0.492, escape);
+      cy = mix(cy, portrait ? 0.345 : 0.366, escape);
+      yaw = mix(yaw, 1.317, escape);
+      angle = mix(angle, -0.374, escape);
+      pitch = mix(pitch, 0.069, escape);
+      roll -= 0.153 * escape;
+      yaw -= 0.41 * exit;
+      lean -= 0.14 * exit;
       z += exit * 8.46;
-      cy -= exit * 0.9;
-      cx += exit * 1.01;
+      cy -= exit * 0.61;
+      cx += exit * 1.04;
     }
+    const land = smooth(p, 0.72, 1.023) * (1 - smooth(p, 1.32, 1.66));
+    if (!entry) level = portrait ? -2.31 : -2.67;
     const distance = (depth - z) / depth;
-    const sway = entry ? tracking : 1;
-    const dx = ((cx - 0.5) * spanX + (0.055 * x + 0.074 * sin(t * 0.98)) * sway) * distance;
+    const dx = ((cx - 0.5) * spanX + (0.088 * x + 0.087 * sin(t * 1.01)) * (entry ? 0 : 1)) * distance;
     const dy =
-      ((0.5 - cy) * span + (0.105 * cos(t * 3.47) + 0.095 * sin(t * 1.55) - 0.101 * y) * sway) * distance;
-    guardian.root.position.set(dx, dy, z);
-    guardian.root.rotation.set(lean + manualPitch, yaw + manualSpin, roll, 'ZXY');
-    guardian.root.scale.setScalar(size);
-    guardian.root.visible = (entry || at > 3.72) && p < 2.16;
-    if (guardian.root.visible)
-      guardian.animate(t, { yaw: angle, pitch, bite: open, heat: arcPower + open * 0.076, roll });
-    pulse = 0.5 + 0.5 * sin(t * 2.7);
+      ((0.5 - cy) * span + (0.058 * cos(t * 2.71) + 0.056 * sin(t * 1.45) - 0.104 * y) * (entry ? 0 : 1)) *
+      distance;
+    const model = guardian.root;
+    model.position.set(dx, dy, z);
+    model.rotation.set(lean + manualPitch, yaw + manualSpin, roll, 'ZXY');
+    model.scale.setScalar(size);
+    model.visible = (entry || at > 3.72) && p < 2.16;
+    if (model.visible) {
+      const lid = entry ? 0 : 1 - smooth(Math.abs(((t + 3.29) % 4.31) - 2.15), 0, 0.136);
+      guardian.animate(t, {
+        yaw: angle,
+        pitch,
+        bite: open,
+        heat: arcPower + open * 0.29,
+        roll: 0.041 * sin(t * 1.91),
+        gait,
+        leap: Math.max(jump, exit),
+        run: stride,
+        walk: 0.45 + 0.55 * escape,
+        beat: stride * sin(runPhase),
+        blink: lid,
+        breath,
+      });
+      if (entry || land > 0) {
+        const lowest = Math.min(...guardian.paws.map((p) => p.y));
+        const lift = (level - lowest - 0.022) * (entry ? 1 - smooth(at, 1.083, 1.398) : land);
+        model.position.y += lift;
+        guardian.mouth.y += lift;
+        for (const paw of guardian.paws) paw.y += lift;
+      }
+    }
+    const trail = entry || land > 0.6 ? guardian.paws.map((p) => (p.y <= level + 0.14 ? p : null)) : [];
+    ash({ t, at, level, run, opacity: entry ? 1 - smooth(at, 1.48, 1.957) : land, contacts: trail });
+    stage.style.setProperty('--mist', entry ? 0.22 : 1 - land * 0.68);
+    pulse = breath;
     const mouth = guardian.mouth,
       dir = guardian.heading;
     anchor.copy(mouth);
@@ -351,7 +389,7 @@ export async function mount(canvas, links, mode) {
       fill: initial ? flood : smooth(tapTime, 0, 0.46),
       clear: initial ? clear : smooth(tapTime, 0.5, 1.15),
       x: initial ? mix(focusX, 0.5, flood) : focusX,
-      y: initial ? mix(focusY, 0.5, flood) : focusY,
+      y: initial ? mix(focusY, 0.5, smooth(at, 1.91, 2.11)) : focusY,
       aspect,
     });
     cinders(
@@ -536,14 +574,7 @@ export async function mount(canvas, links, mode) {
     }
     const target = catalog ? state.turn : Math.max(0, p - 3);
     atGallery = p >= 2.95;
-    sound(
-      p,
-      target,
-      state.hold,
-      pulse,
-      arcPower,
-      !catalog && guardian.root.visible ? sin(time * 3.47) : null,
-    );
+    sound(p, target, state.hold, pulse, arcPower, startTime === 0 && time < 1.24 ? sin(time * 13.2) : null);
     const velocity = (target - previous) / Math.max(0.001, dt);
     previous = target;
     wind = damp(wind, clamp(velocity * 0.12, -1, 1), 6, dt);

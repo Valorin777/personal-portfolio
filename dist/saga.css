@@ -88,7 +88,7 @@
   object-fit: cover;
   translate: none;
 }
-:is(.home, .about) .stage .dragon {
+:is(.home, .about) .stage .tiger {
   opacity: calc(1 - var(--veil, 0));
 }
 .home .identity {
@@ -258,10 +258,10 @@
     inset: 24% 0 auto;
     object-position: center center;
   }
-  .about .stage .dragon {
+  .about .stage .tiger {
     mask-image: linear-gradient(transparent 27%, black 46%);
   }
-  .about.darkroom .stage .dragon {
+  .about.darkroom .stage .tiger {
     mask-image: none;
   }
 }
@@ -503,7 +503,8 @@
   rotate: 300deg;
 }
 [data-opening] .replay,
-html:not(.scene) .replay,
+html:not(.scene):not(.cinema) .replay,
+[data-still] .replay,
 html:not([data-opening]) .skip-shot {
   display: none;
 }
@@ -586,5 +587,23 @@ html:not([data-opening]) .skip-shot {
   100% {
     transform: translate(-5%, -31%) rotate(11deg);
     opacity: 0;
+  }
+}
+.home .stage .smoke {
+  opacity: var(--mist, 1);
+}
+
+@media (max-width: 760px) {
+  .cinema .replay {
+    left: auto;
+    right: var(--pad);
+    bottom: var(--edge);
+    translate: none;
+    width: auto;
+    font-size: clamp(12px, 3.3vw, 16px);
+    gap: 0.45em;
+  }
+  .cinema .replay span {
+    display: inline;
   }
 }

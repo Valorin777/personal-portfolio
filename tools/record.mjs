@@ -184,7 +184,7 @@ async function capture(path, frames, action) {
 }
 
 async function home(page, t, i) {
-  // Leave the opening flight and its built-in fire cue entirely untouched.
+  // Leave the opening jump and its built-in fire cue entirely untouched.
   if (i === 125) {
     await page.mouse.move(width / 2, height / 2);
     await page.mouse.down();

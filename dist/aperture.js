@@ -256,9 +256,9 @@ async function boot() {
   }
   loading = true;
   try {
-    const { mount } = await import('./eruption.js?v=16.0.0');
+    const { mount } = await import('./eruption.js?v=17.0.0');
     if (still()) return;
-    engine = await mount($('.dragon'), cards, body.classList[0]);
+    engine = await mount($('.tiger'), cards, body.classList[0]);
     if (still()) {
       engine.pause(true);
       return;
@@ -273,18 +273,22 @@ async function boot() {
 }
 function updateStill() {
   const rest = $('.rest');
-  if (rest) rest.src = still() ? 'assets/drake-still.webp' : 'assets/drake-loop.webp';
+  if (rest) rest.src = still() ? 'assets/tiger-still.webp' : 'assets/tiger-loop.webp';
 }
-// The fallback uses a clean capture of the same flight. Keep the title in
+// The fallback uses a clean capture of the same jump. Keep the title in
 // the DOM so it can fill narrow screens without cropping any letters.
 function playPlate() {
+  if (still() || stage.classList.contains('screening')) return;
+  const replay = $('.replay');
   const film = document.createElement('video'),
     title = $('.identity'),
     skip = $('.skip-shot');
   film.className = 'arrival';
-  film.muted = film.playsInline = true;
+  film.defaultMuted = film.muted = film.playsInline = film.autoplay = true;
+  film.setAttribute('muted', '');
+  film.setAttribute('playsinline', '');
   film.setAttribute('aria-hidden', 'true');
-  film.src = 'assets/arrival.mp4';
+  film.src = 'assets/leap.mp4';
   const scope = new AbortController();
   const options = { signal: scope.signal };
   let id, end, timer;
@@ -329,7 +333,18 @@ function playPlate() {
   root.setAttribute('data-opening', '');
   stage.classList.add('screening');
   frame(performance.now());
-  film.play().catch(finish);
+  // Play synchronously when invoked by a tap on a restricted device.
+  film
+    .play()
+    .then(() => {
+      replay.setAttribute('aria-label', 'Повторить прыжок');
+      replay.querySelector('span').textContent = 'Повторить прыжок';
+    })
+    .catch((error) => {
+      if (scope.signal.aborted) return;
+      if (error.name !== 'NotAllowedError') replay.hidden = true;
+      finish();
+    });
 }
 function fallback() {
   const intro = front && root.hasAttribute('data-opening') && !still() && scrollY < 5;
@@ -350,7 +365,14 @@ function fallback() {
   stage.removeAttribute('data-macro');
   stage.removeAttribute('style');
   stage.classList.remove('rendered');
-  if (intro) playPlate();
+  if (front) {
+    const replay = $('.replay');
+    root.classList.add('cinema');
+    replay.setAttribute('aria-label', 'Смотреть прыжок');
+    replay.querySelector('span').textContent = 'Смотреть прыжок';
+    replay.onclick = playPlate;
+    if (intro) playPlate();
+  }
 }
 if (stage) {
   stage.addEventListener('unsupported', fallback);

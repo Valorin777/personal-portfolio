@@ -1,5 +1,75 @@
-// Short, non-looping excitations. A valve closing at slightly irregular intervals
-// makes a rough throat sound when filtered by the moving jaw and chest cavities.
+// Broad, uneven vocal-fold pulses feed a moving set of chest, throat and
+// muzzle resonances. Both the close growl and the full snarl are finite takes.
+function catVoice(buffer, open) {
+  const hz = buffer.sampleRate,
+    samples = buffer.getChannelData(0);
+  const modes = new Float64Array(5 * 5);
+  function tune(index, centre, width, gain) {
+    const radius = Math.exp((-Math.PI * width) / hz),
+      j = 5 * index;
+    modes[j] = 2 * radius * Math.cos((2 * Math.PI * centre) / hz);
+    modes[j + 1] = -radius * radius;
+    modes[j + 2] = (1 - radius) * gain;
+  }
+  let cycle = 1,
+    step = 0,
+    power = 0,
+    split = 0,
+    rasp = 0,
+    turbulence = 0;
+  let harsh = 0,
+    prev = 0,
+    prev2 = 0,
+    jaw = 0,
+    pitch = 0,
+    vowel = 0;
+  for (let i = 0; i < samples.length; i++) {
+    if (!(i % 32)) {
+      const t = i / hz;
+      // The jaw opens sharply, catches on the breath and gradually closes.
+      const rise = Math.min(1, t * 7.72);
+      jaw = open ? rise * Math.max(0, 1 - Math.max(0, t - 0.284) * 1.027) : 0;
+      vowel = jaw * (0.91 + 0.09 * Math.sin(t * 19)) + 0.065 * Math.sin(t * 9.5);
+      pitch = (open ? 39 : 28) + 45 * jaw + 4 * Math.sin(t * 13.4) + 2 * Math.sin(t * 28);
+      tune(0, 88 + 19 * vowel, 66, 1.28);
+      tune(1, 202 + 168 * vowel, 95, 1.63);
+      tune(2, 567 + 265 * vowel, 152, 1.68);
+      tune(3, 1180 + 573 * vowel, 231, 1.11);
+      tune(4, 1950 - 163 * vowel, 387, 0.88);
+    }
+    const noise = Math.random() * 2 - 1;
+    turbulence += (noise - turbulence) * 0.35;
+    if (cycle >= 1) {
+      cycle -= 1;
+      split = 1 - split;
+      harsh += 0.24 * (Math.random() - 0.5 - harsh);
+      step = ((pitch * (1 + harsh)) / hz) * (0.747 + 0.483 * Math.random() + split * 0.039);
+      power = (1 + 1.66 * harsh) * (0.51 + 0.49 * Math.random()) * (1 - split * (0.26 + 0.24 * jaw));
+    }
+    const a = cycle;
+    cycle += step;
+    const flow =
+      a < 0.36
+        ? 0.53 * Math.sin((a * Math.PI) / 0.36)
+        : a < 0.47
+          ? -1.72 * Math.sin(((a - 0.36) * Math.PI) / 0.11)
+          : 0;
+    const edge = Math.max(0, 1 - Math.abs(a - 0.405) * 4.9);
+    rasp += 0.66 * ((flow + (turbulence + noise * 0.3) * (0.49 + 3.8 * edge)) * power - rasp);
+    const pulse = rasp - prev2;
+    prev2 = prev;
+    prev = rasp;
+    let sample = 0;
+    for (let j = 0; j < modes.length; j += 5) {
+      const y = modes[j] * modes[j + 3] + modes[j + 1] * modes[j + 4] + modes[j + 2] * pulse;
+      modes[j + 4] = modes[j + 3];
+      modes[j + 3] = y;
+      sample += y;
+    }
+    samples[i] = Math.tanh(sample * (open ? 1.26 : 1.54));
+  }
+}
+
 function textures(ctx) {
   const hz = 32000;
   const make = () => ctx.createBuffer(1, hz * 2.5, hz);
@@ -9,62 +79,23 @@ function textures(ctx) {
     coals = make(),
     wind = make();
   const white = air.getChannelData(0),
-    voice = throat.getChannelData(0),
-    roar = bellow.getChannelData(0),
     sparks = coals.getChannelData(0),
     pressureWave = wind.getChannelData(0);
-  let age = 0,
-    period = 0,
-    width = 0,
-    pressure = 0,
-    ember = 0,
-    mean = 0,
+  let ember = 0,
     depth = 0,
-    billow = 0,
-    cycle = 0,
-    glottis = 0,
-    strength = 0,
-    rumble = 0,
-    turbulence = 0;
+    billow = 0;
   for (let i = 0; i < white.length; i++) {
     const r = Math.random() * 2 - 1;
     white[i] = r;
     depth += (r - depth) * 0.064;
     billow += (depth - billow) * 0.028;
     pressureWave[i] = billow * 4.45;
-    if (++age >= period) {
-      age = 0;
-      period = hz * (0.0105 + 0.006 * Math.random() + (0.004 * i) / white.length);
-      width = period * (0.18 + 0.21 * Math.random());
-      pressure = 0.56 + 0.44 * Math.random();
-    }
-    const a = age / width;
-    const valve = a < 1 ? pressure * (1 - a * a) : 0;
-    turbulence += (r - turbulence) * 0.13;
-    mean += (valve - mean) * 0.005;
-    voice[i] = valve - mean + turbulence * (0.27 + 1.6 * valve) + r * 0.07;
-    // A rougher, asymmetric glottal pulse train for the open-mouth roar.
-    // Rising pressure speeds the first few hundred milliseconds, then falls away.
-    if (++cycle >= glottis) {
-      const seconds = i / hz;
-      const stretch = Math.max(0, 1 - Math.abs(seconds - 0.218) / 0.54);
-      glottis = hz * (0.0192 - 0.0097 * stretch) * (0.913 + Math.random() * 0.174);
-      strength = 0.61 + 0.37 * Math.random();
-      cycle = 0;
-    }
-    const phase = cycle / glottis;
-    const flow =
-      phase < 0.26
-        ? Math.sin((Math.PI * phase) / 0.26) * 0.48
-        : phase < 0.386
-          ? -Math.sin((Math.PI * (phase - 0.26)) / 0.126)
-          : 0;
-    rumble += 0.36 * (strength * flow - rumble);
-    roar[i] = rumble * (1 + turbulence * 0.75);
     if (Math.random() < 0.00155) ember = 0.25 + Math.random() * 0.75;
     sparks[i] = r * ember;
     ember *= 0.986;
   }
+  catVoice(throat, false);
+  catVoice(bellow, true);
   return { air, throat, coals, wind, bellow };
 }
 
@@ -138,144 +169,216 @@ function engine(ctx) {
   let voice,
     growlAt = 0,
     heldAt = 0;
-  // A low inhalation when the face moves close. Extend the growl in overlapping
-  // short breaths only while the renderer is active and the pointer stays down.
   function closeup(hold, breath, energy) {
     const now = ctx.currentTime;
     if (!hold) {
       if (!voice) return;
-      voice.gain.setTargetAtTime(0, now, 0.046);
+      voice.gain.setTargetAtTime(0, now, 0.071);
       voice = null;
-      if (now - heldAt > 0.2 && energy < 0.015) {
-        layer('air', 1150, 260, 0.48, 0.175, { attack: 0.032, sustain: 0.12, pan: -0.22, fade: 0.16 });
-        layer('throat', 145, 73, 0.53, 0.215, { attack: 0.034, fade: 0.23 });
+      if (now - heldAt > 0.22 && energy < 0.015) {
+        // A short double chuff through the nose as the muzzle retreats.
+        for (const delay of [0, 0.119]) {
+          layer('air', 1250, 316, 0.31, 0.178, {
+            attack: 0.017,
+            delay,
+            fade: 0.153,
+            pan: delay ? 0.15 : -0.14,
+          });
+          layer('throat', 228, 87, 0.27, 0.165, { attack: 0.019, delay, fade: 0.143, q: 0.68 });
+        }
       }
       return;
     }
     if (!voice) {
       voice = ctx.createGain();
       voice.connect(sum);
-      voice.gain.value = 0.5;
+      voice.gain.value = 0.52;
       heldAt = now;
       growlAt = now;
-      layer('air', 225, 1320, 0.58, 0.245, {
+      layer('air', 230, 1290, 0.51, 0.223, {
         send: voice,
-        attack: 0.16,
+        attack: 0.18,
         sustain: 0.24,
-        fade: 0.21,
-        pan: 0.29,
+        fade: 0.201,
+        pan: 0.3,
       });
-      layer('wind', 95, 213, 0.62, 0.44, { send: voice, attack: 0.1, fade: 0.26, pan: -0.21 });
+      layer('wind', 78, 186, 0.54, 0.39, { send: voice, attack: 0.149, fade: 0.28, pan: -0.19 });
     }
-    voice.gain.setTargetAtTime((0.62 + 0.37 * breath) * (1 - 0.75 * energy), now, 0.075);
+    voice.gain.setTargetAtTime((0.65 + 0.35 * breath) * (1 - 0.75 * energy), now, 0.075);
     if (now < growlAt) return;
-    const roll = 0.97 + 0.06 * Math.random();
-    growlAt = now + (1.17 + breath * 0.18) * roll;
-    const low = { send: voice, attack: 0.26, sustain: 0.94, fade: 0.4 };
-    layer('throat', 107 * roll, 72, 1.87, 0.39, { ...low, q: 1.75 });
-    layer('throat', 312 + 113 * breath, 204, 1.56, 0.2, { ...low, q: 2.33, delay: 0.074, pan: -0.15 });
-    layer('bellow', 177, 112, 1.63, 0.31, { ...low, delay: 0.08, q: 1.55 });
-    layer('bellow', 408 + 63 * breath, 189, 1.37, 0.226, {
+    const roll = 0.95 + 0.1 * Math.random();
+    growlAt = now + (1.29 + 0.19 * breath) * roll;
+    const low = { send: voice, attack: 0.23, sustain: 1.04, fade: 0.44 };
+    layer('throat', 268 * roll, 118, 1.86, 0.55, { ...low, q: 0.37 });
+    layer('throat', 490 + 85 * breath, 174, 1.63, 0.28, { ...low, q: 1.31, delay: 0.096, pan: -0.24 });
+    layer('air', 711, 257, 1.82, 0.104, { ...low, delay: 0.116, pan: 0.32 });
+    layer('air', 1089, 341, 0.59, 0.104, {
       send: voice,
-      attack: 0.19,
-      sustain: 0.64,
-      fade: 0.33,
-      delay: 0.023,
-      q: 1.97,
-      pan: 0.23,
-    });
-    layer('air', 615, 267, 1.74, 0.14, { ...low, delay: 0.1, pan: 0.3 });
-    layer('air', 1433, 287, 0.66, 0.113, {
-      send: voice,
-      attack: 0.072,
-      sustain: 0.14,
+      attack: 0.081,
+      sustain: 0.169,
       fade: 0.23,
-      delay: (0.82 + 0.114 * breath) * roll,
+      delay: 0.913 * roll,
       pan: -0.27,
     });
   }
-  let jet,
+  let heat,
     armed = true,
-    jetStart = -10;
+    roarAt = -10;
   function breathe(energy, breathing) {
     const now = ctx.currentTime;
-    // The full roar only fires on a new attack, even if a scroll holds the mouth open.
     if (energy < 0.015) armed = true;
-    if (armed && energy > 0.025 && now - jetStart > 0.47) {
+    if (armed && energy > 0.025 && now - roarAt > 0.47) {
       armed = false;
-      jetStart = now;
-      jet = ctx.createGain();
-      jet.gain.value = 0.28;
-      jet.connect(sum);
-      // Mouth opens, the chest catches, then the jet breaks up into hot eddies.
-      layer('wind', 170, 54, 0.54, 0.56, { attack: 0.038, q: 0.88, fade: 0.27 });
-      layer('throat', 176, 61, 1.23, 0.43, { attack: 0.075, sustain: 0.49, fade: 0.27, q: 1.04 });
-      layer('bellow', 365, 178, 1.15, 0.86, { attack: 0.089, sustain: 0.36, fade: 0.39, pan: 0.17, q: 1.94 });
-      layer('bellow', 863, 421, 0.91, 0.54, {
-        attack: 0.19,
-        sustain: 0.28,
-        fade: 0.32,
-        pan: -0.1,
-        q: 1.56,
-        delay: 0.025,
+      roarAt = now;
+      heat = ctx.createGain();
+      heat.gain.value = 0.31;
+      heat.connect(sum);
+      // The first rasp cuts through the flash. Growl tails off into the chest.
+      layer('bellow', 636, 256, 1.65, 0.81, { attack: 0.116, sustain: 0.704, fade: 0.282, q: 0.155 });
+      layer('bellow', 470, 137, 1.67, 0.156, {
+        delay: 0.161,
+        attack: 0.119,
+        sustain: 0.536,
+        fade: 0.391,
+        q: 0.58,
+        pan: -0.54,
       });
-      const fire = { attack: 0.131, sustain: 0.84, fade: 0.32, send: jet };
-      layer('throat', 139 + 24 * breathing, 68, 1.48, 0.46, { ...fire, q: 1.63, delay: 0.06 });
-      layer('air', 562, 176, 1.63, 0.55, { ...fire, q: 0.64, pan: -0.33, delay: 0.06 });
-      layer('air', 1860, 441, 1.56, 0.22, { ...fire, pan: 0.38, q: 0.72, delay: 0.077 });
-      // Let the dying flame decay independently of the closed jaw.
-      layer('wind', 106, 53, 1.47, 0.34, { attack: 0.26, sustain: 0.79, fade: 0.21, delay: 0.22 });
-      layer('air', 735, 307, 1.31, 0.27, { attack: 0.24, sustain: 0.68, fade: 0.19, delay: 0.38, pan: 0.24 });
-      layer('coals', 4390, 1950, 1.54, 0.35, {
-        attack: 0.22,
-        sustain: 0.98,
-        fade: 0.17,
-        delay: 0.16,
-        pan: -0.65,
+      layer('bellow', 540, 151, 1.77, 0.119, {
+        delay: 0.222,
+        attack: 0.156,
+        sustain: 0.618,
+        fade: 0.491,
+        q: 0.61,
+        pan: 0.61,
       });
-      layer('coals', 1910, 3600, 1.31, 0.34, {
-        attack: 0.17,
-        sustain: 0.83,
-        fade: 0.12,
-        delay: 0.39,
-        pan: 0.72,
+      layer('throat', 197, 83, 1.64, 0.44, { attack: 0.076, sustain: 0.732, fade: 0.29, q: 0.78 });
+      layer('air', 1267, 328, 1.19, 0.145, { attack: 0.154, sustain: 0.432, fade: 0.332, pan: -0.21 });
+      layer('throat', 346, 103, 0.714, 0.405, {
+        delay: 0.97,
+        attack: 0.135,
+        sustain: 0.351,
+        fade: 0.216,
+        q: 0.53,
+      });
+      // Flash and heat race across the two flanks independently.
+      layer('wind', 162, 46, 0.71, 0.63, {
+        delay: 0.214,
+        attack: 0.021,
+        sustain: 0.142,
+        fade: 0.263,
+        q: 0.89,
+      });
+      layer('air', 1730, 174, 0.655, 0.239, {
+        delay: 0.22,
+        attack: 0.043,
+        sustain: 0.096,
+        fade: 0.268,
+        pan: 0.23,
+        q: 0.66,
+      });
+      layer('wind', 134 + 31 * breathing, 62, 1.41, 0.26, {
+        send: heat,
+        delay: 0.172,
+        attack: 0.103,
+        sustain: 0.54,
+        fade: 0.26,
+      });
+      layer('air', 668, 215, 1.63, 0.24, {
+        send: heat,
+        attack: 0.141,
+        sustain: 0.671,
+        fade: 0.386,
+        pan: -0.38,
+        q: 0.65,
+      });
+      layer('air', 862, 241, 1.65, 0.115, {
+        delay: 0.794,
+        attack: 0.23,
+        sustain: 0.52,
+        fade: 0.43,
+        pan: 0.19,
+      });
+      layer('coals', 3610, 1640, 1.71, 0.223, {
+        delay: 0.85,
+        attack: 0.193,
+        sustain: 0.624,
+        fade: 0.371,
+        pan: 0.314,
+      });
+      layer('coals', 4530, 1690, 1.62, 0.254, {
+        delay: 0.06,
+        attack: 0.191,
+        sustain: 0.741,
+        fade: 0.21,
+        pan: -0.71,
+      });
+      layer('coals', 2670, 3670, 1.377, 0.255, {
+        delay: 0.31,
+        attack: 0.149,
+        sustain: 0.786,
+        fade: 0.162,
+        pan: 0.69,
       });
     }
-    if (jet) {
-      jet.gain.setTargetAtTime(0.32 + 0.68 * energy, now, 0.055);
-      if (now - jetStart > 1.69) jet = null;
+    if (heat) {
+      heat.gain.setTargetAtTime(0.32 + 0.68 * energy, now, 0.051);
+      if (now - roarAt > 1.69) heat = null;
     }
   }
-  let lastWing = null,
-    lastWingTime = 0,
-    strokeAt = -1;
-  function downstroke(wing, hold, energy) {
+
+  // The sixth argument is sin(stride phase); alternate fore and hind contacts.
+  // Leave it null while airborne or stationary. Quietly re-arm after a skip.
+  let lastBeat = null,
+    stride = 0,
+    contactAt = -1;
+  function downstroke(beat, hold, energy) {
     const now = ctx.currentTime;
-    if (lastWing !== null && wing !== null && lastWing > 0 && wing <= 0 && now - strokeAt > 0.265) {
-      const speed = (lastWing - wing) / Math.max(0.006, now - lastWingTime);
-      const power = (0.49 + 0.51 * Math.min(1, speed / 5)) * (hold ? 0.55 : 1) * (1 - 0.74 * energy);
-      const skew = 0.86 + 0.16 * Math.random();
-      strokeAt = now;
-      // The leading edge pushes a packet of air. The two wingtips pass at
-      // slightly different times, followed by turbulent air off the membrane.
-      layer('wind', 169 * skew, 52, 0.71, 0.45 * power, {
-        attack: 0.098,
-        sustain: 0.143,
-        fade: 0.29,
-        q: 1.04,
-      });
-      layer('air', 715 * skew, 132, 0.48, 0.28 * power, { attack: 0.105, fade: 0.18, pan: -0.61, q: 0.78 });
-      layer('air', 779 * skew, 118, 0.57, 0.29 * power, {
-        attack: 0.076,
-        delay: 0.038,
-        fade: 0.22,
-        pan: 0.61,
-        q: 0.85,
-      });
-      layer('air', 1480, 342, 0.46, 0.115 * power, { attack: 0.032, delay: 0.102, fade: 0.19, pan: 0.21 });
+    const hit =
+      lastBeat !== null && beat !== null && ((lastBeat > 0 && beat <= 0) || (lastBeat < 0 && beat >= 0));
+    lastBeat = beat;
+    if (beat === null) {
+      stride = 0;
+      return;
     }
-    lastWing = wing;
-    lastWingTime = now;
+    if (!hit || hold || now - contactAt < 0.112) return;
+    contactAt = now;
+    const fore = beat <= 0,
+      side = fore ? -0.32 : 0.32;
+    const weight = (0.48 + 0.13 * Math.min(4, stride++)) * (fore ? 1 : 0.79) * (1 - 0.53 * energy);
+    const pair = 0.052 + 0.026 * Math.random();
+    for (const [delay, pan, gain] of [
+      [0, side, weight],
+      [pair, -side, weight * 0.71],
+    ]) {
+      const skew = 0.91 + 0.17 * Math.random();
+      layer('wind', 133 * skew, 44, 0.42, 0.78 * gain, {
+        delay,
+        pan: pan * 0.52,
+        attack: 0.006,
+        sustain: 0.022,
+        fade: 0.231,
+        q: 1.14,
+      });
+      layer('wind', 265 * skew, 105, 0.225, 0.41 * gain, { delay, pan, attack: 0.003, fade: 0.141, q: 1.35 });
+      layer('air', 1223 * skew, 247, 0.16, 0.342 * gain, { delay, pan, attack: 0.003, fade: 0.108, q: 0.68 });
+      layer('air', 640 * skew, 1900, 0.254, 0.129 * gain, {
+        delay: delay + 0.036,
+        pan,
+        attack: 0.046,
+        fade: 0.137,
+      });
+      layer('coals', 2720 * skew, 1470, 0.246, 0.46 * gain, {
+        delay: delay + 0.016,
+        pan,
+        attack: 0.009,
+        fade: 0.13,
+      });
+    }
+    if (stride === 5) {
+      layer('wind', 86, 164, 0.617, 0.42, { attack: 0.25, fade: 0.207, pan: 0.15 });
+      layer('air', 230, 1450, 0.683, 0.223, { attack: 0.416, fade: 0.192, pan: -0.24 });
+    }
+    return fore ? 'forepaws' : 'hind paws';
   }
   return {
     latch,
@@ -291,12 +394,13 @@ function engine(ctx) {
       const now = ctx.currentTime;
       out.gain.setTargetAtTime(0, now, 0.008);
       for (const src of sources) src.stop(now + 0.045);
-      jet = null;
-      jetStart = -10;
+      heat = null;
+      roarAt = -10;
       armed = true;
       voice = null;
-      lastWing = null;
-      strokeAt = -1;
+      lastBeat = null;
+      stride = 0;
+      contactAt = -1;
     },
     slide(direction) {
       layer('air', 1350, 146, 0.37, 0.148, { attack: 0.058, pan: direction * 0.42, q: 0.98 });

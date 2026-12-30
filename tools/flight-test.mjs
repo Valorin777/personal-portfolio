@@ -26,7 +26,7 @@ const waitForSlide = (slug) =>
     (slug) => document.querySelector('.caption h2 a').pathname.endsWith('/' + slug + '.html'),
     slug,
   );
-const rendered = () => p.waitForSelector('html:not([data-opening]) .stage.rendered canvas');
+const rendered = () => p.waitForSelector('html:not([data-opening]) .stage.rendered canvas.tiger');
 async function checkOpening() {
   // Start polling before slow media finish loading. The peak flash is brief.
   await p.goto(site, { waitUntil: 'commit' });
@@ -38,10 +38,10 @@ async function checkOpening() {
   );
   await rendered();
 }
-const dragon = p.locator('.stage.rendered canvas.dragon');
-const brake = p.locator('.brake').and(p.getByRole('button', { name: /дракон/i }));
-async function sampleDragon() {
-  const bounds = await dragon.boundingBox();
+const tiger = p.locator('.stage.rendered canvas.tiger');
+const brake = p.locator('.brake').and(p.getByRole('button', { name: /тигр/i }));
+async function sampleTiger() {
+  const bounds = await tiger.boundingBox();
   assert(bounds, 'Expected a visible 3D canvas');
   // Sample the central/right portion of the hero. Exclude the title, controls
   // and CSS lighting so an animated overlay alone cannot satisfy this check.
@@ -54,7 +54,7 @@ async function sampleDragon() {
   const png = await p.screenshot({
     clip,
     style: `
-      .stage > :not(.dragon), .stage::before, .stage::after { visibility: hidden !important }
+      .stage > :not(.tiger), .stage::before, .stage::after { visibility: hidden !important }
       .stage { background: #e8e8e8 !important }
     `,
   });
@@ -90,16 +90,16 @@ const press = async (x, y) => {
 };
 try {
   await checkOpening();
-  await p.locator('.replay').click();
+  await p.getByRole('button', { name: 'Повторить прыжок', exact: true }).click();
   await p.waitForSelector('html[data-opening] .skip-shot');
   await p.keyboard.press('Escape');
   await rendered();
   await brake.waitFor({ state: 'visible' });
   await checkMenu();
   await p.waitForTimeout(1600);
-  const idle = await sampleDragon();
+  const idle = await sampleTiger();
   await p.waitForTimeout(380);
-  assertMotion(idle, await sampleDragon(), 'Idle animation');
+  assertMotion(idle, await sampleTiger(), 'Idle animation');
   await p.locator('.audio').click();
   await p.waitForSelector('.audio[aria-pressed=true]');
   await p.mouse.click(784, 342);
@@ -108,11 +108,11 @@ try {
   await p.locator('.audio').click();
   await p.waitForSelector('.audio[aria-pressed=false]');
   await press(795, 390);
-  const held = await sampleDragon();
-  assertMotion(idle, held, 'Hold to inspect the dragon');
+  const held = await sampleTiger();
+  assertMotion(idle, held, 'Hold to inspect the tiger');
   await p.mouse.move(453, 434, { steps: 9 });
   await p.waitForTimeout(380);
-  assertMotion(held, await sampleDragon(), 'Drag to rotate');
+  assertMotion(held, await sampleTiger(), 'Drag to rotate');
   await p.mouse.up();
   await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
   await p.locator('.jump').click();
