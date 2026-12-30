@@ -547,3 +547,44 @@ html:not([data-opening]) .skip-shot {
       translateY(calc(14% * var(--out)));
   }
 }
+/* A distant updraft while the geometry streams. Release it at the first
+   rendered frame, without a timer or an additional loading screen. */
+[data-opening] .stage:not(.screening) .smoke::before,
+[data-opening] .stage:not(.screening) .smoke::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 1.1px 3px at 15% 65%, #ffd59b, transparent),
+    radial-gradient(ellipse 2.4px 4px at 28% 80%, #ef8536, transparent),
+    radial-gradient(ellipse 2px 3px at 41% 41%, #ffbc57, transparent),
+    radial-gradient(ellipse 3px 1.2px at 58% 64%, #fe8840, transparent),
+    radial-gradient(ellipse 1.5px 4px at 64% 79%, #fff8cc, transparent),
+    radial-gradient(ellipse 3px 5px at 82% 86%, #fe803b, transparent),
+    radial-gradient(ellipse 1.2px 3px at 96% 32%, #ffcd72, transparent),
+    radial-gradient(ellipse at 38% 72%, #ff681423, transparent 58%);
+  animation: updraft 2.6s ease-out -0.48s infinite;
+}
+[data-opening] .stage:not(.screening) .smoke::after {
+  animation-delay: -1.67s;
+  animation-duration: 2.1s;
+  scale: -1 1;
+  filter: blur(0.63px);
+}
+[data-opening] .stage.rendered .smoke::before,
+[data-opening] .stage.rendered .smoke::after {
+  display: none;
+}
+@keyframes updraft {
+  0% {
+    transform: translate(1%, 14%) rotate(2deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate(-5%, -31%) rotate(11deg);
+    opacity: 0;
+  }
+}

@@ -63,7 +63,7 @@ function start(kind, title, descr, path, poster = 'volcano.webp') {
 <link rel="preload" href="${b}assets/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 ${kind === 'case' ? `<link rel="stylesheet" href="../project-motion.css?v=${release}"><link rel="stylesheet" href="../details.css?v=${release}"><script src="../gsap.min.js" defer></script><script type="module" src="../details.js?v=${release}"></script>` : ''}
-${['work', 'about', 'home'].includes(kind) ? `<link rel="modulepreload" href="three.module.min.js"><link rel="modulepreload" href="eruption.js?v=${release}">` : ''}
+${['work', 'about', 'home'].includes(kind) ? ['three.module.min.js', 'eruption.js?v=' + release, 'lacquer.js', 'projection.js', 'breath.js', 'kinetics.js?v=' + release, 'wyvern.js', 'meshopt_decoder.module.js', 'inferno.js'].map((src) => `<link rel="modulepreload" href="${src}">`).join('') : ''}
 <link rel="preload" href="${b}assets/playfair-display-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}aperture.css?v=${release}">
 ${
@@ -72,8 +72,14 @@ ${
 <link rel="stylesheet" href="cut.css?v=${release}"><script type="module" src="cut.js?v=${release}"></script>`
     : ''
 }
-${['home', 'about'].includes(kind) ? `<link rel="preload" as="image" href="assets/caldera.webp"><link rel="preload" as="image" href="assets/drake.webp" crossorigin media="(prefers-reduced-motion:no-preference)">` : ''}
-<link rel="stylesheet" href="${b}saga.css?v=${release}">
+${
+  ['home', 'about'].includes(kind)
+    ? `<link rel="preload" as="image" href="assets/caldera.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/drake.webp" crossorigin media="(prefers-reduced-motion:no-preference)">
+<link rel="preload" as="image" href="assets/normals.webp" crossorigin media="(prefers-reduced-motion:no-preference)">`
+    : ''
+}
+<link rel="stylesheet" href="${b}saga.css?v=${kind === 'home' ? '16.0.1' : release}">
 <script type="module" src="${b}aperture.js?v=${release}"></script></head>
 <body class="${kind}" id="top"><a href="#main-content" class="skip">К содержанию</a>
 <header class="mast"><a aria-label="Valorin, главная" href="${kind === 'home' ? '#top' : b + 'index.html'}">${logo}</a>
@@ -172,7 +178,7 @@ const sheets = order
       `<a id="work-${p.slug}" href="${see(p)}" data-plate="assets/plates/${p.slug}.webp" data-card="${p.slug}" data-category="${p.category}"><small>${num(i)}</small><img width="160" height="100" loading="lazy" src="assets/plates/${p.slug}.webp" alt=""><b>${esc(p.name)}</b><span>${esc(p.type)}</span>${arrow(26)}</a>`,
   )
   .join('');
-const studio = `<div class="caldera" aria-hidden="true"></div><img class="rest" width="1600" height="900" src="assets/drake-still.webp" alt="Крылатый дракон над вулканической долиной"><div class="smoke" aria-hidden="true"></div><canvas class="dragon" aria-hidden="true"></canvas>`;
+const studio = `<div class="caldera" aria-hidden="true"></div><img class="rest" fetchpriority="low" width="1600" height="900" src="assets/drake-still.webp" alt="Крылатый дракон над вулканической долиной"><div class="smoke" aria-hidden="true"></div><canvas class="dragon" aria-hidden="true"></canvas>`;
 const hands = `<div class="hands"><button class="brake" aria-label="Нажми для огненного выдоха дракона, зажми и вращай для осмотра" aria-keyshortcuts="Enter Space"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="22" cy="22" r="20" opacity=".23"/><circle class="meter" cx="22" cy="22" r="20" pathLength="100"/><g stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l10-6 10 6-10 5Z"/><path d="M12 23l10 5 10-5M12 27l10 5 10-5"/></g><path class="spark" fill="currentColor" stroke="none" fill-rule="evenodd" d="M22 33c-9 0-12-10-5-17 0 2 0 3 2 4 2-4 3-7 1-10 5 1 8 7 7 11 2-1 2-2 2-3 6 9-1 15-7 15zm0-2c4 0 5-4 0-9 0 3-4 4-4 6 0 2 2 3 4 3z"/></svg><span><b>Нажми для огня</b><b>Зажми и вращай</b></span></button></div>`;
 const showcase = `<div class="caption"><div aria-live="polite"><div class="edition"><i>01</i><span>/</span><em>05</em></div><h2><a href="${see(order[0])}">${esc(order[0].name)}</a></h2><p></p></div><a class="open-case link" href="${see(order[0])}">Открыть проект ${arrow()}</a></div>
 <a class="inspect" aria-label="Открыть проект" draggable="false" tabindex="-1" href="${see(order[0])}"></a>
