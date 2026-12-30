@@ -2,6 +2,7 @@ import { chromium, webkit } from 'playwright';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const projects = JSON.parse(readFileSync('project-data.json', 'utf8'));
+const contact = JSON.parse(readFileSync('contact-data.json', 'utf8'));
 const base = process.env.SITE || 'http://127.0.0.1:4183/';
 const wk = !!process.env.WK;
 const browser = await (wk ? webkit : chromium).launch({
@@ -16,16 +17,13 @@ function monitor(page) {
     if (r.status() >= 400) errors.push([r.status(), r.url()]);
   });
 }
-async function checkTigerImage(page, filename) {
-  const image = page.locator('.rest').and(page.getByRole('img', { name: /тигр/i }));
+async function checkObjectImage(page) {
+  const image = page.locator('img.rest');
   await image.waitFor({ state: 'visible' });
-  await page.waitForFunction((name) => {
-    const asset = document.querySelector('.rest');
-    return (
-      asset?.complete && asset.naturalWidth > 0 && new URL(asset.currentSrc).pathname.endsWith('/' + name)
-    );
-  }, filename);
+  assert.match(await image.getAttribute('alt'), /знак/i);
   await image.evaluate((img) => img.decode());
+  assert.equal(await image.evaluate((img) => img.currentSrc), new URL('assets/object.webp', base).href);
+  assert.equal(await page.locator('.stage.rendered').count(), 0);
 }
 
 async function checkCatalog(page) {
@@ -109,6 +107,8 @@ async function test() {
     assert(res.ok(), path);
     await p.waitForSelector('.motion');
     assert.equal(await p.locator('h1').count(), 1);
+    assert.equal(await p.locator('a.contact-link').getAttribute('href'), contact.telegramUrl);
+    assert.equal(await p.locator('.skip-shot,.brake,.replay,html[data-opening]').count(), 0);
     await p.evaluate(async () => {
       for (const i of document.images) i.loading = 'eager';
       await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
@@ -117,7 +117,7 @@ async function test() {
       [...document.images].filter((el) => !el.naturalWidth).map((el) => el.src),
     );
     if (broken.length) errors.push(broken);
-    if (path === '' || path === 'about.html') await checkTigerImage(p, 'tiger-still.webp');
+    if (path === '' || path === 'about.html') await checkObjectImage(p);
     if (path === '' || path === 'work.html') await checkCatalog(p);
     for (const [width, height] of [
       [320, 568],
@@ -159,11 +159,12 @@ async function test() {
   await p.close();
   const plain = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   monitor(plain);
-  for (const path of ['', 'work.html', 'projects/okoshko.html']) {
+  for (const path of ['', 'about.html', 'work.html', 'projects/okoshko.html']) {
     await plain.goto(base + path);
-    if (path === '') await checkTigerImage(plain, 'tiger-still.webp');
+    if (path === '' || path === 'about.html') await checkObjectImage(plain);
+    assert.equal(await plain.locator('a.contact-link').getAttribute('href'), contact.telegramUrl);
     if (path.startsWith('projects/')) assert.equal(await plain.locator('[data-frame]:visible').count(), 3);
-    else assert.equal(await plain.locator('[data-card]:visible').count(), 17);
+    else if (path !== 'about.html') assert.equal(await plain.locator('[data-card]:visible').count(), 17);
   }
   await plain.close();
   const fallback = await browser.newPage({
@@ -177,19 +178,23 @@ async function test() {
       return /webgl/.test(type) ? null : get.call(this, type, ...args);
     };
   });
-  await fallback.goto(base);
-  await checkTigerImage(fallback, 'tiger-loop.webp');
-  assert.equal(await fallback.locator('[data-card]:visible').count(), 17);
-  await fallback.locator('.motion').click();
-  await checkTigerImage(fallback, 'tiger-still.webp');
-  await fallback.locator('.motion').click();
-  await checkTigerImage(fallback, 'tiger-loop.webp');
+  for (const path of ['', 'about.html']) {
+    await fallback.goto(base + path);
+    await fallback.waitForSelector('.motion');
+    await checkObjectImage(fallback);
+    if (!path) assert.equal(await fallback.locator('[data-card]:visible').count(), 17);
+    for (const state of ['true', 'false']) {
+      await fallback.locator('.motion').click();
+      assert.equal(await fallback.locator('.motion').getAttribute('aria-pressed'), state);
+      await checkObjectImage(fallback);
+    }
+  }
   await fallback.close();
 }
 try {
   await test();
   assert.deepEqual(errors, []);
-  console.log('Reduced motion, grid, all filters, 51 frames, no-JS routes and responsive layout passed.');
+  console.log('Static sign, reduced motion, Telegram links, all filters, 51 frames, no-JS routes and responsive layout passed.');
 } finally {
   await browser.close();
 }

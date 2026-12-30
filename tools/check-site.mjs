@@ -28,18 +28,20 @@ for(const file of files){
 }
 const data=JSON.parse(readFileSync('project-data.json','utf8'));const catalog=readFileSync(resolve(root,'work.html'),'utf8');
 const homepage=readFileSync(resolve(root,'index.html'),'utf8');
+const about=readFileSync(resolve(root,'about.html'),'utf8');
 const release = JSON.parse(readFileSync('package.json', 'utf8')).version;
-for (const resource of [
- `saga.css?v=${release}`, `eruption.js?v=${release}`, 'tiger.js', 'scoria.js',
- 'cut.css', 'cut.js', 'assets/tiger-still.webp', 'assets/ambush.webp'
-]) {
- if (!homepage.includes(resource)) errors.push('Homepage missing ' + resource);
+for (const [id, html] of [['index.html', homepage], ['about.html', about]]) {
+ for (const resource of [
+  `pressroom.css?v=${release}`, `pressroom.js?v=${release}`, 'alloy.js', 'assets/object.webp'
+ ]) {
+  if (!html.includes(resource)) errors.push(id+' missing '+resource);
+ }
+ const finishes = [...html.matchAll(/<button\b[^>]*\bdata-finish="([^"]+)"/g)].map(m=>m[1]).sort();
+ if (finishes.join(',') !== '0,1,2') errors.push(id+' must have three distinct material buttons');
+ if (!/<canvas\b[^>]*class="[^"]*\binstrument\b/.test(html)) errors.push(id+' missing sign canvas');
+ if (!html.includes('property="og:image" content="https://valorininfo.online/assets/edition.webp"')) errors.push(id+' missing portfolio share image');
 }
-if (!homepage.includes('id="cut"') || !homepage.includes('class="skip-shot"')) errors.push('Homepage missing interactive scenes or intro skip control');
-const credits=readFileSync(resolve(root,'credits.html'),'utf8');
-for (const url of ['https://grab3d.com/models/animals/tiger/', 'https://creativecommons.org/publicdomain/zero/1.0/']) {
- if (!credits.includes(`href="${url}"`)) errors.push('Bengal Tiger credit missing ' + url);
-}
+for (const resource of ['id="cut"', 'cut.css', 'cut.js']) if(!homepage.includes(resource))errors.push('Homepage missing '+resource);
 const catalogSlugs = [...catalog.matchAll(/data-card="([^"]+)"/g)].map(match=>match[1]);
 if (catalogSlugs.length!==data.length || new Set(catalogSlugs).size!==data.length || data.some(p=>!catalogSlugs.includes(p.slug))) {
  errors.push('Catalog must link to every case exactly once');
@@ -63,6 +65,10 @@ const sitemap=readFileSync(resolve(root,'sitemap.xml'),'utf8');
 for(const f of files){
  const id=relative(root,f);if(id.startsWith('previews/')||id==='projects/pocket-chef.html')continue;
  const html=readFileSync(f,'utf8');
+ const contactLink = [...html.matchAll(/<a\b[^>]*>/g)].find(([tag]) => /class="[^"]*\bcontact-link\b/.test(tag));
+ if (!contactLink?.[0].includes(`href="${contact.telegramUrl}"`)) errors.push(id+' header must link directly to Telegram');
+ if (/тигр|дракон|прыж[ко]|пламя|нажми для огня|треск огня|tiger|wyvern|ambush\.webp|leap\.mp4|data-opening|skip-shot|class="(?:brake|replay)"|(?:saga\.css|(?:eruption|inferno|scoria|kinetics|breath)\.js)/iu.test(html))
+  errors.push(id+' contains retired character artwork, intro controls or copy');
  const canonical='https://valorininfo.online/'+(id==='index.html'?'':id);
  if(!sitemap.includes('<loc>'+canonical+'</loc>')||!html.includes('rel="canonical" href="'+canonical+'"'))errors.push(id+' canonical or sitemap entry missing');
  const share=html.match(/property="og:image" content="https:\/\/valorininfo\.online\/(.*?)"/)?.[1];
@@ -72,10 +78,8 @@ for(const f of files){
 }
 const sceneFiles = [
   'three.module.min.js', 'aperture.css', 'aperture.js', 'details.css', 'details.js',
-  'tiger.js', 'scoria.js', 'eruption.js', 'lacquer.js', 'projection.js', 'breath.js', 'kinetics.js',
-  'inferno.js', 'cut.js', 'cut.css', 'saga.css',
-  'assets/leap.mp4', 'assets/tiger.bin', 'assets/tiger.webp', 'assets/pelt.webp', 'assets/caldera.webp',
-  'assets/tiger-still.webp', 'assets/tiger-loop.webp', 'assets/ambush.webp',
+  'pressroom.css', 'pressroom.js', 'alloy.js', 'prints.js', 'dial.js', 'projection.js',
+  'cut.js', 'cut.css', 'assets/object.webp', 'assets/edition.webp',
   'assets/onest-cyrillic-wght-normal.woff2', 'assets/onest-latin-wght-normal.woff2',
   'assets/playfair-display-cyrillic-wght-italic.woff2', 'assets/playfair-display-latin-wght-italic.woff2',
   'assets/plates/gt3.mp4', 'assets/v5/rusjet-taxi.mp4',
@@ -87,7 +91,7 @@ for(const project of data){
  const plate='assets/plates/'+project.slug+'.webp';
  if(!existsSync(resolve(root,plate))||!homepage.includes('data-plate="'+plate+'"')||!catalog.includes('data-plate="'+plate+'"'))errors.push('Unpaired gallery cover '+project.slug);
 }
-if(catalogSlugs.length!==17)errors.push('The catalog must match the 17 project covers in tiger.js');
+if(catalogSlugs.length!==17)errors.push('The catalog must contain 17 distinct project covers');
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log(`Checked ${files.length} pages: local links, assets, fragments, headings, IDs, source contact links and motion scripts; ${data.length} catalog entries.`);
 

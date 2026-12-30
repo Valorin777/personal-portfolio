@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import ffmpeg from '@ffmpeg-installer/ffmpeg';
 import { existsSync } from 'node:fs';
 const output = process.argv[2];
-const plate = process.argv[3] === '--plate';
+
 if (!output || existsSync(output)) throw Error('Provide a new MP4 path.');
 const b = await webkit.launch({ executablePath: process.env.BROWSER_PATH || undefined });
 const width = 1280,
@@ -31,7 +31,7 @@ const encoder = spawn(
     '-pix_fmt',
     'yuv420p',
     '-crf',
-    plate ? '21' : '16',
+    '16',
     '-movflags',
     '+faststart',
     output,
@@ -124,10 +124,6 @@ async function capture(path, frames, action) {
   await page.clock.pauseAt(epoch + 2000);
   await page.addInitScript(setupCapture);
   await page.goto(base + path);
-  if (plate)
-    await page.addStyleTag({
-      content: '.mast, .launch, .skip-shot, .identity, .folio-count, .show { display: none !important }',
-    });
   await page.evaluate(async () => {
     const stage = document.querySelector('.stage');
     if (stage) {
@@ -184,14 +180,19 @@ async function capture(path, frames, action) {
 }
 
 async function home(page, t, i) {
-  // Leave the opening jump and its built-in fire cue entirely untouched.
+  if ([47, 73, 100].includes(i)) {
+    await page.evaluate(
+      (n) => document.querySelector('[data-finish="' + n + '"]').click(),
+      i === 47 ? 0 : i === 73 ? 2 : 1,
+    );
+  }
   if (i === 125) {
     await page.mouse.move(width / 2, height / 2);
     await page.mouse.down();
   }
   if (i >= 126 && i < 190) {
     const arc = ramp(t, 5.37, 6.99) - 0.85 * ramp(t, 7.09, 7.91);
-    await page.mouse.move(width / 2 + 155 * arc, height / 2 - 43 * Math.sin(arc * Math.PI * 0.77));
+    await page.mouse.move(width / 2 + -277 * arc, height / 2 - 43 * Math.sin(arc * Math.PI * 0.77));
   }
   if (i === 190) {
     await page.mouse.up();
@@ -200,7 +201,11 @@ async function home(page, t, i) {
   if (t < 8.35) return;
   if (t < 16.5) {
     const q =
-      1.23 * ramp(t, 8.35, 10.05) + 1.77 * ramp(t, 10.24, 12.61) + ramp(t, 13.45, 14.4) + ramp(t, 15, 15.95);
+      1.23 * ramp(t, 8.35, 10.05) +
+      0.82 * ramp(t, 10.24, 11.36) +
+      0.95 * ramp(t, 11.66, 12.61) +
+      ramp(t, 13.45, 14.4) +
+      ramp(t, 15, 15.95);
     await page.evaluate((q) => {
       scrollTo({ top: q * document.querySelector('.stage').clientHeight * 0.87, behavior: 'instant' });
       dispatchEvent(new Event('scroll'));
@@ -259,30 +264,25 @@ async function home(page, t, i) {
 }
 
 try {
-  if (plate) {
-    // Leave the title and controls as live, responsive HTML.
-    await capture('', 95, home);
-  } else {
-    // 600 + 83 + 91 = 774 frames = 32.25 seconds at 24 fps.
-    await capture('', 600, home);
-    await capture('work.html?project=okoshko', 83, async (p, t, i) => {
-      if ([24, 42, 61].includes(i)) await p.evaluate(() => document.querySelector('[data-go="1"]').click());
-    });
-    await capture('projects/porsche-911-gt3-rs.html', 91, async (p, t, i) => {
-      if (i === 26 || i === 69) await p.evaluate(() => document.querySelector('.motor').click());
-      await p.mouse.move(500 + 425 * Math.sin(t * 1.93), 560);
-      await p.evaluate(
-        (k) => {
-          scrollTo({
-            top: document.querySelector('.spread .case-head').offsetHeight * k * 1.04,
-            behavior: 'instant',
-          });
-          dispatchEvent(new Event('scroll'));
-        },
-        smooth(t / 1.26),
-      );
-    });
-  }
+  // 600 + 83 + 91 = 774 frames = 32.25 seconds at 24 fps.
+  await capture('', 600, home);
+  await capture('work.html?project=okoshko', 83, async (p, t, i) => {
+    if ([24, 42, 61].includes(i)) await p.evaluate(() => document.querySelector('[data-go="1"]').click());
+  });
+  await capture('projects/porsche-911-gt3-rs.html', 91, async (p, t, i) => {
+    if (i === 26 || i === 69) await p.evaluate(() => document.querySelector('.motor').click());
+    await p.mouse.move(500 + 425 * Math.sin(t * 1.93), 560);
+    await p.evaluate(
+      (k) => {
+        scrollTo({
+          top: document.querySelector('.spread .case-head').offsetHeight * k * 1.04,
+          behavior: 'instant',
+        });
+        dispatchEvent(new Event('scroll'));
+      },
+      smooth(t / 1.26),
+    );
+  });
 } finally {
   await b.close();
   encoder.stdin.end();

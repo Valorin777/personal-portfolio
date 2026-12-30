@@ -1,6 +1,8 @@
 import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
+const contact = JSON.parse(readFileSync('contact-data.json', 'utf8'));
 const wk = !!process.env.WK;
 const browser = await (wk ? webkit : chromium).launch({
   executablePath: process.env.BROWSER_PATH || undefined,
@@ -26,44 +28,26 @@ const waitForSlide = (slug) =>
     (slug) => document.querySelector('.caption h2 a').pathname.endsWith('/' + slug + '.html'),
     slug,
   );
-const rendered = () => p.waitForSelector('html:not([data-opening]) .stage.rendered canvas.tiger');
-async function checkOpening() {
-  // Start polling before slow media finish loading. The peak flash is brief.
-  await p.goto(site, { waitUntil: 'commit' });
-  await p.waitForFunction(
-    () => Number(document.querySelector('.stage')?.style.getPropertyValue('--flash')) > 0.96,
-  );
-  await p.waitForFunction(
-    () => Number(document.querySelector('.identity')?.style.getPropertyValue('--etch')) === 1,
-  );
-  await rendered();
-}
-const tiger = p.locator('.stage.rendered canvas.tiger');
-const brake = p.locator('.brake').and(p.getByRole('button', { name: /тигр/i }));
-async function sampleTiger() {
-  const bounds = await tiger.boundingBox();
+const rendered = () => p.waitForSelector('html.scene .stage.rendered canvas');
+const instrument = p.locator('.stage.rendered canvas.instrument');
+const finishes = p.locator('.finish-controls button[data-finish]');
+async function sampleSign() {
+  const bounds = await instrument.boundingBox();
   assert(bounds, 'Expected a visible 3D canvas');
-  // Sample the central/right portion of the hero. Exclude the title, controls
-  // and CSS lighting so an animated overlay alone cannot satisfy this check.
-  const clip = {
-    x: Math.floor(bounds.x + bounds.width * 0.39),
-    y: Math.floor(bounds.y + bounds.height * 0.14),
-    width: Math.floor(bounds.width * 0.58),
-    height: Math.floor(bounds.height * 0.71),
-  };
+  // Exclude the labels, static image and controls. The 3D canvas itself must change.
   const png = await p.screenshot({
-    clip,
+    clip: bounds,
     style: `
-      .stage > :not(.tiger), .stage::before, .stage::after { visibility: hidden !important }
+      .stage > :not(.instrument):not(:has(.instrument)), .stage::before, .stage::after, .mast { visibility: hidden !important }
       .stage { background: #e8e8e8 !important }
     `,
   });
-  return sharp(png).resize(96, 96, { fit: 'fill' }).greyscale().raw().toBuffer();
+  return sharp(png).resize(96, 96, { fit: 'fill' }).removeAlpha().raw().toBuffer();
 }
 function assertMotion(a, b, label) {
   let changed = 0;
   for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 12) changed++;
-  assert(changed > a.length * 0.005, label + ': only ' + changed + ' pixels changed');
+  assert(changed > a.length * 0.005, label + ': only ' + changed + ' channel values changed');
 }
 async function checkMenu() {
   const problems = await p.locator('.mast').evaluate((header) => {
@@ -81,40 +65,72 @@ async function checkMenu() {
         (i > 0 && r.left < rects[i - 1].right - 1),
     ).length;
   });
-  assert.equal(problems, 0, 'Clipped or overlapping menu with motion and audio enabled');
+  assert.equal(problems, 0, 'Clipped or overlapping menu with motion enabled');
+  const link = p.locator('a.contact-link');
+  assert.equal(await link.getAttribute('href'), contact.telegramUrl);
+  assert.equal(await link.isVisible(), true);
+  assert.equal(await p.locator('.skip-shot,.brake,.replay,html[data-opening]').count(), 0);
 }
-const press = async (x, y) => {
-  await p.mouse.move(x, y);
+async function checkMaterials(touch = false) {
+  await instrument.waitFor({ state: 'visible' });
+  await finishes.first().waitFor({ state: 'visible' });
+  const current = finishes.and(p.locator('[aria-pressed="true"]'));
+  assert.equal(await finishes.count(), 3);
+  assert.equal(await current.count(), 1);
+  const initial = Number(await current.getAttribute('data-finish'));
+  let before = touch ? null : await sampleSign();
+  for (const step of [1, 2, 3]) {
+    const id = String((initial + step) % 3);
+    const button = finishes.and(p.locator('[data-finish="' + id + '"]'));
+    if (touch) await button.tap();
+    else if (step === 2) await button.press('Enter');
+    else if (step === 3) await button.press('Space');
+    else await button.click();
+    await button.and(current).waitFor({ state: 'visible' });
+    assert.equal(await current.count(), 1);
+    if (!touch) {
+      await p.waitForTimeout(460);
+      const after = await sampleSign();
+      assertMotion(before, after, 'Switch finish to ' + id);
+      before = after;
+    }
+  }
+}
+async function checkRotation() {
+  const { x, y, width, height } = await instrument.boundingBox();
+  const narrow = p.viewportSize().width < 700;
+  const startX = x + width * (narrow ? 0.56 : 0.72);
+  const startY = y + height * (narrow ? 0.62 : 0.48);
+  await p.mouse.move(startX, startY);
+  const before = await sampleSign();
   await p.mouse.down();
-  await p.waitForSelector('.darkroom .stage[data-macro]');
-};
-try {
-  await checkOpening();
-  await p.getByRole('button', { name: 'Повторить прыжок', exact: true }).click();
-  await p.waitForSelector('html[data-opening] .skip-shot');
-  await p.keyboard.press('Escape');
-  await rendered();
-  await brake.waitFor({ state: 'visible' });
-  await checkMenu();
-  await p.waitForTimeout(1600);
-  const idle = await sampleTiger();
-  await p.waitForTimeout(380);
-  assertMotion(idle, await sampleTiger(), 'Idle animation');
-  await p.locator('.audio').click();
-  await p.waitForSelector('.audio[aria-pressed=true]');
-  await p.mouse.click(784, 342);
-  await p.waitForFunction(() => +document.querySelector('.stage').style.getPropertyValue('--flash') > 0.64);
-  await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
-  await p.locator('.audio').click();
-  await p.waitForSelector('.audio[aria-pressed=false]');
-  await press(795, 390);
-  const held = await sampleTiger();
-  assertMotion(idle, held, 'Hold to inspect the tiger');
-  await p.mouse.move(453, 434, { steps: 9 });
-  await p.waitForTimeout(380);
-  assertMotion(held, await sampleTiger(), 'Drag to rotate');
+  await p.mouse.move(startX - width * 0.31, startY + height * 0.075, { steps: 10 });
+  await p.waitForSelector('.stage[data-dragging]');
+  await p.waitForTimeout(280);
+  assertMotion(before, await sampleSign(), 'Drag to rotate sign');
   await p.mouse.up();
-  await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
+  await p.waitForSelector('.stage[data-dragging]', { state: 'detached' });
+}
+try {
+  await p.goto(site);
+  await rendered();
+  await p.waitForSelector('.identity');
+  await p.waitForSelector('.launch');
+  await p.waitForSelector('.jump');
+  await checkMenu();
+  const sound = p.locator('.audio');
+  const interactiveSound = await sound.isVisible();
+  if (interactiveSound) {
+    assert.equal(await sound.getAttribute('aria-pressed'), 'false');
+    await sound.click();
+    await p.waitForSelector('.audio[aria-pressed=true]');
+  }
+  await checkMaterials();
+  await checkRotation();
+  if (interactiveSound) {
+    await sound.click();
+    await p.waitForSelector('.audio[aria-pressed=false]');
+  }
   await p.locator('.jump').click();
   await p.waitForSelector('.show:not([inert]) .open-case');
   await p.waitForFunction(() => window.scrollY > innerHeight);
@@ -178,22 +194,13 @@ try {
   assert.equal(await p.locator('.motor').getAttribute('aria-pressed'), 'true');
   await p.goto(site + 'about.html');
   await rendered();
+  await checkMenu();
+  await checkMaterials(true);
   await p.goto(site + 'index.html');
   await rendered();
   await checkMenu();
-  await brake.focus();
-  await p.keyboard.press('Enter');
-  await p.waitForFunction(() => +document.querySelector('.stage').style.getPropertyValue('--flash') > 0.64);
-  await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
-  await p.keyboard.down('Space');
-  await p.waitForSelector('.darkroom .stage[data-macro]');
-  await p.keyboard.up('Space');
-  await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
-  await press(192, 522);
-  await p.mouse.up();
-  await p.waitForFunction(() => !document.body.classList.contains('darkroom'));
-  await p.locator('.contact-link').tap();
-  await p.waitForFunction(() => document.querySelector('footer').getBoundingClientRect().top < innerHeight);
+  await checkMaterials(true);
+  await checkRotation();
   await p.goto(site + '#cut');
   await p.waitForFunction(
     () =>
@@ -216,9 +223,9 @@ try {
   assert.match(await p.locator('.cut-done p').textContent(), /14 октября в 20:00/);
   await p.locator('.cut-reset').tap();
   assert.equal(await p.locator('.vault a[href^="projects/"]').count(), 12);
-  console.log('Passed replay, skip, direct cut URL, 3D scrub, wind, interactive booking, and project rows.');
+  console.log('Passed sign materials and rotation, direct cut URL, 3D scrub, wind, interactive booking, and project rows.');
   console.log(
-    'Passed introductory fire and name reveal, WebGL, press and spin, mobile interaction, scroll, selection, gestures, filters, listing, reload, case return, booking, sword, planet, car and Telegram section.',
+    'Passed WebGL, mobile interaction, scroll, selection, gestures, filters, listing, reload, case return, booking, sword, planet, car and direct Telegram links.',
   );
 } finally {
   console.log('Errors', errors);

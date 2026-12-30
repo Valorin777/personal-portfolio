@@ -47,19 +47,18 @@ function toggle(value) {
   root.toggleAttribute('data-still', value);
   refresh();
   if (!stage) return;
-  if (stopped) updateStill();
+
   if (value) {
-    root.removeAttribute('data-opening');
     const was = front && pos > 2.65;
     root.classList.remove('scene');
-    body.classList.remove('darkroom');
+
     body.classList.remove('listing');
     if (work) {
       $('.switch').setAttribute('aria-pressed', 'false');
       $('.switch span').textContent = 'Список';
     }
     engine?.pause(true);
-    stage.removeAttribute('data-macro');
+
     stage.removeAttribute('style');
     stage.classList.remove('rendered');
     for (const child of stage.querySelectorAll('.identity, .launch')) {
@@ -179,7 +178,7 @@ if (cards.length) {
       !engine ||
       still() ||
       list() ||
-      (front && pos < 2.66) ||
+      (front && (pos < 2.66 || stage.getBoundingClientRect().bottom < innerHeight * 0.76)) ||
       (scrollY > stage.offsetHeight * 0.6 && work) ||
       e.altKey ||
       e.ctrlKey ||
@@ -220,8 +219,10 @@ function draw(t) {
       p = pos < 3 ? pos : i + smooth(pos - i, 0.065, 0.935);
     engine.progress = p;
     const enter = 1 - smooth(p, 0.04, 0.48),
-      folio = smooth(p, 0.6, 0.98) * (1 - smooth(p, 1.22, 1.71)),
-      open = smooth(p, 2.52, 2.99);
+      folio = smooth(p, 1.64, 1.9) * (1 - smooth(p, 2.14, 2.34)),
+      open = smooth(p, 2.675, 2.99);
+    stage.style.setProperty('--shift', smooth(p, 0, 0.81));
+    stage.style.setProperty('--ring', smooth(p, 0.72, 1.73) * (1 - smooth(p, 2.24, 2.87)));
     $('.launch').style.opacity = enter;
     $('.launch').inert = p > 0.31;
     $('.launch').style.transform = 'translateY(' + (1 - enter) * 55 + 'px)';
@@ -256,9 +257,9 @@ async function boot() {
   }
   loading = true;
   try {
-    const { mount } = await import('./eruption.js?v=17.0.0');
+    const { mount } = await import('./pressroom.js?v=18.0.0');
     if (still()) return;
-    engine = await mount($('.tiger'), cards, body.classList[0]);
+    engine = await mount($('.instrument'), cards, body.classList[0]);
     if (still()) {
       engine.pause(true);
       return;
@@ -271,137 +272,25 @@ async function boot() {
     loading = false;
   }
 }
-function updateStill() {
-  const rest = $('.rest');
-  if (rest) rest.src = still() ? 'assets/tiger-still.webp' : 'assets/tiger-loop.webp';
-}
-// The fallback uses a clean capture of the same jump. Keep the title in
-// the DOM so it can fill narrow screens without cropping any letters.
-function playPlate() {
-  if (still() || stage.classList.contains('screening')) return;
-  const replay = $('.replay');
-  const film = document.createElement('video'),
-    title = $('.identity'),
-    skip = $('.skip-shot');
-  film.className = 'arrival';
-  film.defaultMuted = film.muted = film.playsInline = film.autoplay = true;
-  film.setAttribute('muted', '');
-  film.setAttribute('playsinline', '');
-  film.setAttribute('aria-hidden', 'true');
-  film.src = 'assets/leap.mp4';
-  const scope = new AbortController();
-  const options = { signal: scope.signal };
-  let id, end, timer;
-  function finish() {
-    if (scope.signal.aborted) return;
-    scope.abort();
-    clearTimeout(timer);
-    cancelAnimationFrame(id);
-    film.pause();
-    film.remove();
-    stage.classList.remove('screening');
-    root.removeAttribute('data-opening');
-    title.removeAttribute('style');
-    stage.style.removeProperty('--awake');
-    skip.hidden = true;
-  }
-  function frame(now) {
-    if (window.scrollY > 8 || still()) return finish();
-    if (film.ended && !end) end = now;
-    const t = film.currentTime + 0.06 + (end ? (now - end) / 1000 : 0);
-    if (t > 4.96) return finish();
-    const settle = smooth(t, 3.83, 4.95);
-    title.style.setProperty('--etch', smooth(t, 2.695, 3.258));
-    title.style.setProperty('--settle', settle);
-    stage.style.setProperty('--awake', settle);
-    film.style.opacity = 1 - settle;
-    skip.hidden = t > 2.16;
-    id = requestAnimationFrame(frame);
-  }
-  timer = setTimeout(finish, 12500);
-  document.addEventListener(
-    'keydown',
-    (e) => {
-      if (e.key === 'Escape') finish();
-    },
-    options,
-  );
-  document.addEventListener('motionchange', finish, options);
-  skip.addEventListener('click', finish, options);
-  film.addEventListener('error', finish, options);
-  stage.append(film);
-  root.setAttribute('data-opening', '');
-  stage.classList.add('screening');
-  frame(performance.now());
-  // Play synchronously when invoked by a tap on a restricted device.
-  film
-    .play()
-    .then(() => {
-      replay.setAttribute('aria-label', 'Повторить прыжок');
-      replay.querySelector('span').textContent = 'Повторить прыжок';
-    })
-    .catch((error) => {
-      if (scope.signal.aborted) return;
-      if (error.name !== 'NotAllowedError') replay.hidden = true;
-      finish();
-    });
-}
 function fallback() {
-  const intro = front && root.hasAttribute('data-opening') && !still() && scrollY < 5;
-  root.removeAttribute('data-opening');
-  updateStill();
   stopped = true;
   root.classList.remove('scene');
-  body.classList.remove('darkroom');
   body.classList.remove('listing');
   engine?.pause(true);
   engine = null;
   if (work) filterCards(filter, false);
-  if (front) {
-    $('.identity').removeAttribute('style');
-    $('.launch').removeAttribute('style');
-    $('.launch').inert = false;
+  for (const child of stage.querySelectorAll('.identity,.launch')) {
+    child.removeAttribute('style');
+    child.inert = false;
   }
-  stage.removeAttribute('data-macro');
   stage.removeAttribute('style');
   stage.classList.remove('rendered');
-  if (front) {
-    const replay = $('.replay');
-    root.classList.add('cinema');
-    replay.setAttribute('aria-label', 'Смотреть прыжок');
-    replay.querySelector('span').textContent = 'Смотреть прыжок';
-    replay.onclick = playPlate;
-    if (intro) playPlate();
-  }
 }
 if (stage) {
   stage.addEventListener('unsupported', fallback);
   addEventListener('scroll', measure, { passive: true });
   addEventListener('resize', measure);
   addEventListener('pageshow', measure);
-  const skip = $('.skip-shot');
-  if (skip)
-    skip.onclick = () => {
-      root.removeAttribute('data-opening');
-      root.setAttribute('data-bypass', '');
-      skip.hidden = true;
-    };
-  const brake = $('.brake');
-  if (brake) {
-    brake.onkeydown = (e) => {
-      if (engine && e.key === 'Enter') {
-        e.preventDefault();
-        if (!e.repeat) engine.ignite();
-      }
-      if (engine && e.key === ' ') {
-        e.preventDefault();
-        engine.hold = true;
-      }
-    };
-    brake.onblur = brake.onkeyup = () => {
-      if (engine) engine.hold = false;
-    };
-  }
   if (front)
     $('.jump').onclick = (e) => {
       if (engine && !still()) {

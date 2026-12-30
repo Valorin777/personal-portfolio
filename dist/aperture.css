@@ -313,12 +313,12 @@ h2 sup,
 .scene .stage:active {
   cursor: grabbing;
 }
-.tiger,
+.instrument,
 .rest {
   position: absolute;
   pointer-events: none;
 }
-.tiger {
+.instrument {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -342,45 +342,6 @@ h2 sup,
   left: var(--pad);
   top: 50%;
   translate: 0 -50%;
-}
-.identity {
-  --out: 0;
-  --press: 0;
-  --in: 1;
-  pointer-events: none;
-  left: 6.25vw;
-  opacity: calc((1 - var(--out)) * var(--in) * (1 - 1.65 * var(--press)));
-  filter: blur(calc(var(--out) * 13px));
-  transform: translateX(calc(-21vw * var(--out) - 3vw * var(--press)));
-}
-.identity h1 {
-  font-size: min(9.26vw, 16.9svh);
-  letter-spacing: -0.083em;
-  line-height: 0.96;
-  font-weight: 490;
-}
-.identity h1 > * {
-  display: block;
-  transform: translateY(calc((1 - var(--in)) * 98%));
-  clip-path: inset(-50% -50% calc((1 - var(--in)) * 130% - 32%) -50%);
-}
-.identity em,
-.biography em {
-  color: var(--blue);
-  display: block;
-  font-size: 0.994em;
-  letter-spacing: -0.082em;
-  margin: -0.025em 0 0 0.204em;
-}
-.identity em {
-  transform: translateY(calc((1 - var(--in)) * 140%));
-}
-.identity p {
-  font-size: clamp(16px, 1.49vw, 38px);
-  letter-spacing: -0.042em;
-  line-height: 1.23;
-  margin: 2.2em 0 0 0.21em;
-  transform: translateY(calc((1 - var(--in)) * 4em));
 }
 .launch,
 .show {
@@ -423,29 +384,6 @@ h2 sup,
   45% {
     translate: 0 6px;
   }
-}
-.hands {
-  right: var(--pad);
-  --hold: 0;
-}
-.brake {
-  gap: 0.8em;
-  touch-action: none;
-}
-.brake svg {
-  width: 44px;
-  height: 44px;
-}
-.meter {
-  stroke: var(--blue);
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--hold) * 100);
-  transform: rotate(-90deg);
-  transform-origin: center;
-}
-.brake g {
-  transform-origin: center;
-  transform: scale(calc(1 + 0.21 * var(--hold)));
 }
 .folio-count {
   position: absolute;
@@ -994,32 +932,6 @@ details p {
     text-align: center;
     translate: 0 0;
   }
-  .identity h1 {
-    font-size: min(11vw, 9.3svh);
-    display: flex;
-    align-items: baseline;
-    gap: 0.22em;
-    justify-content: center;
-  }
-  .identity h1 em,
-  .biography em {
-    margin: 0;
-  }
-  .identity p {
-    font-size: clamp(15px, 2.1svh, 26px);
-    margin: 1.35em 0 0;
-  }
-  .identity br {
-    display: none;
-  }
-  .identity br:after {
-    content: ' ';
-  }
-  .rest {
-    top: 58%;
-    left: 50%;
-    width: min(94vw, 71svh);
-  }
   .folio-count {
     font-size: 8.2svh;
     display: flex;
@@ -1416,13 +1328,10 @@ details p {
 [data-still]::view-transition-new(*) {
   animation-duration: 0s !important;
 }
-[data-still] .tiger {
+[data-still] .instrument {
   display: none;
 }
 
-.about .mast div {
-  filter: drop-shadow(0 0 0.58em #fff) drop-shadow(0 0 0.35em #fff);
-}
 .steps [data-step] svg {
   margin-right: 5px;
 }
@@ -1430,20 +1339,6 @@ details p {
   .work .stage canvas {
     mask-image: linear-gradient(to bottom, transparent 14%, #000 20%);
   }
-}
-.scene .stage[data-macro] :is(.jump, .biography) {
-  opacity: calc(1 - 2 * var(--focus)) !important;
-}
-.darkroom .mast,
-.darkroom .brake,
-.darkroom .mast sup {
-  color: white;
-}
-.darkroom .meter {
-  stroke: #ffaf6d;
-}
-.darkroom .brake {
-  border-radius: 8em;
 }
 
 html:not(.scene) .stage .rest {
@@ -1466,16 +1361,6 @@ html:not(.enhanced) .selector {
   transition:
     opacity 0.32s,
     color 0.26s;
-}
-.darkroom .mast {
-  filter: drop-shadow(0 1px 5px #1e0805) drop-shadow(0 0 9px #1e0805);
-}
-.darkroom .mast .brand,
-.darkroom .mast div {
-  filter: none;
-}
-.darkroom .mast :is(a, button):hover {
-  color: #ffc67d;
 }
 ::view-transition {
   pointer-events: none;
@@ -1527,20 +1412,6 @@ html:not(.scene) .audio {
 }
 
 @media (max-width: 680px) and (max-aspect-ratio: 10399/10000) {
-  .identity {
-    top: calc(var(--bar) + 2.2svh);
-  }
-  .identity h1 {
-    display: block;
-    font-size: min(15.7vw, 8.35svh);
-  }
-  .identity h1 em {
-    margin-top: -0.04em;
-  }
-  .identity p {
-    font-size: min(4vw, 2.14svh);
-    margin-top: 1.35em;
-  }
   .biography {
     top: calc(var(--bar) + 2svh);
     width: 90%;
@@ -1551,67 +1422,4 @@ html:not(.scene) .audio {
   .biography p {
     font-size: clamp(14px, 2svh, 18px);
   }
-}
-.stage {
-  --focus: 0;
-  --flash: 0;
-}
-.darkroom .hands {
-  color: #fff;
-}
-.darkroom .biography {
-  pointer-events: none;
-}
-.brake span {
-  display: grid;
-  align-items: center;
-}
-.brake b {
-  grid-area: 1/1;
-  white-space: nowrap;
-  letter-spacing: inherit;
-  font-weight: inherit;
-  transition:
-    opacity 0.32s,
-    transform 0.52s var(--ease);
-}
-.brake .spark,
-.brake g {
-  transition: opacity 0.28s;
-}
-.hands:not([data-tap]) .spark,
-.hands[data-tap] .brake g {
-  opacity: 0;
-}
-.hands:not([data-tap]) b:first-child {
-  opacity: 0;
-  transform: translateY(-42%);
-}
-.hands[data-tap] b:last-child {
-  opacity: 0;
-  transform: translateY(42%);
-}
-.hands[data-tap] .spark {
-  color: var(--blue);
-}
-.darkroom .brake {
-  padding-right: 0;
-  background: transparent;
-  filter: drop-shadow(0 0 4px #250500);
-}
-@media (min-aspect-ratio: 104/100) {
-  .about .hands {
-    left: 6.25vw;
-    right: auto;
-  }
-  .darkroom .brake {
-    background: #1b0906a6;
-    box-shadow: 0 0 23px 10px #1909048c;
-  }
-  .darkroom .brake:hover {
-    color: #ffcca4;
-  }
-}
-.darkroom .hands .spark {
-  color: #ffc474;
 }
